@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Пять замков панды · Аскар</title>
+  <link rel="stylesheet" href="lesson-studio-v2.css">
+  <link rel="stylesheet" href="lesson-nov27.css?v=route">
+  <link rel="stylesheet" href="lesson-route.css">
+  <link rel="stylesheet" href="dec06.css">
+  <script type="module" src="dec06-askar.js"></script>
+</head>
+<body class="dec06" style="--accent:#17624e">
+<main>
+  <nav class="top" aria-label="Навигация"><a href="../index.html">В кабинет</a><a href="riddle-fair.html">К уроку 29 ноября</a><button class="btn secondary" id="lesson-teacher-open" type="button">Как играть</button></nav>
+  <p class="dec-kicker">Домашняя игра · после урока 29 ноября</p>
+  <h1 class="journey-title">Пять замков панды</h1>
+  <nav id="lesson-route" aria-label="Этапы" hidden><ol><li><a href="#start" data-stage>Старт</a></li><li><a href="#game" data-stage>Игра</a></li><li><a href="#finish" data-stage>Финиш</a></li></ol><progress id="lesson-progress" value="1" max="3" aria-label="Позиция"></progress></nav>
+  <p id="lesson-audio-status" class="status listen-status" role="status"></p>
+  <header class="cover-lesson" id="lesson-cover">
+    <img src="media/riddle-fair/hero.webp" width="1280" height="720" alt="Панда с фонариком">
+    <div class="cover-copy"><p>Открой пять замков по звуку. В каждом замке спрятано слово с ярмарки.</p></div>
+  </header>
+  <section class="sheet lesson-block" id="start" aria-labelledby="start-title">
+    <h2 id="start-title">Как открыть замки?</h2>
+    <p>Послушай слово или загадку. Нажми на нужную картинку. Если не угадал, послушай ещё раз. За верный ответ замок откроется и зазвучит разгадка.</p>
+  </section>
+  <section class="sheet lesson-block" id="game" aria-labelledby="game-title">
+    <h2 id="game-title">Открой пять замков</h2>
+    <div class="dec-card" data-game="locks" data-ready="false"><p>В первых двух замках звучит слово. В остальных спрятаны загадки.</p><p class="dec-badge" data-round></p><div class="lock-track" data-lock-track aria-hidden="true" hidden></div><div class="actions"><button class="btn" type="button" data-listen>Слушать</button></div><div class="game-options dec-note" data-options></div><p class="dec-status" role="status"></p><details class="hint"><summary>Текст записи</summary><p lang="zh-Hans" data-transcript></p></details><div class="actions"><button type="button" class="btn secondary" data-check hidden>Проверить поднос</button><button type="button" class="btn" data-more hidden>Дальше</button></div></div>
+  </section>
+  <section class="sheet lesson-block" id="finish" aria-labelledby="finish-title">
+    <h2 id="finish-title">Назови находку</h2>
+    <p>Какое слово ты запомнил? Назови его по-китайски. Если хочется, загадай родным предмет или животное.</p><div class="actions dec-homework"><button class="btn" type="button" id="mark-complete">Отметить как выполненное</button></div><p id="homework-result" class="dec-status" role="status"></p>
+  </section>
+  <footer id="lesson-footer" hidden><button class="btn secondary" id="lesson-back" type="button">Назад</button><span id="lesson-count"></span><button class="btn" id="lesson-next" type="button">Дальше</button><a class="btn" id="lesson-home" href="../index.html" hidden>В кабинет</a></footer>
+  <dialog id="lesson-teacher" aria-labelledby="teacher-title"><form method="dialog"><button class="btn secondary">Закрыть</button></form><h2 id="teacher-title">Как играть</h2><p>5–7 минут. Ребёнок сам слушает и нажимает картинки. Повтор можно включать сколько угодно. После последнего замка перейдите к финишу и сохраните отметку в этом браузере.</p></dialog>
+</main>
+</body>
+</html>

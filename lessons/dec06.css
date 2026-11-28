@@ -1,0 +1,38 @@
+.dec-kicker { margin:0; color:var(--accent); font-size:.83rem; font-weight:800; }
+.dec06 .journey-title { max-width:22ch; }
+.dec06 .cover-lesson img { object-position:center 48%; }
+.dec06 .lesson-block { scroll-margin-top:5rem; }
+.dec06 .lesson-block > .dec-check { margin-top:.85rem; }
+.dec-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap:.7rem; }
+.dec-card, .dec-check { padding:.85rem; border:1px solid var(--line); border-radius:.85rem; background:var(--surface,#fffefa); }
+.dec-card h3, .dec-check h3 { margin:0 0 .4rem; }
+.dec-card img { display:block; width:100%; aspect-ratio:1.85; object-fit:cover; border-radius:.5rem; margin-bottom:.55rem; }
+.dec-card button { margin-top:.4rem; }
+.dec-zh { display:block; font-size:1.37rem; line-height:1.48; color:var(--ink); }
+.dec-pinyin { display:block; color:var(--muted); }
+.dec-choices { display:flex; flex-wrap:wrap; gap:.45rem; }
+.dec06 button:disabled { cursor:default; }
+.dec06 .right-choice { color:#104b2d!important; background:#d9f0e1!important; border-color:#177947!important; opacity:1!important; }
+.dec06 .retry-choice { color:#80411a!important; background:#fff1e4!important; border-color:#ae7447!important; opacity:1!important; }
+.dec-status { min-height:1.4em; color:var(--muted); margin:.45rem 0 0; }
+.dec-writing { display:grid; gap:.45rem; margin-top:1rem; font-weight:650; }
+.dec-writing textarea { width:100%; min-height:5rem; padding:.65rem; border:1px solid var(--line); border-radius:.55rem; background:#fff; color:var(--ink); font:inherit; }
+.dec-table { width:100%; border-collapse:collapse; text-align:left; }
+.dec-table th, .dec-table td { padding:.55rem .4rem; border-bottom:1px solid var(--line); }
+.dec-table th { background:var(--tint); }
+.dec06 .dec-homework { margin-top:1rem; }
+.dec06 .game-options { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,6rem),1fr)); gap:.55rem; }
+.dec06 .game-options button { display:flex; min-width:0; flex-direction:column; align-items:center; justify-content:center; min-height:4.5rem; gap:.25rem; text-align:center; }
+.dec06 .game-options button[aria-pressed=true] { box-shadow:inset 0 0 0 2px var(--accent); background:var(--tint); }
+.dec06 .game-options img { width:100%; max-width:7rem; aspect-ratio:1.3; object-fit:cover; border-radius:.3rem; }
+.dec-symbol { font-size:2.05rem; line-height:1.25; }
+.dec-bao { display:inline-block; width:2.2rem; height:1.8rem; vertical-align:baseline; border:1px solid #784e27; border-radius:54% 54% 44% 44%; background:repeating-conic-gradient(from 25deg at 50% 24%,#fff5d9 0deg 23deg,#e0bc8a 25deg 28deg,#fff5d9 30deg 46deg); box-shadow:inset 0 -.27rem #d7ab7c; }
+.dec-badge { font-weight:800; color:var(--accent); }
+.dec06 .dec-note { margin-top:.9rem; }
+.lock-track { display:flex; flex-wrap:wrap; gap:.3rem; margin-bottom:.65rem; }
+.lock-track span { display:grid; place-items:center; width:2.3rem; height:2.3rem; border:1px solid var(--line); border-radius:.55rem; }
+.lock-track .unlocked { background:#ddf0e7; border-color:#6b9c85; }
+@media(max-width:500px) {
+  .dec06 .top { gap:.4rem; }
+  .dec06 .game-options { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
