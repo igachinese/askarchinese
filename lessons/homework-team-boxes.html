@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Коробки для команды · Аскар</title>
+  <link rel="stylesheet" href="lesson-studio-v2.css">
+  <link rel="stylesheet" href="lesson-nov27.css?v=route">
+  <link rel="stylesheet" href="lesson-route.css">
+  <link rel="stylesheet" href="dec06.css">
+  <link rel="stylesheet" href="dec13-packing.css">
+  <script type="module" src="dec13-packing.js"></script>
+</head>
+<body class="dec06 packing" style="--accent:#18594b">
+<main>
+  <nav class="top" aria-label="Навигация"><a href="../index.html">В кабинет</a><a href="2026-12-06-team-snack.html">К уроку 6 декабря</a><button class="btn secondary" id="lesson-teacher-open" type="button">Как играть</button></nav>
+  <p class="dec-kicker">Домашняя игра · после урока 6 декабря</p>
+  <h1 class="journey-title">Коробки для команды</h1>
+  <nav id="lesson-route" aria-label="Этапы" hidden><ol><li><a href="#start" data-stage>Старт</a></li><li><a href="#pack" data-stage>Коробки</a></li><li><a href="#finish" data-stage>Финиш</a></li></ol><progress id="lesson-progress" value="1" max="3" aria-label="Позиция"></progress></nav>
+  <p id="lesson-audio-status" class="status listen-status" role="status"></p>
+  <header class="cover-lesson" id="lesson-cover">
+    <img src="media/dec06/cover.webp" width="1280" height="720" alt="Панды-футболисты у буфета">
+    <div class="cover-copy"><p>Команда едет на матч. Собери четыре коробки по заказам игроков.</p></div>
+  </header>
+  <section class="sheet lesson-block" id="start" aria-labelledby="start-title">
+    <h2 id="start-title">Что кладём в коробку?</h2>
+    <p>Три заказа ты услышишь, один прочитаешь на карточке. Выбери продукты и нажми <strong>«Проверить коробку»</strong>.</p><p>Если трудно, включи запись ещё раз или открой её текст.</p><div class="dec-grid"><div class="dec-card">🍚 🥟 Еда</div><div class="dec-card">🍵 💧 Напитки</div></div>
+  </section>
+  <section class="sheet lesson-block" id="pack" aria-labelledby="pack-title">
+    <h2 id="pack-title">Собери четыре заказа</h2>
+    <div class="packing-board" data-packing="home" data-game data-ready="false">
+      <p class="dec-badge" data-box-count></p><div class="packing-track" data-box-track aria-hidden="true"></div>
+      <button class="btn" type="button" data-box-play>Слушать заказ</button>
+      <p class="packing-prompt" tabindex="-1" data-box-prompt hidden></p>
+      <div class="packing-fields" data-box-options></div>
+      <div class="actions"><button class="btn secondary" type="button" data-box-seal>Проверить коробку</button>
+      <button class="btn" type="button" data-box-next hidden>Следующая коробка</button>
+      <button class="btn secondary" type="button" data-box-bonus hidden>Бонус с молоком</button></div>
+      <p class="dec-status" role="status"></p>
+      <details class="hint dec-note" data-box-backup><summary>Текст заказа</summary><p lang="zh-Hans" data-box-text></p></details>
+    </div>
+  </section>
+  <section class="sheet lesson-block" id="finish" aria-labelledby="finish-title">
+    <h2 id="finish-title">Теперь заказываешь ты</h2>
+    <p>Выбери взглядом еду или напиток. Попроси его по-китайски и отметь игру как выполненную.</p><details class="hint dec-note"><summary>Посмотреть образец</summary><p><span lang="zh-Hans">我要茶。</span> · Wǒ yào chá.</p></details><div class="actions dec-homework"><button class="btn" type="button" id="mark-complete">Отметить как выполненное</button></div><p id="homework-result" class="dec-status" role="status"></p>
+  </section>
+  <footer id="lesson-footer" hidden><button class="btn secondary" id="lesson-back" type="button">Назад</button><span id="lesson-count"></span><button class="btn" id="lesson-next" type="button">Дальше</button><a class="btn" id="lesson-home" href="../index.html" hidden>В кабинет</a></footer>
+  <dialog id="lesson-teacher" aria-labelledby="teacher-title"><form method="dialog"><button class="btn secondary">Закрыть</button></form><h2 id="teacher-title">Как играть</h2><p>5–7 минут. Если ребёнок ошибся, дайте ему переслушать. На третьем заказе сначала предложите прочитать карточку. Финальный ответ можно произнести вслух рядом с вами.</p></dialog>
+</main>
+</body>
+</html>
