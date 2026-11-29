@@ -11,6 +11,7 @@
   const sharedArt = {rice:'team-studio/rice.webp',milk:'team-studio/milk.webp',water:'team-studio/water.webp',apple:'riddle-fair/apple.webp'};
   const exam = {listening:data.listening,reading:data.reading};
   const labels = {listening:'На слух',reading:'Чтение',oral:'Устно'};
+  const wordMarks = {alone:'Сам',help:'С опорой',again:'Повторить'};
   const state = {answers:{},plays:{},oral:{},bank:{}};
   let page;
   let current = 0;
@@ -113,7 +114,7 @@
   window.addEventListener('pagehide',stopAudio);
 
   function intro() {
-    return `<article class="hero"><img src="${atlas}art/cover.webp" alt="Панда с картой у школы" width="1280" height="720"><div class="hero-copy"><h2>Помоги панде найти картинки</h2><p>Сначала слушай, потом читай. Выбери картинку или короткий ответ. На каждом экране одно задание.</p><div class="actions"><a class="button" href="#listening">Начать со звука</a><a class="button secondary" href="#bank">Проверить слова</a><a class="button secondary" href="yct1-mock.html">Полный пробник</a></div></div></article>`;
+    return `<article class="hero"><img src="${atlas}art/cover.webp" alt="Панда с картой у школы" width="1280" height="720"><div class="hero-copy"><h2>Помоги панде найти картинки</h2><p>Начни со слов. Когда закончишь, можно пройти короткую проверку или полный пробник.</p><div class="actions"><a class="button" href="#bank">Начать проверку слов</a><a class="button secondary" href="#listening">Короткая проверка</a><a class="button secondary" href="yct1-mock.html">Полный пробник</a></div></div></article>`;
   }
 
   function exercise(kind) {
@@ -144,6 +145,20 @@
     return {done:done.length, correct:done.filter(item=>state.answers[item.clip]===item.answer).length, skipped:done.filter(item=>state.answers[item.clip]===null).length};
   }
 
+  function wordResults() {
+    const marks = {...wordMarks,unchecked:'Ещё не проверено'};
+    return `<article class="panel"><h2>Что получилось со словами</h2><p>Отметки на слух и в чтении считаются отдельно.</p><div class="word-results">${Object.entries({hear:'На слух',read:'В чтении'}).map(([mode,title])=>{
+      const groups = Object.fromEntries(Object.keys(marks).map(mark=>[mark,[]]));
+      data.words.forEach((entry,index)=>{
+        const mark = state.bank[index]?.[mode];
+        groups[known(wordMarks,mark)?mark:'unchecked'].push(entry);
+      });
+      return `<section aria-label="${title}"><h3>${title}</h3>${Object.entries(groups).map(([mark,words])=>words.length ?
+        `<details class="word-result-group" data-mode="${mode}" data-mark="${mark}"><summary>${marks[mark]} · ${words.length}</summary><ul>${words.map(([word,pinyin,meaning])=>`<li><span lang="zh-Hans">${esc(word)}</span> <span lang="zh-Latn">${esc(pinyin)}</span> · ${esc(meaning)}</li>`).join('')}</ul></details>` :
+        `<p class="note word-result-group" data-mode="${mode}" data-mark="${mark}">${marks[mark]} · 0</p>`).join('')}</section>`;
+    }).join('')}</div><div class="actions"><a class="button" href="#bank">К проверке слов</a></div></article>`;
+  }
+
   function results() {
     const l = summary(data.listening);
     const r = summary(data.reading);
@@ -159,7 +174,7 @@
       const picked = marked === null ? '—' : caption(item.options[marked]);
       return `<div class="review-item"><p><strong>${esc(verdict)}</strong> · ${esc(item.ask)}</p>${zh(item.text)}${item.pinyin?py(item.pinyin):''}<p>Выбор: ${esc(picked)}. Ответ: ${esc(caption(item.options[item.answer]))}.</p>${speaker(item.clip,'Послушать образец')}</div>`;
     }).join('');
-    return `<article class="panel"><h2>Как прошла проверка</h2><div class="scores"><div class="score"><strong>${l.correct} из 5</strong>На слух · ${l.done} отмечено · ${l.skipped} проп.</div><div class="score"><strong>${r.correct} из 5</strong>Чтение · ${r.done} отмечено · ${r.skipped} проп.</div><div class="score"><strong>${spoken} из 3</strong>Устно сам · ${assisted} с опорой</div></div>
+    return `${wordResults()}<article class="panel"><h2>Как прошла короткая проверка</h2><div class="scores"><div class="score"><strong>${l.correct} из 5</strong>На слух · ${l.done} отмечено · ${l.skipped} проп.</div><div class="score"><strong>${r.correct} из 5</strong>Чтение · ${r.done} отмечено · ${r.skipped} проп.</div><div class="score"><strong>${spoken} из 3</strong>Устно сам · ${assisted} с опорой</div></div>
       <p class="teacher-note">${esc(next)}</p>${details?`<details class="teacher-note"><summary>Разбор завершённых заданий</summary>${details}</details>`:''}<div class="actions"><a class="button" href="yct1-mock.html">Открыть полный пробник</a><a class="button secondary" href="#bank">Открыть словарь</a></div></article>`;
   }
 
@@ -170,16 +185,15 @@
     const id=`w${String(index+1).padStart(2,'0')}`;
     const record=state.bank[index]?.[bankMode];
     const total=Object.values(state.bank).filter(item=>item.hear && item.read).length;
-    const labels = {alone:'Сам',help:'С опорой',again:'Повторить'};
-    return `<article class="panel"><h2>Словарь по темам</h2><p class="note">${total} из 80 отмечено в обоих режимах.</p>
+    return `<article class="panel"><h2>Словарь по темам</h2><p class="note">${total} из ${data.words.length} отмечено в обоих режимах.</p>
       <div class="bank-controls"><label for="word-topic">Тема</label><select id="word-topic">${data.groups.map((name,i)=>`<option value="${i}"${i===bankGroup?' selected':''}>${esc(name)}</option>`).join('')}</select>
         <button class="button secondary" type="button" data-action="bank-hear" aria-pressed="${bankMode==='hear'}">На слух</button><button class="button secondary" type="button" data-action="bank-read" aria-pressed="${bankMode==='read'}">Чтение</button></div>
       <div class="teacher-note"><p class="note">Слово ${bankIndex+1} из ${words.length} в теме</p>
       ${bankMode==='hear' ? `<div class="actions">${speaker(id,'Послушать слово или фразу')}</div>` : `<div class="language">${zh(word)}${py(pinyin)}</div>`}
       <div class="actions">${button('bank-reveal',revealed?'Скрыть ключ':'Открыть ключ после ответа',true)}</div>
       ${revealed?`<div class="language">${zh(word)}${py(pinyin)}<p>${esc(meaning)}</p>${picture?art(picture,'answer-art'):''}<p>${zh(line)}</p></div>`:''}
-      <div class="actions">${Object.entries(labels).map(([value,label])=>`<button class="button secondary" type="button" data-action="mark-${value}" aria-pressed="${record===value}">${label}</button>`).join('')}</div></div>
-      <div class="action-line"><button class="button secondary" type="button" data-action="bank-prev"${bankIndex===0?' disabled':''}>Назад</button><button class="button" type="button" data-action="bank-next"${bankIndex===words.length-1?' disabled':''}>Следующее слово</button></div></article>`;
+      <div class="actions">${Object.entries(wordMarks).map(([value,label])=>`<button class="button secondary" type="button" data-action="mark-${value}" aria-pressed="${record===value}">${label}</button>`).join('')}</div></div>
+      <div class="action-line"><button class="button secondary" type="button" data-action="bank-prev"${bankIndex===0?' disabled':''}>Назад</button><a class="button secondary" href="#results">Итоги словаря</a><button class="button" type="button" data-action="bank-next"${bankIndex===words.length-1?' disabled':''}>Следующее слово</button></div></article>`;
   }
 
   function render(heading=false) {

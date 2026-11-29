@@ -121,7 +121,8 @@
           "lessons/media/team-studio/dumplings.webp",
           "lessons/media/team-studio/rice.webp",
           "lessons/media/team-studio/tea.webp",
-          "lessons/media/team-studio/water.webp"
+          "lessons/media/team-studio/water.webp",
+          "lessons/december.css"
         ]
       }
     },
@@ -145,7 +146,8 @@
           "lessons/media/team-studio/milk.webp",
           "lessons/media/team-studio/rice.webp",
           "lessons/media/team-studio/tea.webp",
-          "lessons/media/team-studio/water.webp"
+          "lessons/media/team-studio/water.webp",
+          "lessons/december.css"
         ]
       },
       "homework": {
@@ -158,7 +160,8 @@
           "lessons/media/december-voices/a20-home-eight.mp3",
           "lessons/media/december-voices/a20-home-seven.mp3",
           "lessons/media/team-studio/tea.webp",
-          "lessons/media/team-studio/water.webp"
+          "lessons/media/team-studio/water.webp",
+          "lessons/december.css"
         ]
       }
     }
