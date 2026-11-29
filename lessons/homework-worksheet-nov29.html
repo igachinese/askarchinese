@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Лист для печати по уроку «Ярмарка загадок». Соедини китайские слова с переводами и раскрась рисунок.">
+  <title>Домашний квест · лист для печати</title>
+  <link rel="stylesheet" href="homework-worksheet-nov29.css">
+  <script src="homework-worksheet-nov29.js" defer></script>
+</head>
+<body>
+  <main class="workspace">
+    <nav class="screen-only worksheet-nav" aria-label="Навигация">
+      <a href="../index.html">← В кабинет</a>
+      <a href="homework-riddle-lockers.html">К домашней игре</a>
+    </nav>
+
+    <article class="sheet" aria-labelledby="worksheet-title">
+      <header class="worksheet-header">
+        <div>
+          <h1 id="worksheet-title">Домашний квест:<br>Соедини слова стрелочками!</h1>
+          <p class="student">Имя: Аскар (<span lang="zh-Hans">阿斯凯</span>) · К уроку 6 декабря</p>
+        </div>
+        <svg class="fair-art" viewBox="0 0 230 149" role="img" aria-label="Красная панда, фонарик и футбольный мяч. Картинку можно раскрасить.">
+          <defs>
+            <path id="worksheet-star" d="m10 1.5 2.55 5.25 5.8.84-4.19 4.11.97 5.8L10 14.73 4.87 17.5l.97-5.8-4.19-4.11 5.8-.84Z"/>
+          </defs>
+          <g stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round">
+            <path class="accent-fill" d="M111 115c18-23 42-37 56-34 17 4 12 24 0 34-19 15-40 16-58 13Z"/>
+            <path fill="none" d="M128 99q4 10 14 25m-1-34q3 12 14 28m0-34q4 12 12 21"/>
+            <path class="accent-fill" d="M61 84c-8 12-18 29-13 43 5 13 56 16 69 2 9-10 0-33-11-46Z"/>
+            <path class="paper-fill" d="M74 100q-8 18 1 32h22q10-18-1-32"/>
+            <path class="paper-fill" d="M63 125c-6-5-17-2-16 4 1 7 18 8 24 3m25 1c4 4 21 4 22-3 1-6-9-8-16-5"/>
+            <path class="accent-fill" d="M43 58c-8-13-9-29-4-35 4-5 20 4 31 13m30-1c11-10 28-17 32-11 5 8 1 23-7 34"/>
+            <path class="paper-fill" d="M46 46q-3-8-2-14 7 1 13 8m55 0q7-6 14-8 1 6-4 14"/>
+            <path class="accent-fill" d="M42 59c5-16 18-25 39-26 24-2 42 9 49 26 3 7 2 16-3 22-8 11-26 15-42 15-19 0-36-4-44-14-5-6-4-15 1-23Z"/>
+            <path class="paper-fill" d="M43 70c8-9 18-12 26-6l8 6c4-3 11-4 17 0l8-6c7-6 18-4 26 4 3 4 1 11-4 15-9 9-24 13-40 13-17 0-31-4-39-12-4-4-5-10-2-14Z"/>
+            <path class="paper-fill" d="M55 54q7-5 15-1m31 0q8-4 15 1"/>
+            <path fill="none" d="M59 66q4-4 8 0m36 0q4-4 8 0m-26 12v5m-8 0q3 6 8 0 5 6 8 0"/>
+            <path class="gold-fill" d="M81 74q4-2 8 0-1 5-4 5-3 0-4-5Z"/>
+            <path fill="none" d="M171 9h43m-22 0v7m0 36v11m-3 0v4m6-4v4"/>
+            <path class="accent-fill" d="M179 17h26v4h-26zm0 30h26v4h-26z"/>
+            <path class="gold-fill" d="M180 21c-17 4-17 21 0 26h24c17-5 17-22 0-26Z"/>
+            <path fill="none" d="M185 21c-8 6-8 20 0 26m14-26c8 6 8 20 0 26m-7-26v26"/>
+            <circle class="paper-fill" cx="201" cy="115" r="21"/>
+            <path class="gold-fill" d="m201 105 9 6-4 10h-10l-4-10Z"/>
+            <path fill="none" d="M201 105V94m9 17 11-3m-15 13 8 10m-18-10-8 10m4-20-11-3M34 132h12m73 0h16m43 7h44"/>
+            <path class="gold-fill" d="M21 78q0 8 8 8-8 0-8 8 0-8-8-8 8 0 8-8Zm128-42q0 6 6 6-6 0-6 6 0-6-6-6 6 0 6-6Z"/>
+          </g>
+        </svg>
+      </header>
+
+      <div class="screen-only worksheet-actions" aria-label="Действия с листочком">
+        <button class="button print-button" id="print-sheet" type="button" disabled>Распечатать листочек</button>
+        <button class="button" id="shuffle-words" type="button" aria-controls="translations" disabled>Перемешать правую колонку</button>
+        <span class="visually-hidden" id="shuffle-status" role="status"></span>
+      </div>
+
+      <p class="instructions">Посмотри на слово с пиньинем слева и найди его перевод справа. Проведи стрелочку от кружочка слева к звёздочке справа! После этого можно раскрасить картинки.</p>
+
+      <div class="matching">
+        <section aria-labelledby="chinese-heading">
+          <h2 id="chinese-heading">Китайские слова</h2>
+          <ul class="words chinese">
+            <li><span><strong lang="zh-Hans">苹果</strong><small lang="zh-Latn">píngguǒ</small></span><span class="match-start" aria-hidden="true"></span></li>
+            <li><span><strong lang="zh-Hans">手机</strong><small lang="zh-Latn">shǒujī</small></span><span class="match-start" aria-hidden="true"></span></li>
+            <li><span><strong lang="zh-Hans">螃蟹</strong><small lang="zh-Latn">pángxiè</small></span><span class="match-start" aria-hidden="true"></span></li>
+            <li><span><strong lang="zh-Hans">大象</strong><small lang="zh-Latn">dàxiàng</small></span><span class="match-start" aria-hidden="true"></span></li>
+            <li><span><strong lang="zh-Hans">门将</strong><small lang="zh-Latn">ménjiàng</small></span><span class="match-start" aria-hidden="true"></span></li>
+            <li><span><strong lang="zh-Hans">红熊猫</strong><small lang="zh-Latn">hóngxióngmāo</small></span><span class="match-start" aria-hidden="true"></span></li>
+            <li><span><strong lang="zh-Hans">踢足球</strong><small lang="zh-Latn">tī zúqiú</small></span><span class="match-start" aria-hidden="true"></span></li>
+            <li><span><strong lang="zh-Hans">我会画</strong><small lang="zh-Latn">wǒ huì huà</small></span><span class="match-start" aria-hidden="true"></span></li>
+            <li><span><strong lang="zh-Hans">不客气</strong><small lang="zh-Latn">búkèqi</small></span><span class="match-start" aria-hidden="true"></span></li>
+            <li><span><strong lang="zh-Hans">我会说</strong><small lang="zh-Latn">wǒ huì shuō</small></span><span class="match-start" aria-hidden="true"></span></li>
+          </ul>
+        </section>
+        <section aria-labelledby="translations-heading">
+          <h2 id="translations-heading">Переводы</h2>
+          <ul class="words translations" id="translations">
+            <li><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><use href="#worksheet-star"/></svg><span>вратарь</span></li>
+            <li><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><use href="#worksheet-star"/></svg><span>не за что</span></li>
+            <li><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><use href="#worksheet-star"/></svg><span>яблоко</span></li>
+            <li><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><use href="#worksheet-star"/></svg><span>играть в футбол</span></li>
+            <li><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><use href="#worksheet-star"/></svg><span>красная панда</span></li>
+            <li><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><use href="#worksheet-star"/></svg><span>я умею говорить</span></li>
+            <li><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><use href="#worksheet-star"/></svg><span>краб</span></li>
+            <li><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><use href="#worksheet-star"/></svg><span>телефон</span></li>
+            <li><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><use href="#worksheet-star"/></svg><span>я умею рисовать</span></li>
+            <li><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><use href="#worksheet-star"/></svg><span>слон</span></li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="bonus" aria-labelledby="bonus-heading">
+        <div>
+          <h2 id="bonus-heading">Мини-творчество</h2>
+          <p>Нарисуй своё любимое слово из списка и подпиши пиньинь.</p>
+          <div class="drawing-space" aria-hidden="true"></div>
+        </div>
+        <div class="self-check">
+          <p>Как получилось?<br>Закрась от 1 до 3 звёздочек.</p>
+          <div class="rating" aria-hidden="true">
+            <svg class="star" viewBox="0 0 20 20"><use href="#worksheet-star"/></svg>
+            <svg class="star" viewBox="0 0 20 20"><use href="#worksheet-star"/></svg>
+            <svg class="star" viewBox="0 0 20 20"><use href="#worksheet-star"/></svg>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

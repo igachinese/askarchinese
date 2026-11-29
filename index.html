@@ -202,16 +202,23 @@
 
 <div class="study-row"><section class="card homework-card" id="homework" data-section aria-labelledby="homework-title">
 
-  <div class="section-head"><div><h2 id="homework-title">Твоя домашка</h2><p id="hw-date-note">Задание после урока 29 ноября.</p></div><span class="pill" id="hw-due">К уроку 6 декабря</span></div>
+  <div class="section-head"><div><h2 id="homework-title">Твоя домашка</h2><p id="hw-date-note">Задания после урока 29 ноября.</p></div><span class="pill" id="hw-due">К уроку 6 декабря</span></div>
 
-  <div class="hw-summary"><span>Прогресс</span><b id="hw-counter">0 из 1 задания</b></div>
+  <div class="hw-summary"><span>Прогресс</span><b id="hw-counter">0 из 2 заданий</b></div>
 
   <div class="track" id="hw-progressbar" role="progressbar" aria-label="Выполнение домашних заданий" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="hw-progress" style="width:0%"></span></div>
 
   <ol class="tasks" id="current-homework-tasks"><li class="task"><input class="task-check" type="checkbox" id="task-lockers-nov29" data-complete-key="chinese-homework:askarchinese:task-lockers-nov29">
     <div><label for="task-lockers-nov29">Пять замков панды</label><p>Послушай слова и загадки с ярмарки и открой пять замков по картинкам.</p>
     <div class="task-bottom"><a class="text-link" href="lessons/homework-riddle-lockers.html">Играть в «Пять замков» →</a><span class="task-time">5–7 минут</span></div></div>
-  </li></ol>
+   </li>
+   <li class="task">
+     <input class="task-check" type="checkbox" id="task-worksheet-nov29" data-complete-key="chinese-homework:askarchinese:task-worksheet-nov29">
+     <div><label for="task-worksheet-nov29">Распечатать и соединить слова стрелочками</label>
+       <p>Соедини десять пар на бумаге, раскрась рисунок и отметь задание, когда закончишь.</p>
+       <div class="task-bottom"><a class="text-link" href="lessons/homework-worksheet-nov29.html">Открыть лист для печати →</a></div>
+     </div>
+   </li></ol>
   <div class="hw-complete" id="hw-complete" role="status" hidden>Домашка выполнена!</div>
 
   <p class="storage-note" id="storage-note">Отметка сохраняется в этом браузере.</p>
@@ -267,7 +274,7 @@
         <b>Успехи и динамика:</b> Динамичное 40-минутное занятие! Познакомились с Красной Пандой (红熊猫), разгадали все 4 фонарика с загадками (苹果 яблоко, 螃蟹 краб, 大象 слон, 门将 вратарь), поиграли в быстрый футбол (入场, 请进, 手套) и посмотрели первые серии интерактивного квеста Сяо Юя. Аскар освоил разницу между «我有» (у меня есть) и «我会» (я умею: 踢足球, 说, 画), а также запомнил изменение тонов в фразах 你好 (nǐhǎo) и 不客气 (búkèqi).
       </p>
       <p class="report-text">
-        <b>Рекомендации для дома:</b> Пройти онлайн-игру «Пять замков панды» (5–7 минут) и выполнить письменное задание со стрелочками (соединить иероглифы с пиньинем и перевод). На следующем уроке 6 декабря проведём лёгкий детский мини-тест уровня YCT 1!
+        <b>Рекомендации для дома:</b> Пройти онлайн-игру «Пять замков панды» (5–7 минут) и выполнить <a href="lessons/homework-worksheet-nov29.html">письменное задание</a>: соединить китайские слова с переводами. На следующем уроке 6 декабря проведём лёгкий детский мини-тест уровня YCT 1!
       </p>
       <div class="report-focus-box">
         <b>🔍 Фокус внимания преподавателя:</b>
@@ -1147,7 +1154,8 @@ function updateHomework(){
 
 
 
- $('hw-counter').textContent=required.length===1?complete+' из 1 задания':complete+' из '+required.length+' основных заданий';
+  const taskLabel=required.length===1?'задания':required.length===boxes.length?'заданий':'основных заданий';
+  $('hw-counter').textContent=`${complete} из ${required.length} ${taskLabel}`;
 
 
 
