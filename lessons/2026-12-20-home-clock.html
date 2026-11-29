@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Будильник панды · Аскар</title>
+  <link rel="stylesheet" href="./december.css">
+  <script src="december-run.js" defer></script>
+</head>
+<body class="kid">
+<main>
+  <nav class="top" aria-label="Навигация"><a href="../index.html">‹ В кабинет</a><a href="2026-12-20-panda-clock.html">К уроку</a><button id="teacher-open" class="button soft" type="button">Как выполнить</button></nav>
+  <header class="title"><p class="kicker">20 декабря · домашнее задание · 6 мин</p><h1>Будильник панды</h1></header>
+  <nav class="route" aria-label="Этапы урока"><div class="rail"><a data-stage href="#stage-1">Слушай</a><a data-stage href="#stage-2">Читай</a><a data-stage href="#stage-3">Финиш</a></div><progress id="route-progress" max="3" value="1" aria-label="Позиция в уроке"></progress></nav>
+  <div class="toolbar"><button id="speed" class="button soft" aria-pressed="false" aria-label="Медленный темп аудио" type="button">Темп 1×</button></div>
+  <p id="audio-status" class="feedback" role="status"></p>
+  <figure id="cover" class="cover"><img width="1280" height="720" src="media/december-a20/cover.webp" alt="Панда с будильником на завтраке"><figcaption>Найди будильник, прочитай карточку и закажи завтрак.</figcaption></figure>
+  <section id="stage-1" class="stage" aria-labelledby="title-1">
+    <h2 tabindex="-1" id="title-1">Два будильника</h2><p>Включи по очереди оба будильника и найди их на картинках.</p>
+
+
+
+    <div class="clip"><button class="button soft sound" aria-pressed="false" type="button" data-clip="a20-home-seven">Синий будильник</button><details data-transcript="a20-home-seven"><summary>Текст записи</summary><p><span class="cn" lang="zh-Hans">现在七点。</span> <span class="py" lang="zh-Latn">Xiànzài qī diǎn.</span></p></details></div><div class="clip"><button class="button soft sound" aria-pressed="false" type="button" data-clip="a20-home-eight">Зелёный будильник</button><details data-transcript="a20-home-eight"><summary>Текст записи</summary><p><span class="cn" lang="zh-Hans">我八点吃早饭。</span> <span class="py" lang="zh-Latn">Wǒ bā diǎn chī zǎofàn.</span></p></details></div>
+    <article class="question" data-question><h3>Что показал синий будильник?</h3><div class="choices"><button class="choice" type="button" data-answer="0"><span class="clock" aria-hidden="true"><b>12</b><b>3</b><b>6</b><b>9</b><i class="hour" style="transform:rotate(210deg)"></i><i style="transform:rotate(0deg)"></i></span><span class="visually-hidden">Семь</span></button><button class="choice" type="button" data-answer="1"><span class="clock" aria-hidden="true"><b>12</b><b>3</b><b>6</b><b>9</b><i class="hour" style="transform:rotate(240deg)"></i><i style="transform:rotate(0deg)"></i></span><span class="visually-hidden">Восемь</span></button></div><p class="feedback" role="status"></p></article><article class="question" data-question><h3>Во сколько панда завтракает?</h3><div class="choices"><button class="choice" type="button" data-answer="0"><span class="clock" aria-hidden="true"><b>12</b><b>3</b><b>6</b><b>9</b><i class="hour" style="transform:rotate(210deg)"></i><i style="transform:rotate(0deg)"></i></span><span class="visually-hidden">Семь</span></button><button class="choice" type="button" data-answer="1"><span class="clock" aria-hidden="true"><b>12</b><b>3</b><b>6</b><b>9</b><i class="hour" style="transform:rotate(240deg)"></i><i style="transform:rotate(0deg)"></i></span><span class="visually-hidden">Восемь</span></button></div><p class="feedback" role="status"></p></article>
+
+
+
+
+
+
+  </section>
+  <section id="stage-2" class="stage" aria-labelledby="title-2" hidden>
+    <h2 tabindex="-1" id="title-2">Карточка для кухни</h2><p>Прочитай карточку, потом поставь на поднос нужный напиток.</p>
+
+
+    <div class="reading"><span class="cn" lang="zh-Hans">我要水。</span><span class="py" lang="zh-Latn">Wǒ yào shuǐ.</span></div>
+
+    <article class="question" data-question><h3>Что налить?</h3><div class="choices"><button class="choice" type="button" data-answer="0"><img src="media/team-studio/tea.webp" alt="" loading="lazy" width="384" height="384"><span>Чай</span></button><button class="choice" type="button" data-answer="1"><img src="media/team-studio/water.webp" alt="" loading="lazy" width="384" height="384"><span>Вода</span></button></div><p class="feedback" role="status"></p></article>
+
+
+
+
+
+
+  </section>
+  <section id="stage-3" class="stage" aria-labelledby="title-3" hidden>
+    <h2 tabindex="-1" id="title-3">Скажи сам</h2><p>Скажи, во сколько ты завтракаешь, и отметь игру как выполненную.</p>
+
+
+
+
+
+
+    <details class="model"><summary>Сверься после своей попытки</summary><p><span class="cn" lang="zh-Hans">我七点吃早饭。</span></p></details>
+
+
+    <button id="complete" class="button" type="button">Отметить как выполненное</button><p class="feedback" id="complete-status" role="status"></p>
+
+  </section>
+  <footer class="footer"><button class="button soft" id="back" type="button">Назад</button><output id="stage-status" aria-live="polite"></output><button class="button" id="next" type="button">Дальше</button><a class="button" id="home" href="../index.html" hidden>В кабинет</a></footer>
+  <dialog id="teacher" aria-labelledby="teacher-title"><form method="dialog"><button class="button soft" type="submit">Закрыть</button></form><h2 id="teacher-title">Как выполнить</h2><ol><li>На один будильник — одно действие. Фраза с 早饭 закрепляет урок. В последнем раунде можно ответить жестом, потом повторить слово вслух.</li></ol><h3>Первые ответы</h3><p id="teacher-score"></p><p>Для устной части попросите ответить без образца. Результаты страницы остаются в этом браузере.</p></dialog>
+  <noscript><p>Для переключения этапов включите JavaScript.</p></noscript>
+</main>
+<script type="application/json" id="unit-data">{"student":"askar","slug":"2026-12-20-home-clock","kid":true,"stages":[{"questions":[{"ask":"Что показал синий будильник?","options":[{"label":"Семь","art":"07:00"},{"label":"Восемь","art":"08:00"}],"answer":0,"correct":"Да, 七点.","hint":"Назови цифру перед 点.","listen":"a20-home-seven"},{"ask":"Во сколько панда завтракает?","options":[{"label":"Семь","art":"07:00"},{"label":"Восемь","art":"08:00"}],"answer":1,"correct":"Да, 八点.","hint":"Время звучит перед 吃早饭.","listen":"a20-home-eight"}]},{"questions":[{"ask":"Что налить?","options":[{"label":"Чай","art":"media/team-studio/tea.webp"},{"label":"Вода","art":"media/team-studio/water.webp"}],"answer":1,"correct":"Да, 水 — вода.","hint":"Найди слово после 我要."}]},{}]}</script>
+</body>
+</html>

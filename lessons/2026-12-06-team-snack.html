@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Перекус для команды · Аскар</title>
+  <link rel="stylesheet" href="lesson-studio-v2.css">
+  <link rel="stylesheet" href="lesson-nov27.css?v=route">
+  <link rel="stylesheet" href="lesson-route.css">
+  <link rel="stylesheet" href="dec06.css">
+  <link rel="stylesheet" href="team-studio.css">
+  <script type="module" src="dec06-askar.js?v=studio1"></script>
+</head>
+<body class="dec06 team-studio" data-theme="field" style="--accent:#18594b">
+<main>
+  <nav class="top" aria-label="Навигация"><a href="../index.html">В кабинет</a><a href="homework-team-boxes.html">Домашка после 6 декабря</a><button class="btn secondary" id="lesson-teacher-open" type="button">Сценарий урока</button></nav>
+  <div class="team-heading">
+  <p class="dec-kicker">6 декабря · игра в буфет</p>
+  <h1 class="journey-title">Перекус для команды</h1>
+  </div>
+  <nav id="lesson-route" aria-label="Этапы" hidden><ol><li><a href="#warmup" data-stage>Разминка</a></li><li><a href="#menu" data-stage>Слова</a></li><li><a href="#practice" data-stage>Проба</a></li><li><a href="#counter" data-stage>Буфет</a></li><li><a href="#switch" data-stage>Твой заказ</a></li><li><a href="#exit" data-stage>Итог</a></li></ol><progress id="lesson-progress" value="1" max="6" aria-label="Позиция"></progress></nav>
+  <div class="team-toolbar"><button class="btn secondary" type="button" id="audio-speed" aria-label="Пониженная скорость озвучки" aria-pressed="false">Обычный темп</button></div>
+  <p id="lesson-audio-status" class="status listen-status" role="status"></p>
+  <header class="cover-lesson" id="lesson-cover">
+    <img src="media/dec06/cover.webp" width="1280" height="720" alt="Панды-футболисты у буфета рядом с полем">
+    <div class="cover-copy"><p>Матч закончился. Игроки проголодались, а ты сегодня принимаешь заказы.</p><button class="btn secondary" type="button" data-clip="media/team-studio/guide-snack.mp3" >Послушать задание</button></div>
+  </header>
+  <section class="sheet lesson-block" id="warmup" aria-labelledby="warmup-title">
+    <h2 id="warmup-title">Что панда принесла с собой?</h2>
+    <p>Назови картинку по-китайски, затем послушай и покажи нужную.</p>
+      <button type="button" class="btn secondary" data-clip="media/riddle-fair/studio/appleword.mp3">Слушать слово</button>
+      <div class="dec-check" id="apple-warm" data-answer="apple" data-success="苹果！Яблоко нашлось." data-hint="Послушай слово ещё раз."><h3>Что ты услышал?</h3><div class="dec-choices"><button class="btn secondary" type="button" data-choice="ball">⚽ Мяч</button><button class="btn secondary" type="button" data-choice="apple">🍎 Яблоко</button><button class="btn secondary" type="button" data-choice="water">💧 Вода</button></div><p role="status" class="dec-status"></p></div>
+      <p>Теперь покажи, как ты пьёшь воду. Скажи <span lang="zh-Hans">喝水</span>. Назови ещё пару любимых слов с ярмарки.</p>
+      <div class="team-visual-note"><p>Услышь знакомое слово внутри фразы.</p><button class="btn secondary" type="button" data-clip="media/team-studio/hear-in-context.mp3" >Что пьёт игрок?</button><details class="hint dec-note"><summary>Текст записи</summary><p><span lang="zh-Hans">我喝水。你喝什么？</span> · Wǒ hē shuǐ. Nǐ hē shénme?</p></details></div>
+  </section>
+  <section class="sheet lesson-block" id="menu" aria-labelledby="menu-title">
+    <h2 id="menu-title">Что сегодня в меню?</h2>
+    <p>Послушай и повтори. Покажи, что едят, а что пьют.</p>
+      <div class="dec-grid"><article class="dec-card" data-food-art="rice"><strong class="dec-zh" lang="zh-Hans">米饭</strong><span class="dec-pinyin">mǐfàn</span><div>варёный рис</div><button type="button" class="btn secondary" data-clip="media/dec06/rice.mp3">Послушать</button></article><article class="dec-card" data-food-art="tea"><strong class="dec-zh" lang="zh-Hans">茶</strong><span class="dec-pinyin">chá</span><div>чай</div><button type="button" class="btn secondary" data-clip="media/dec06/tea.mp3">Послушать</button></article><article class="dec-card" data-food-art="bao"><strong class="dec-zh" lang="zh-Hans">我要……</strong><span class="dec-pinyin">wǒ yào…</span><div>я хочу… / мне, пожалуйста</div><button type="button" class="btn secondary" data-clip="media/dec06/want.mp3">Послушать</button></article></div>
+      <div class="dec-check" id="tea-menu" data-answer="tea" data-success="喝茶 — пить чай." data-hint="Мысленно возьми чашку. Что в ней?"><h3>Что из нового можно пить?</h3><div class="dec-choices"><button class="btn secondary" type="button" data-choice="rice">🍚 Рис</button><button class="btn secondary" type="button" data-choice="tea">🍵 Чай</button></div><p role="status" class="dec-status"></p></div>
+  </section>
+  <section class="sheet lesson-block" id="practice" aria-labelledby="practice-title">
+    <h2 id="practice-title">Команда у стойки</h2>
+    <p>Ты пришёл в буфет. Попроси булочку по-китайски. Потом послушай и проверь.</p>
+      <button type="button" class="btn secondary" data-clip="media/dec06/want.mp3">Послушать пример</button>
+      <details class="hint dec-note"><summary>Фраза для сверки</summary><p><span lang="zh-Hans">我要包子。</span> · Wǒ yào bāozi.</p></details>
+      <div class="dec-check" id="eat-drink" data-answer="tea" data-success="Да! Скажи сам: 我要茶。" data-hint="Найди 茶. 水 — вода, 米饭 — рис."><h3>Кто просит чай?</h3><div class="dec-choices"><button class="btn secondary" type="button" data-choice="tea"><span lang="zh-Hans">我要茶。</span><span class="dec-pinyin" lang="zh-Latn">Wǒ yào chá.</span></button><button class="btn secondary" type="button" data-choice="water"><span lang="zh-Hans">我要水。</span><span class="dec-pinyin" lang="zh-Latn">Wǒ yào shuǐ.</span></button><button class="btn secondary" type="button" data-choice="rice"><span lang="zh-Hans">我要米饭。</span><span class="dec-pinyin" lang="zh-Latn">Wǒ yào mǐfàn.</span></button></div><p role="status" class="dec-status"></p></div>
+      <p>Поменяй булочку в своей фразе на воду. Преподаватель подаст то, что услышал.</p>
+  </section>
+  <section class="sheet lesson-block" id="counter" aria-labelledby="counter-title">
+    <h2 id="counter-title">Собери заказы игроков</h2>
+    <div class="dec-card" data-game="orders" data-ready="false"><p>Послушай гостя. Выбери одно блюдо и один напиток. Потом проверь поднос. Два заказа основные, третий можно взять как бонус.</p><p class="dec-badge" data-round></p><div class="lock-track" data-lock-track aria-hidden="true" hidden></div><div class="actions"><button class="btn" type="button" data-listen>Слушать</button></div><div class="game-options dec-note" data-options></div><p class="dec-status" role="status"></p><details class="hint"><summary>Текст записи</summary><p lang="zh-Hans" data-transcript></p></details><div class="actions"><button type="button" class="btn secondary" data-check hidden>Проверить поднос</button><button type="button" class="btn" data-more hidden>Следующий заказ</button></div><details class="hint team-teacher-score"><summary>Первый ответ по раундам</summary><p data-first-score>С первой попытки: пока нет результатов.</p><p>Проверь отдельно, был ли ответ по аудио или по тексту.</p></details></div>
+  </section>
+  <section class="sheet lesson-block" id="switch" aria-labelledby="switch-title">
+    <h2 id="switch-title">Теперь заказывает капитан</h2>
+    <p>Послушай сотрудника буфета. Выбери один продукт и закажи его по-китайски.</p>
+      <button class="btn secondary" type="button" data-clip="media/team-studio/ask-order.mp3" >Сотрудник буфета</button><details class="hint dec-note"><summary>Текст записи</summary><p><span lang="zh-Hans">你好！你要什么？</span> · Nǐ hǎo! Nǐ yào shénme?</p></details>
+      <div class="team-role" data-role-card="rice bao dumplings tea water">
+        <div class="team-product-row" data-role-options></div>
+        <p class="dec-status" role="status"></p>
+        <details class="hint" hidden><summary>Сверить свою фразу</summary><p><span lang="zh-Hans"></span><span class="dec-pinyin" lang="zh-Latn"></span></p></details>
+      </div><p>Если легко, добавь напиток с <span lang="zh-Hans">和</span> и поменяйтесь ролями.</p>
+  </section>
+  <section class="sheet lesson-block" id="exit" aria-labelledby="exit-title">
+    <h2 id="exit-title">Последний заказ</h2>
+    <p>Повернись к преподавателю. Послушай и скажи, что игрок заказал. Потом выбери ответ.</p><button type="button" class="btn secondary" data-clip="media/dec06/exit.mp3">Послушать заказ</button>
+      <div class="dec-check" id="last-order" data-answer="water-rice" data-success="对！水和米饭。" data-hint="Прислушайся к обоим словам после 我要."><h3>Что на подносе?</h3><div class="dec-choices"><button class="btn secondary" type="button" data-choice="tea-rice">🍵 Чай и рис</button><button class="btn secondary" type="button" data-choice="water-bao">💧 Вода и баоцзы</button><button class="btn secondary" type="button" data-choice="water-rice">💧 Вода и рис</button></div><p role="status" class="dec-status"></p></div>
+      <details class="hint dec-note"><summary>Текст записи</summary><p><span lang="zh-Hans">我要水和米饭。</span></p></details><p>Покажи пальцами: сколько новых слов ты готов назвать без подсказки?</p><p><a class="btn secondary" href="homework-team-boxes.html">Открыть домашнюю игру</a></p>
+  </section>
+  <footer id="lesson-footer" hidden><button class="btn secondary" id="lesson-back" type="button">Назад</button><span id="lesson-count"></span><button class="btn" id="lesson-next" type="button">Дальше</button><a class="btn" id="lesson-home" href="../index.html" hidden>В кабинет</a></footer>
+  <dialog id="lesson-teacher" aria-labelledby="teacher-title">
+    <form method="dialog"><button class="btn secondary">Закрыть</button></form>
+    <h2 id="teacher-title">Сценарий урока · 40 минут</h2>
+    <ol>
+      <li>5 мин. Вспомнить две разгадки ярмарки. Услышь слово и покажи картинку.</li>
+      <li>5 мин. Показать рис и чай, затем дать две модели с 我要. Подключить жесты «ем» и «пью».</li>
+      <li>5 мин. Заменить знакомое слово в модели и прочитать одну короткую карточку с пиньинем. По карточке выбрать продукт.</li>
+      <li>12 мин. Собрать два заказа. Третий оставить на случай, если первые два получились. Между заказами дать сменить позу или показать слово жестом.</li>
+      <li>9 мин. Поиграть в покупателя и сотрудника буфета. Ребёнок делает один заказ целой фразой. Если легко, поменяться ролями.</li>
+      <li>4 мин. В новом заказе сначала ответить самостоятельно. Отдельно отметить, что ребёнок понял на слух и какую фразу узнал по карточке.</li>
+    </ol>
+  </dialog>
+</main>
+</body>
+</html>

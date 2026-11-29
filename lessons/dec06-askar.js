@@ -1,4 +1,5 @@
 import {playClip, startRoute, wireChoices, wireCompletion} from './dec06-activities.js?v=studio1';
+import {foods, productArt} from './team-studio.js';
 
 const fair = 'media/riddle-fair/';
 const images = {
@@ -12,11 +13,18 @@ const lockRounds = [
   {clip:'crab', answer:'crab', text:'我会往左走，也会往右走。我有两把大剪刀。我是什么？', options:['elephant','goalie','crab']},
   {clip:'goalie', answer:'goalie', text:'我是一个球员。我站在球门前，可以用手接球。我是谁？', options:['goalie','phone','elephant']},
 ];
+const orders = [
+  {clip:'rice-tea', food:'rice', drink:'tea', text:'你好！我要米饭和茶，谢谢！'},
+  {clip:'bao-water', food:'bao', drink:'water', text:'你好！我要包子和水，谢谢！'},
+  {clip:'dumplings-tea', food:'dumplings', drink:'tea', text:'你好！我要饺子和茶，谢谢！'},
+];
 
 function setupGame(game) {
-  const rounds = lockRounds;
+  const locks = game.dataset.game === 'locks';
+  const rounds = locks ? lockRounds : orders;
   const listen = game.querySelector('[data-listen]');
   const next = game.querySelector('[data-more]');
+  const check = game.querySelector('[data-check]');
   const options = game.querySelector('[data-options]');
   const status = game.querySelector('[role=status]');
   const transcript = game.querySelector('[data-transcript]');
@@ -28,6 +36,7 @@ function setupGame(game) {
   let heard = false;
   let tried = false;
   let firstCorrect = 0;
+  const selected = new Map();
 
   function needsPrompt() {
     if (heard || transcript.closest('details').open) return false;
@@ -36,6 +45,7 @@ function setupGame(game) {
   }
 
   function drawLocks(opened) {
+    if (!locks) return;
     lockTrack.hidden = false;
     lockTrack.replaceChildren(...rounds.map((_, i) => {
       const icon = document.createElement('span');
@@ -51,11 +61,16 @@ function setupGame(game) {
     if (score) score.textContent = `С первой попытки: ${firstCorrect} из ${index+1}.`;
     drawLocks(index + 1);
     for (const button of options.querySelectorAll('button')) button.disabled = true;
+    check.disabled = true;
     playClip(effect);
     next.hidden = index === rounds.length - 1;
     if (next.hidden) {
       game.dataset.ready = 'true';
-      status.textContent += ' Все пять замков открыты! Переходи к финишу.';
+      status.textContent += locks ? ' Все пять замков открыты! Переходи к финишу.' : ' Все заказы готовы! Теперь твоя очередь.';
+    } else if (!locks && index === rounds.length - 2) {
+      game.dataset.ready = 'true';
+      next.textContent = 'Бонусный заказ';
+      status.textContent += ' Два заказа готовы. Можно идти дальше.';
     }
   }
 
@@ -77,17 +92,37 @@ function setupGame(game) {
     }
   }
 
-  function addOption(id) {
+  function chooseFood(group, id, button) {
+    selected.set(group,id);
+    for (const option of options.querySelectorAll(`[data-group=${group}]`)) {
+      option.setAttribute('aria-pressed', String(option === button));
+    }
+    const tray = [...selected.values()].map(item=>foods[item].name.toLowerCase());
+    status.textContent = `На подносе: ${tray.join(' и ')}.`;
+  }
+
+  function addOption(id, group, container = options) {
     const button = document.createElement('button');
     button.className = 'btn secondary';
     button.type = 'button';
     button.dataset.item = id;
-    const image = new Image();
-    image.src = `${fair}${id}.webp`;
-    image.alt = '';
-    button.append(image,images[id][1]);
-    button.addEventListener('click',()=>{ if (!done) chooseLock(id,button); });
-    options.append(button);
+    if (locks) {
+      const image = new Image();
+      image.src = `${fair}${id}.webp`;
+      image.alt = '';
+      button.append(image);
+    } else {
+      button.append(productArt(id));
+      button.dataset.group = group;
+      button.setAttribute('aria-pressed','false');
+    }
+    button.append(locks ? images[id][1] : foods[id].name);
+    button.addEventListener('click',()=>{
+      if (done) return;
+      if (locks) chooseLock(id,button);
+      else chooseFood(group,id,button);
+    });
+    container.append(button);
   }
 
   function render() {
@@ -95,22 +130,57 @@ function setupGame(game) {
     done = false;
     heard = false;
     tried = false;
+    selected.clear();
     options.replaceChildren();
-    game.querySelector('[data-round]').textContent = `Замок ${index + 1} из ${rounds.length}`;
+    game.querySelector('[data-round]').textContent = `${locks ? 'Замок' : 'Заказ'} ${index + 1} из ${rounds.length}`;
     drawLocks(index);
     transcript.textContent = round.text;
     transcript.closest('details').open = false;
     status.textContent = '';
     next.hidden = true;
-    next.textContent = 'Следующий замок';
+    next.textContent = locks ? 'Следующий замок' : 'Следующий заказ';
     if (echo) echo.hidden = true;
-    round.options.forEach(addOption);
+    check.hidden = locks;
+    check.disabled = false;
+    if (locks) round.options.forEach(id => addOption(id));
+    else {
+      for (const [group, title, items] of [
+        ['food','Еда',['rice','bao','dumplings']], ['drink','Напитки',['water','tea']],
+      ]) {
+        const field = document.createElement('fieldset');
+        const legend = document.createElement('legend');
+        const row = document.createElement('div');
+        legend.textContent = title;
+        row.className = 'team-product-row';
+        items.forEach(id => addOption(id,group,row));
+        field.append(legend,row);
+        options.append(field);
+      }
+    }
   }
 
   listen.addEventListener('click',()=>{
     const clip = rounds[index].clip;
     heard = true;
-    playClip(`${fair}studio/${clip}.mp3`,listen);
+    playClip(locks ? `${fair}studio/${clip}.mp3` : `media/dec06/order-${clip}.mp3`,listen);
+  });
+  check.addEventListener('click',()=>{
+    if (needsPrompt()) return;
+    if (selected.size < 2) {
+      status.textContent = 'Выбери одно блюдо и один напиток.';
+      return;
+    }
+    const {food, drink} = rounds[index];
+    const foodOK = selected.get('food') === food;
+    const drinkOK = selected.get('drink') === drink;
+    if (!foodOK || !drinkOK) {
+      tried = true;
+      status.textContent = foodOK ? 'Блюдо верное. Переслушай, что гость хочет пить.' :
+        drinkOK ? 'Напиток верный. Переслушай, что гость хочет съесть.' : 'Переслушай заказ. Найди блюдо и напиток после 我要.';
+      return;
+    }
+    status.textContent = `Заказ готов! ${foods[food].word}和${foods[drink].word}。`;
+    finish('media/homework-penalties/goal.mp3');
   });
   next.addEventListener('click',()=>{
     index++;

@@ -1,0 +1,166 @@
+{
+  "branch": "drafts/december-2026",
+  "pagesBranch": "main",
+  "repo": "igachinese/askarchinese",
+  "entries": [
+    {
+      "date": "2026-12-06",
+      "minutes": 40,
+      "lesson": {
+        "title": "Перекус для команды",
+        "page": "lessons/2026-12-06-team-snack.html",
+        "files": [
+          "lessons/2026-12-06-team-snack.html",
+          "lessons/dec06-activities.js",
+          "lessons/dec06-askar.js",
+          "lessons/dec06.css",
+          "lessons/lesson-nov27.css",
+          "lessons/lesson-route.css",
+          "lessons/lesson-route.js",
+          "lessons/lesson-studio-v2.css",
+          "lessons/media/dec06/cover.webp",
+          "lessons/media/dec06/exit.mp3",
+          "lessons/media/dec06/order-bao-water.mp3",
+          "lessons/media/dec06/order-dumplings-tea.mp3",
+          "lessons/media/dec06/order-rice-tea.mp3",
+          "lessons/media/dec06/rice.mp3",
+          "lessons/media/dec06/tea.mp3",
+          "lessons/media/dec06/want.mp3",
+          "lessons/media/homework-penalties/goal.mp3",
+          "lessons/media/riddle-fair/studio/appleword.mp3",
+          "lessons/media/team-studio/ask-order.mp3",
+          "lessons/media/team-studio/bao.webp",
+          "lessons/media/team-studio/dumplings.webp",
+          "lessons/media/team-studio/guide-snack.mp3",
+          "lessons/media/team-studio/hear-in-context.mp3",
+          "lessons/media/team-studio/rice.webp",
+          "lessons/media/team-studio/tea.webp",
+          "lessons/media/team-studio/water.webp",
+          "lessons/team-studio.css",
+          "lessons/team-studio.js"
+        ]
+      },
+      "homework": {
+        "title": "Коробки для команды",
+        "page": "lessons/homework-team-boxes.html",
+        "files": [
+          "lessons/dec06-activities.js",
+          "lessons/dec06.css",
+          "lessons/dec13-packing.css",
+          "lessons/dec13-packing.js",
+          "lessons/homework-team-boxes.html",
+          "lessons/lesson-nov27.css",
+          "lessons/lesson-route.css",
+          "lessons/lesson-route.js",
+          "lessons/lesson-studio-v2.css",
+          "lessons/media/dec13/home-dumplings-water.mp3",
+          "lessons/media/dec13/home-rice.mp3",
+          "lessons/media/dec13/home-tea.mp3",
+          "lessons/media/homework-penalties/goal.mp3",
+          "lessons/media/team-studio/bao.webp",
+          "lessons/media/team-studio/boxes.webp",
+          "lessons/media/team-studio/dumplings.webp",
+          "lessons/media/team-studio/guide-boxes.mp3",
+          "lessons/media/team-studio/reading-bao.mp3",
+          "lessons/media/team-studio/rice.webp",
+          "lessons/media/team-studio/tea.webp",
+          "lessons/media/team-studio/water.webp",
+          "lessons/team-studio.css",
+          "lessons/team-studio.js"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-13",
+      "minutes": 40,
+      "lesson": {
+        "title": "Завтрак перед матчем",
+        "page": "lessons/2026-12-13-team-breakfast.html",
+        "files": [
+          "lessons/2026-12-13-team-breakfast.html",
+          "lessons/dec06-activities.js",
+          "lessons/dec06.css",
+          "lessons/dec13-packing.css",
+          "lessons/dec13-packing.js",
+          "lessons/lesson-nov27.css",
+          "lessons/lesson-route.css",
+          "lessons/lesson-route.js",
+          "lessons/lesson-studio-v2.css",
+          "lessons/media/dec13/cover.webp",
+          "lessons/media/dec13/finish.mp3",
+          "lessons/media/dec13/milk.mp3",
+          "lessons/media/dec13/recall.mp3",
+          "lessons/media/dec13/tasty.mp3",
+          "lessons/media/dec13/team-milk.mp3",
+          "lessons/media/dec13/team-tea.mp3",
+          "lessons/media/dec13/team-water.mp3",
+          "lessons/media/homework-penalties/goal.mp3",
+          "lessons/media/team-studio/bao.webp",
+          "lessons/media/team-studio/coach-order.mp3",
+          "lessons/media/team-studio/dumplings.webp",
+          "lessons/media/team-studio/guide-breakfast.mp3",
+          "lessons/media/team-studio/milk.webp",
+          "lessons/media/team-studio/reading-rice.mp3",
+          "lessons/media/team-studio/rice.webp",
+          "lessons/media/team-studio/tea.webp",
+          "lessons/media/team-studio/water.webp",
+          "lessons/team-studio.css",
+          "lessons/team-studio.js"
+        ]
+      },
+      "homework": {
+        "title": "Три заявки для панды",
+        "page": "lessons/2026-12-13-home-breakfast.html",
+        "files": [
+          "lessons/2026-12-13-home-breakfast.html",
+          "lessons/december-run.js",
+          "lessons/media/dec13/cover.webp",
+          "lessons/media/december-voices/a13-home-a.mp3",
+          "lessons/media/december-voices/a13-home-b.mp3",
+          "lessons/media/team-studio/bao.webp",
+          "lessons/media/team-studio/dumplings.webp",
+          "lessons/media/team-studio/rice.webp",
+          "lessons/media/team-studio/tea.webp",
+          "lessons/media/team-studio/water.webp"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-20",
+      "minutes": 40,
+      "lesson": {
+        "title": "Завтрак по часам",
+        "page": "lessons/2026-12-20-panda-clock.html",
+        "files": [
+          "lessons/2026-12-20-panda-clock.html",
+          "lessons/december-run.js",
+          "lessons/media/december-a20/cover.webp",
+          "lessons/media/december-a20/morning.mp3",
+          "lessons/media/december-voices/a20-breakfast.mp3",
+          "lessons/media/december-voices/a20-clock.mp3",
+          "lessons/media/december-voices/a20-eight.mp3",
+          "lessons/media/december-voices/a20-exit.mp3",
+          "lessons/media/december-voices/a20-round.mp3",
+          "lessons/media/december-voices/a20-seven.mp3",
+          "lessons/media/team-studio/milk.webp",
+          "lessons/media/team-studio/rice.webp",
+          "lessons/media/team-studio/tea.webp",
+          "lessons/media/team-studio/water.webp"
+        ]
+      },
+      "homework": {
+        "title": "Будильник панды",
+        "page": "lessons/2026-12-20-home-clock.html",
+        "files": [
+          "lessons/2026-12-20-home-clock.html",
+          "lessons/december-run.js",
+          "lessons/media/december-a20/cover.webp",
+          "lessons/media/december-voices/a20-home-eight.mp3",
+          "lessons/media/december-voices/a20-home-seven.mp3",
+          "lessons/media/team-studio/tea.webp",
+          "lessons/media/team-studio/water.webp"
+        ]
+      }
+    }
+  ]
+}

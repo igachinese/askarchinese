@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Завтрак по часам · Аскар</title>
+  <link rel="stylesheet" href="./december.css">
+  <script src="december-run.js" defer></script>
+</head>
+<body class="kid">
+<main>
+  <nav class="top" aria-label="Навигация"><a href="../index.html">‹ В кабинет</a><a href="2026-12-20-home-clock.html">Домашнее задание</a><button id="teacher-open" class="button soft" type="button">Сценарий урока</button></nav>
+  <header class="title"><p class="kicker">20 декабря · урок · 40 мин</p><h1>Завтрак по часам</h1></header>
+  <nav class="route" aria-label="Этапы урока"><div class="rail"><a data-stage href="#stage-1">Разминка</a><a data-stage href="#stage-2">Часы</a><a data-stage href="#stage-3">Старт</a><a data-stage href="#stage-4">Игра</a><a data-stage href="#stage-5">Говори</a><a data-stage href="#stage-6">Финиш</a></div><progress id="route-progress" max="6" value="1" aria-label="Позиция в уроке"></progress></nav>
+  <div class="toolbar"><button class="button soft sound" id="ambient" aria-pressed="false" type="button">Звук сцены</button><button id="speed" class="button soft" aria-pressed="false" aria-label="Медленный темп аудио" type="button">Темп 1×</button></div>
+  <p id="audio-status" class="feedback" role="status"></p>
+  <figure id="cover" class="cover"><img width="1280" height="720" src="media/december-a20/cover.webp" alt="Панда завтракает рядом с футбольным полем"><figcaption>Капитан перепутал время. Слушай часы, собери ему завтрак и скажи, когда сам завтракаешь.</figcaption></figure>
+  <section id="stage-1" class="stage" aria-labelledby="title-1">
+    <h2 tabindex="-1" id="title-1">Закажи завтрак</h2><p>Назови любой продукт по картинке. Потом попроси его по-китайски.</p>
+
+    <div class="cards"><article class="card"><img src="media/team-studio/rice.webp" alt="" loading="lazy" width="384" height="384"><strong><span class="cn" lang="zh-Hans">米饭</span></strong><span class="py" lang="zh-Latn">mǐfàn</span><span>рис</span></article><article class="card"><img src="media/team-studio/tea.webp" alt="" loading="lazy" width="384" height="384"><strong><span class="cn" lang="zh-Hans">茶</span></strong><span class="py" lang="zh-Latn">chá</span><span>чай</span></article><article class="card"><img src="media/team-studio/water.webp" alt="" loading="lazy" width="384" height="384"><strong><span class="cn" lang="zh-Hans">水</span></strong><span class="py" lang="zh-Latn">shuǐ</span><span>вода</span></article></div>
+
+
+
+
+    <details class="model"><summary>Сверься после своей попытки</summary><p><span class="cn" lang="zh-Hans">你好！我要水。</span></p></details>
+
+
+
+
+  </section>
+  <section id="stage-2" class="stage" aria-labelledby="title-2" hidden>
+    <h2 tabindex="-1" id="title-2">Который час у капитана?</h2><p>Покажи стрелками руками семь и восемь. Послушай обе модели и скажи «завтрак».</p>
+
+    <div class="cards"><article class="card"><span class="clock" aria-hidden="true"><b>12</b><b>3</b><b>6</b><b>9</b><i class="hour" style="transform:rotate(210deg)"></i><i style="transform:rotate(0deg)"></i></span><strong><span class="cn" lang="zh-Hans">七点</span></strong><span class="py" lang="zh-Latn">qī diǎn</span><span>семь часов</span><div class="clip"><button class="button soft sound" aria-pressed="false" type="button" data-clip="a20-seven">Услышь «семь»</button><details data-transcript="a20-seven"><summary>Текст записи</summary><p><span class="cn" lang="zh-Hans">七点。现在七点。</span> <span class="py" lang="zh-Latn">Qī diǎn. Xiànzài qī diǎn.</span></p></details></div></article><article class="card"><span class="clock" aria-hidden="true"><b>12</b><b>3</b><b>6</b><b>9</b><i class="hour" style="transform:rotate(240deg)"></i><i style="transform:rotate(0deg)"></i></span><strong><span class="cn" lang="zh-Hans">八点</span></strong><span class="py" lang="zh-Latn">bā diǎn</span><span>восемь часов</span><div class="clip"><button class="button soft sound" aria-pressed="false" type="button" data-clip="a20-eight">Услышь «восемь»</button><details data-transcript="a20-eight"><summary>Текст записи</summary><p><span class="cn" lang="zh-Hans">八点。现在八点。</span> <span class="py" lang="zh-Latn">Bā diǎn. Xiànzài bā diǎn.</span></p></details></div></article><article class="card"><img src="media/team-studio/rice.webp" alt="" loading="lazy" width="384" height="384"><strong><span class="cn" lang="zh-Hans">早饭</span></strong><span class="py" lang="zh-Latn">zǎofàn</span><span>завтрак</span><div class="clip"><button class="button soft sound" aria-pressed="false" type="button" data-clip="a20-breakfast">Услышь «завтрак»</button><details data-transcript="a20-breakfast"><summary>Текст записи</summary><p><span class="cn" lang="zh-Hans">早饭。我七点吃早饭。</span> <span class="py" lang="zh-Latn">Zǎofàn. Wǒ qī diǎn chī zǎofàn.</span></p></details></div></article></div>
+
+
+
+
+
+
+
+
+
+  </section>
+  <section id="stage-3" class="stage" aria-labelledby="title-3" hidden>
+    <h2 tabindex="-1" id="title-3">Найди часы</h2><p>Сначала включи звук, потом покажи правильный будильник.</p>
+
+
+
+    <div class="clip"><button class="button soft sound" aria-pressed="false" type="button" data-clip="a20-clock">Часы капитана</button><details data-transcript="a20-clock"><summary>Текст записи</summary><p><span class="cn" lang="zh-Hans">现在七点。</span> <span class="py" lang="zh-Latn">Xiànzài qī diǎn.</span></p></details></div>
+    <article class="question" data-question><h3>Которые часы звенят?</h3><div class="choices"><button class="choice" type="button" data-answer="0"><span class="clock" aria-hidden="true"><b>12</b><b>3</b><b>6</b><b>9</b><i class="hour" style="transform:rotate(240deg)"></i><i style="transform:rotate(0deg)"></i></span><span class="visually-hidden">Восемь часов</span></button><button class="choice" type="button" data-answer="1"><span class="clock" aria-hidden="true"><b>12</b><b>3</b><b>6</b><b>9</b><i class="hour" style="transform:rotate(210deg)"></i><i style="transform:rotate(0deg)"></i></span><span class="visually-hidden">Семь часов</span></button><button class="choice" type="button" data-answer="2"><span class="clock" aria-hidden="true"><b>12</b><b>3</b><b>6</b><b>9</b><i class="hour" style="transform:rotate(270deg)"></i><i style="transform:rotate(0deg)"></i></span><span class="visually-hidden">Девять часов</span></button></div><p class="feedback" role="status"></p></article>
+
+
+
+
+
+
+  </section>
+  <section id="stage-4" class="stage" aria-labelledby="title-4" hidden>
+    <h2 tabindex="-1" id="title-4">Собери завтрак вовремя</h2><p>Сначала поймай время, потом найди напиток.</p>
+
+
+
+    <div class="clip"><button class="button soft sound" aria-pressed="false" type="button" data-clip="a20-round">Заказ капитана</button><details data-transcript="a20-round"><summary>Текст записи</summary><p><span class="cn" lang="zh-Hans">我八点吃早饭。我要茶。</span> <span class="py" lang="zh-Latn">Wǒ bā diǎn chī zǎofàn. Wǒ yào chá.</span></p></details></div>
+    <article class="question" data-question><h3>Когда капитан завтракает?</h3><div class="choices"><button class="choice" type="button" data-answer="0"><span class="clock" aria-hidden="true"><b>12</b><b>3</b><b>6</b><b>9</b><i class="hour" style="transform:rotate(210deg)"></i><i style="transform:rotate(0deg)"></i></span><span class="visually-hidden">Семь</span></button><button class="choice" type="button" data-answer="1"><span class="clock" aria-hidden="true"><b>12</b><b>3</b><b>6</b><b>9</b><i class="hour" style="transform:rotate(240deg)"></i><i style="transform:rotate(0deg)"></i></span><span class="visually-hidden">Восемь</span></button></div><p class="feedback" role="status"></p></article><article class="question" data-question><h3>Что он хочет пить?</h3><div class="choices"><button class="choice" type="button" data-answer="0"><img src="media/team-studio/tea.webp" alt="" loading="lazy" width="384" height="384"><span>Чай</span></button><button class="choice" type="button" data-answer="1"><img src="media/team-studio/water.webp" alt="" loading="lazy" width="384" height="384"><span>Вода</span></button><button class="choice" type="button" data-answer="2"><img src="media/team-studio/milk.webp" alt="" loading="lazy" width="384" height="384"><span>Молоко</span></button></div><p class="feedback" role="status"></p></article>
+
+
+
+
+
+
+  </section>
+  <section id="stage-5" class="stage" aria-labelledby="title-5" hidden>
+    <h2 tabindex="-1" id="title-5">Когда ты завтракаешь?</h2><p>Покажи на часах семь или восемь. Скажи, когда завтракаешь. Преподаватель попробует угадать часы.</p>
+
+
+
+
+
+
+    <details class="model"><summary>Сверься после своей попытки</summary><p><span class="cn" lang="zh-Hans">我七点吃早饭。</span></p></details>
+    <details><summary>Подсказка</summary><p>Если легко, попробуй 七点半 — семь тридцать. Покажи длинную стрелку на шести.</p></details>
+
+
+
+  </section>
+  <section id="stage-6" class="stage" aria-labelledby="title-6" hidden>
+    <h2 tabindex="-1" id="title-6">Последний будильник</h2><p>Послушай другой голос. Назови время капитана до выбора картинки.</p>
+
+
+
+    <div class="clip"><button class="button soft sound" aria-pressed="false" type="button" data-clip="a20-exit">Новый голос</button><details data-transcript="a20-exit"><summary>Текст записи</summary><p><span class="cn" lang="zh-Hans">我七点吃早饭。</span> <span class="py" lang="zh-Latn">Wǒ qī diǎn chī zǎofàn.</span></p></details></div>
+    <article class="question" data-question><h3>Во сколько завтрак?</h3><div class="choices"><button class="choice" type="button" data-answer="0"><span class="clock" aria-hidden="true"><b>12</b><b>3</b><b>6</b><b>9</b><i class="hour" style="transform:rotate(270deg)"></i><i style="transform:rotate(0deg)"></i></span><span class="visually-hidden">Девять</span></button><button class="choice" type="button" data-answer="1"><span class="clock" aria-hidden="true"><b>12</b><b>3</b><b>6</b><b>9</b><i class="hour" style="transform:rotate(210deg)"></i><i style="transform:rotate(0deg)"></i></span><span class="visually-hidden">Семь</span></button></div><p class="feedback" role="status"></p></article>
+
+
+
+    <div class="reflection"><p>Покажи руками время, которое сегодня легче всего узнавал.</p></div>
+
+    <div class="after"><p>После урока</p><a class="button soft" href="2026-12-20-home-clock.html">Будильник панды · домашнее задание</a></div>
+  </section>
+  <footer class="footer"><button class="button soft" id="back" type="button">Назад</button><output id="stage-status" aria-live="polite"></output><button class="button" id="next" type="button">Дальше</button><a class="button" id="home" href="../index.html" hidden>В кабинет</a></footer>
+  <dialog id="teacher" aria-labelledby="teacher-title"><form method="dialog"><button class="button soft" type="submit">Закрыть</button></form><h2 id="teacher-title">Сценарий урока · 40 мин</h2><ol><li>5 мин. Изобразить две разгадки жестом и заказать продукт без образца.</li><li>6 мин. Показать 七点 и 八点 на больших часах, 早饭 в знакомой ситуации. 七点半 только для узнавания.</li><li>6 мин. Контраст на слух: выбрать часы. Если сложно, пропустить половину.</li><li>10 мин. Игра на сбор завтрака. Сначала часы и продукт раздельно, затем одна короткая реплика.</li><li>9 мин. Сменить роли, назвать свой завтрак или время одним предложением.</li><li>4 мин. Новое голосовое и рефлексия.</li></ol><h3>Первые ответы</h3><p id="teacher-score"></p><p>Для устной части попросите ответить без образца. Результаты страницы остаются в этом браузере.</p></dialog>
+  <noscript><p>Для переключения этапов включите JavaScript.</p></noscript>
+</main>
+<script type="application/json" id="unit-data">{"student":"askar","slug":"2026-12-20-panda-clock","ambient":"media/december-a20/morning.mp3","kid":true,"stages":[{},{},{"questions":[{"ask":"Которые часы звенят?","options":[{"label":"Восемь часов","art":"08:00"},{"label":"Семь часов","art":"07:00"},{"label":"Девять часов","art":"09:00"}],"answer":1,"correct":"Да, 七点.","hint":"Скажи или покажи цифру перед 点.","listen":"a20-clock"}]},{"questions":[{"ask":"Когда капитан завтракает?","options":[{"label":"Семь","art":"07:00"},{"label":"Восемь","art":"08:00"}],"answer":1,"correct":"Да, 八点.","hint":"Слушай то, что звучит до 吃早饭.","listen":"a20-round"},{"ask":"Что он хочет пить?","options":[{"label":"Чай","art":"media/team-studio/tea.webp"},{"label":"Вода","art":"media/team-studio/water.webp"},{"label":"Молоко","art":"media/team-studio/milk.webp"}],"answer":0,"correct":"Точно, 茶!","hint":"Слушай последнее слово.","listen":"a20-round"}]},{},{"questions":[{"ask":"Во сколько завтрак?","options":[{"label":"Девять","art":"09:00"},{"label":"Семь","art":"07:00"}],"answer":1,"correct":"Панда завтракает в семь.","hint":"Прислушайся к цифре перед 点.","listen":"a20-exit"}]}]}</script>
+</body>
+</html>

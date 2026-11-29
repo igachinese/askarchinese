@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Три заявки для панды · Аскар</title>
+  <link rel="stylesheet" href="./december.css">
+  <script src="december-run.js" defer></script>
+</head>
+<body class="kid">
+<main>
+  <nav class="top" aria-label="Навигация"><a href="../index.html">‹ В кабинет</a><a href="2026-12-13-team-breakfast.html">К уроку</a><button id="teacher-open" class="button soft" type="button">Как выполнить</button></nav>
+  <header class="title"><p class="kicker">13 декабря · домашнее задание · 6 мин</p><h1>Три заявки для панды</h1></header>
+  <nav class="route" aria-label="Этапы урока"><div class="rail"><a data-stage href="#stage-1">Слушай</a><a data-stage href="#stage-2">Читай</a><a data-stage href="#stage-3">Итог</a></div><progress id="route-progress" max="3" value="1" aria-label="Позиция в уроке"></progress></nav>
+  <div class="toolbar"><button id="speed" class="button soft" aria-pressed="false" aria-label="Медленный темп аудио" type="button">Темп 1×</button></div>
+  <p id="audio-status" class="feedback" role="status"></p>
+  <figure id="cover" class="cover"><img width="1280" height="720" src="media/dec13/cover.webp" alt="Панды готовят завтрак"><figcaption>Два заказа послушай, третий прочитай. В конце сам попроси любимый продукт.</figcaption></figure>
+  <section id="stage-1" class="stage" aria-labelledby="title-1">
+    <h2 tabindex="-1" id="title-1">Кто что заказал?</h2><p>Включи одну заявку и выбери картинку. Потом открой вторую.</p>
+
+
+
+    <div class="clip"><button class="button soft sound" aria-pressed="false" type="button" data-clip="a13-home-a">Первый заказ</button><details data-transcript="a13-home-a"><summary>Текст записи</summary><p><span class="cn" lang="zh-Hans">你好，我要米饭。</span> <span class="py" lang="zh-Latn">Nǐ hǎo, wǒ yào mǐfàn.</span></p></details></div><div class="clip"><button class="button soft sound" aria-pressed="false" type="button" data-clip="a13-home-b">Второй заказ</button><details data-transcript="a13-home-b"><summary>Текст записи</summary><p><span class="cn" lang="zh-Hans">我要茶，谢谢！</span> <span class="py" lang="zh-Latn">Wǒ yào chá, xièxie!</span></p></details></div>
+    <article class="question" data-question><h3>Что положишь?</h3><div class="choices"><button class="choice" type="button" data-answer="0"><img src="media/team-studio/rice.webp" alt="" loading="lazy" width="384" height="384"><span>Рис</span></button><button class="choice" type="button" data-answer="1"><img src="media/team-studio/bao.webp" alt="" loading="lazy" width="384" height="384"><span>Баоцзы</span></button><button class="choice" type="button" data-answer="2"><img src="media/team-studio/dumplings.webp" alt="" loading="lazy" width="384" height="384"><span>Пельмени</span></button></div><p class="feedback" role="status"></p></article><article class="question" data-question><h3>Что нальёшь?</h3><div class="choices"><button class="choice" type="button" data-answer="0"><img src="media/team-studio/water.webp" alt="" loading="lazy" width="384" height="384"><span>Вода</span></button><button class="choice" type="button" data-answer="1"><img src="media/team-studio/tea.webp" alt="" loading="lazy" width="384" height="384"><span>Чай</span></button></div><p class="feedback" role="status"></p></article>
+
+
+
+
+
+
+  </section>
+  <section id="stage-2" class="stage" aria-labelledby="title-2" hidden>
+    <h2 tabindex="-1" id="title-2">Кому эта карточка?</h2><p>Прочитай фразу с пиньинем, потом выбери продукт.</p>
+
+
+    <div class="reading"><span class="cn" lang="zh-Hans">我要包子。</span><span class="py" lang="zh-Latn">Wǒ yào bāozi.</span></div>
+
+    <article class="question" data-question><h3>Что в заявке?</h3><div class="choices"><button class="choice" type="button" data-answer="0"><img src="media/team-studio/dumplings.webp" alt="" loading="lazy" width="384" height="384"><span>Пельмени</span></button><button class="choice" type="button" data-answer="1"><img src="media/team-studio/rice.webp" alt="" loading="lazy" width="384" height="384"><span>Рис</span></button><button class="choice" type="button" data-answer="2"><img src="media/team-studio/bao.webp" alt="" loading="lazy" width="384" height="384"><span>Баоцзы</span></button></div><p class="feedback" role="status"></p></article>
+
+    <details class="model"><summary>Сверься после своей попытки</summary><p><span class="cn" lang="zh-Hans">我要包子。</span></p></details>
+
+
+
+
+  </section>
+  <section id="stage-3" class="stage" aria-labelledby="title-3" hidden>
+    <h2 tabindex="-1" id="title-3">Твой ход</h2><p>Попроси любой знакомый продукт по-китайски. Если нужно, сверись с образцом.</p>
+
+
+
+
+
+
+    <details class="model"><summary>Сверься после своей попытки</summary><p><span class="cn" lang="zh-Hans">你好！我要水，谢谢！</span></p></details>
+
+    <div class="reflection"><p>Какое слово смог сказать сам?</p></div>
+    <button id="complete" class="button" type="button">Отметить как выполненное</button><p class="feedback" id="complete-status" role="status"></p>
+
+  </section>
+  <footer class="footer"><button class="button soft" id="back" type="button">Назад</button><output id="stage-status" aria-live="polite"></output><button class="button" id="next" type="button">Дальше</button><a class="button" id="home" href="../index.html" hidden>В кабинет</a></footer>
+  <dialog id="teacher" aria-labelledby="teacher-title"><form method="dialog"><button class="button soft" type="submit">Закрыть</button></form><h2 id="teacher-title">Как выполнить</h2><ol><li>Одна игра на 5–7 минут. Молоко в домашнем задании не требуется, потому что в уроке это слово может остаться бонусом.</li></ol><h3>Первые ответы</h3><p id="teacher-score"></p><p>Для устной части попросите ответить без образца. Результаты страницы остаются в этом браузере.</p></dialog>
+  <noscript><p>Для переключения этапов включите JavaScript.</p></noscript>
+</main>
+<script type="application/json" id="unit-data">{"student":"askar","slug":"2026-12-13-home-breakfast","kid":true,"stages":[{"questions":[{"ask":"Что положишь?","options":[{"label":"Рис","art":"media/team-studio/rice.webp"},{"label":"Баоцзы","art":"media/team-studio/bao.webp"},{"label":"Пельмени","art":"media/team-studio/dumplings.webp"}],"answer":0,"correct":"Да, 米饭 — рис.","hint":"Слушай слово после 我要.","listen":"a13-home-a"},{"ask":"Что нальёшь?","options":[{"label":"Вода","art":"media/team-studio/water.webp"},{"label":"Чай","art":"media/team-studio/tea.webp"}],"answer":1,"correct":"Да, 茶 — чай.","hint":"Переслушай короткое слово после 我要.","listen":"a13-home-b"}]},{"questions":[{"ask":"Что в заявке?","options":[{"label":"Пельмени","art":"media/team-studio/dumplings.webp"},{"label":"Рис","art":"media/team-studio/rice.webp"},{"label":"Баоцзы","art":"media/team-studio/bao.webp"}],"answer":2,"correct":"Нашёл баоцзы! Скажи всю фразу.","hint":"Смотри на слово после 我要."}]},{}]}</script>
+</body>
+</html>
