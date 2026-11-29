@@ -4,14 +4,34 @@ const notice = document.querySelector('#lesson-audio-status');
 const player = new Audio();
 let activeClip = '';
 let playRequest = 0;
+let audioButton;
+let reducedSpeed = false;
+const speedButton = document.querySelector('#audio-speed');
+
+function setPlaying(button, playing) {
+  if (!button) return;
+  button.setAttribute('aria-pressed',String(playing));
+  button.classList.toggle('audio-playing',playing);
+}
 
 function stopAudio() {
   ++playRequest;
   player.pause();
+  setPlaying(audioButton, false);
+  audioButton = undefined;
   activeClip = '';
 }
 
-export async function playClip(clip) {
+player.addEventListener('ended', () => setPlaying(audioButton, false));
+window.addEventListener('pagehide', stopAudio);
+speedButton?.addEventListener('click', () => {
+  reducedSpeed = !reducedSpeed;
+  speedButton.setAttribute('aria-pressed', String(reducedSpeed));
+  speedButton.textContent = reducedSpeed ? 'Медленно' : 'Обычный темп';
+  if (audioButton) player.playbackRate = reducedSpeed ? .8 : 1;
+});
+
+export async function playClip(clip, button) {
   if (activeClip === clip && !player.paused) {
     stopAudio();
     notice.textContent = '';
@@ -20,18 +40,24 @@ export async function playClip(clip) {
   stopAudio();
   const request = playRequest;
   activeClip = clip;
+  audioButton = button;
   player.src = clip;
+  player.playbackRate = button && reducedSpeed ? .8 : 1;
+  setPlaying(button, true);
   notice.textContent = '';
   try {
     await player.play();
   } catch {
-    if (request === playRequest) notice.textContent = 'Запись не открылась. Попробуй ещё раз или открой текст.';
+    if (request === playRequest) {
+      setPlaying(button, false);
+      notice.textContent = 'Запись не открылась. Попробуй ещё раз или открой текст.';
+    }
   }
 }
 
 document.addEventListener('click', event => {
   const button = event.target.closest('button[data-clip]');
-  if (button) playClip(button.dataset.clip);
+  if (button) playClip(button.dataset.clip, button);
 });
 
 export function startRoute() {
@@ -49,6 +75,8 @@ export function wireChoices(root = document) {
       if (correct) {
         question.dataset.solved = 'true';
         buttons.forEach(option => { option.disabled = true; });
+        const model = question.querySelector('[data-answer-audio]');
+        if (model) model.hidden = false;
       } else {
         button.disabled = true;
       }

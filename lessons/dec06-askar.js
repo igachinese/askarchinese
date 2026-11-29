@@ -1,13 +1,10 @@
-import {playClip, startRoute, wireChoices, wireCompletion} from './dec06-activities.js';
+import {playClip, startRoute, wireChoices, wireCompletion} from './dec06-activities.js?v=studio1';
+import {foods, productArt} from './team-studio.js';
 
 const fair = 'media/riddle-fair/';
 const images = {
   apple: ['苹果','Яблоко'], phone: ['手机','Телефон'], elephant: ['大象','Слон'],
   crab: ['螃蟹','Краб'], goalie: ['门将','Вратарь'],
-};
-const pantry = {
-  rice: ['米饭','Рис','🍚'], bao: ['包子','Баоцзы',''], dumplings: ['饺子','Пельмени','🥟'],
-  water: ['水','Вода','💧'], tea: ['茶','Чай','🍵'],
 };
 const lockRounds = [
   {clip:'phoneword', answer:'phone', text:'手机', options:['apple','crab','phone']},
@@ -31,10 +28,21 @@ function setupGame(game) {
   const options = game.querySelector('[data-options]');
   const status = game.querySelector('[role=status]');
   const transcript = game.querySelector('[data-transcript]');
+  const echo = game.querySelector('[data-riddle-echo]');
+  const score = game.querySelector('[data-first-score]');
   const lockTrack = game.querySelector('[data-lock-track]');
   let index = 0;
   let done = false;
+  let heard = false;
+  let tried = false;
+  let firstCorrect = 0;
   const selected = new Map();
+
+  function needsPrompt() {
+    if (heard || transcript.closest('details').open) return false;
+    status.textContent = 'Сначала включи запись или открой её текст.';
+    return true;
+  }
 
   function drawLocks(opened) {
     if (!locks) return;
@@ -49,6 +57,8 @@ function setupGame(game) {
 
   function finish(effect) {
     done = true;
+    if (!tried) firstCorrect++;
+    if (score) score.textContent = `С первой попытки: ${firstCorrect} из ${index+1}.`;
     drawLocks(index + 1);
     for (const button of options.querySelectorAll('button')) button.disabled = true;
     check.disabled = true;
@@ -57,11 +67,17 @@ function setupGame(game) {
     if (next.hidden) {
       game.dataset.ready = 'true';
       status.textContent += locks ? ' Все пять замков открыты! Переходи к финишу.' : ' Все заказы готовы! Теперь твоя очередь.';
+    } else if (!locks && index === rounds.length - 2) {
+      game.dataset.ready = 'true';
+      next.textContent = 'Бонусный заказ';
+      status.textContent += ' Два заказа готовы. Можно идти дальше.';
     }
   }
 
   function chooseLock(id, button) {
+    if (needsPrompt()) return;
     if (id !== rounds[index].answer) {
+      tried = true;
       button.classList.add('retry-choice');
       status.textContent = 'Этот замок не открылся. Послушай ещё раз.';
       return;
@@ -70,6 +86,10 @@ function setupGame(game) {
     button.classList.add('right-choice');
     status.textContent = `${images[id][0]} — ${images[id][1].toLowerCase()}. Замок открыт!`;
     finish(`${fair}effects/${id}.mp3`);
+    if (echo) {
+      echo.dataset.clip = `media/team-studio/lock-${id}.mp3`;
+      echo.hidden = false;
+    }
   }
 
   function chooseFood(group, id, button) {
@@ -77,12 +97,11 @@ function setupGame(game) {
     for (const option of options.querySelectorAll(`[data-group=${group}]`)) {
       option.setAttribute('aria-pressed', String(option === button));
     }
-    const tray = [...selected.values()].map(item=>pantry[item][1].toLowerCase());
+    const tray = [...selected.values()].map(item=>foods[item].name.toLowerCase());
     status.textContent = `На подносе: ${tray.join(' и ')}.`;
   }
 
-  function addOption(id, group) {
-    const entry = (locks ? images : pantry)[id];
+  function addOption(id, group, container = options) {
     const button = document.createElement('button');
     button.className = 'btn secondary';
     button.type = 'button';
@@ -93,26 +112,24 @@ function setupGame(game) {
       image.alt = '';
       button.append(image);
     } else {
-      const symbol = document.createElement('span');
-      symbol.className = id === 'bao' ? 'dec-bao' : 'dec-symbol';
-      symbol.setAttribute('aria-hidden','true');
-      symbol.textContent = entry[2];
-      button.append(symbol);
+      button.append(productArt(id));
       button.dataset.group = group;
       button.setAttribute('aria-pressed','false');
     }
-    button.append(entry[1]);
+    button.append(locks ? images[id][1] : foods[id].name);
     button.addEventListener('click',()=>{
       if (done) return;
       if (locks) chooseLock(id,button);
       else chooseFood(group,id,button);
     });
-    options.append(button);
+    container.append(button);
   }
 
   function render() {
     const round = rounds[index];
     done = false;
+    heard = false;
+    tried = false;
     selected.clear();
     options.replaceChildren();
     game.querySelector('[data-round]').textContent = `${locks ? 'Замок' : 'Заказ'} ${index + 1} из ${rounds.length}`;
@@ -121,20 +138,34 @@ function setupGame(game) {
     transcript.closest('details').open = false;
     status.textContent = '';
     next.hidden = true;
+    next.textContent = locks ? 'Следующий замок' : 'Следующий заказ';
+    if (echo) echo.hidden = true;
     check.hidden = locks;
     check.disabled = false;
     if (locks) round.options.forEach(id => addOption(id));
     else {
-      ['rice','bao','dumplings'].forEach(id => addOption(id,'food'));
-      ['water','tea'].forEach(id => addOption(id,'drink'));
+      for (const [group, title, items] of [
+        ['food','Еда',['rice','bao','dumplings']], ['drink','Напитки',['water','tea']],
+      ]) {
+        const field = document.createElement('fieldset');
+        const legend = document.createElement('legend');
+        const row = document.createElement('div');
+        legend.textContent = title;
+        row.className = 'team-product-row';
+        items.forEach(id => addOption(id,group,row));
+        field.append(legend,row);
+        options.append(field);
+      }
     }
   }
 
   listen.addEventListener('click',()=>{
     const clip = rounds[index].clip;
-    playClip(locks ? `${fair}studio/${clip}.mp3` : `media/dec06/order-${clip}.mp3`);
+    heard = true;
+    playClip(locks ? `${fair}studio/${clip}.mp3` : `media/dec06/order-${clip}.mp3`,listen);
   });
   check.addEventListener('click',()=>{
+    if (needsPrompt()) return;
     if (selected.size < 2) {
       status.textContent = 'Выбери одно блюдо и один напиток.';
       return;
@@ -143,11 +174,12 @@ function setupGame(game) {
     const foodOK = selected.get('food') === food;
     const drinkOK = selected.get('drink') === drink;
     if (!foodOK || !drinkOK) {
+      tried = true;
       status.textContent = foodOK ? 'Блюдо верное. Переслушай, что гость хочет пить.' :
         drinkOK ? 'Напиток верный. Переслушай, что гость хочет съесть.' : 'Переслушай заказ. Найди блюдо и напиток после 我要.';
       return;
     }
-    status.textContent = `Заказ готов! ${pantry[food][0]}和${pantry[drink][0]}。`;
+    status.textContent = `Заказ готов! ${foods[food].word}和${foods[drink].word}。`;
     finish('media/homework-penalties/goal.mp3');
   });
   next.addEventListener('click',()=>{

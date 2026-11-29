@@ -1,11 +1,7 @@
-import {playClip, startRoute, wireChoices, wireCompletion} from './dec06-activities.js';
+import {playClip, startRoute, wireChoices, wireCompletion} from './dec06-activities.js?v=studio1';
+import {foods, productArt} from './team-studio.js';
 
 const media = 'media/dec13/';
-const products = {
-  rice: {name:'Рис', icon:'🍚'}, bao: {name:'Баоцзы', icon:''},
-  dumplings: {name:'Пельмени', icon:'🥟'},
-  water: {name:'Вода', icon:'💧'}, tea: {name:'Чай', icon:'🍵'}, milk: {name:'Молоко', icon:'🥛'},
-};
 const homeRounds = [
   {clip:'home-rice', text:'你好！我要米饭。', picks:[['bao','dumplings','rice']], answer:['rice']},
   {clip:'home-tea', text:'我要茶，谢谢！', picks:[['tea','water']], answer:['tea']},
@@ -32,12 +28,16 @@ function setupPacking(game) {
   const seal = game.querySelector('[data-box-seal]');
   const next = game.querySelector('[data-box-next]');
   const bonus = game.querySelector('[data-box-bonus]');
+  const answerAudio = game.querySelector('[data-box-answer-audio]');
+  const score = game.querySelector('[data-first-score]');
   const status = game.querySelector('[role=status]');
   const selections = new Map();
   let index = 0;
   let opened = 0;
   let solved = false;
   let heardPrompt = false;
+  let tried = false;
+  let firstCorrect = 0;
 
   function updateTrack() {
     track.replaceChildren(...Array.from({length: Math.max(count, index+1)}, (_, i) => {
@@ -60,19 +60,15 @@ function setupPacking(game) {
       buttons.className = 'packing-grid';
       for (const id of items) {
         const button = document.createElement('button');
-        const icon = document.createElement('span');
-        icon.className = id === 'bao' ? 'dec-bao' : 'dec-symbol';
-        icon.setAttribute('aria-hidden','true');
-        icon.textContent = products[id].icon;
         button.type = 'button';
         button.className = 'btn secondary';
         button.dataset.product = id;
         button.setAttribute('aria-pressed','false');
-        button.append(icon,products[id].name);
+        button.append(productArt(id),foods[id].name);
         button.addEventListener('click', () => {
           selections.set(group,id);
           for (const option of buttons.children) option.setAttribute('aria-pressed',String(option === button));
-          status.textContent = 'В коробке: '+[...selections.values()].map(item=>products[item].name.toLowerCase()).join(' и ')+'.';
+          status.textContent = 'В коробке: '+[...selections.values()].map(item=>foods[item].name.toLowerCase()).join(' и ')+'.';
         });
         buttons.append(button);
       }
@@ -86,6 +82,7 @@ function setupPacking(game) {
     selections.clear();
     solved = false;
     heardPrompt = false;
+    tried = false;
     updateTrack();
     roundCount.textContent = `${index >= count ? 'Бонусный заказ' : `Коробка ${index+1} из ${count}`}`;
     play.hidden = !round.clip;
@@ -105,6 +102,7 @@ function setupPacking(game) {
     shelf.replaceChildren(...makeOptions(round));
     next.hidden = true;
     bonus.hidden = true;
+    if (answerAudio) answerAudio.hidden = true;
     seal.disabled = false;
     status.textContent = round.clip ? '' : 'Прочитай карточку и выбери продукт.';
     if (moveFocus) (round.clip ? play : prompt).focus();
@@ -112,7 +110,7 @@ function setupPacking(game) {
 
   play.addEventListener('click',()=>{
     heardPrompt = true;
-    playClip(media+rounds[index].clip+'.mp3');
+    playClip(media+rounds[index].clip+'.mp3',play);
   });
   seal.addEventListener('click',()=>{
     const round = rounds[index];
@@ -127,6 +125,7 @@ function setupPacking(game) {
     }
     const wrong = answer.map((item, group)=>item !== selections.get(group));
     if (wrong.includes(true)) {
+      tried = true;
       if (answer.length === 2 && wrong[0] !== wrong[1]) {
         status.textContent = wrong[0] ? 'Напиток верный. Переслушай, какое нужно блюдо.' : 'Блюдо верное. Переслушай, какой нужен напиток.';
       } else {
@@ -135,19 +134,22 @@ function setupPacking(game) {
       return;
     }
     solved = true;
+    if (!tried) firstCorrect++;
     opened++;
+    if (score) score.textContent = `С первой попытки: ${firstCorrect} из ${opened}.`;
     updateTrack();
     seal.disabled = true;
     for (const field of shelf.children) field.disabled = true;
     next.hidden = opened >= count;
     bonus.hidden = homework || opened !== count;
+    if (answerAudio && round.pinyin) answerAudio.hidden = false;
     if (opened >= count) {
       game.dataset.ready = 'true';
       status.textContent = homework ? 'Все четыре коробки готовы! Переходи к финишу.' :
         opened === count ? 'Команда получила завтрак! Можно взять бонус или идти дальше.' : 'Бонусный заказ готов!';
       playClip('media/homework-penalties/goal.mp3');
     } else {
-      status.textContent = 'Готово! '+answer.map(item=>products[item].name).join(' и ')+'.';
+      status.textContent = 'Готово! '+answer.map(item=>foods[item].name).join(' и ')+'.';
       next.focus();
     }
   });
