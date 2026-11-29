@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Школьная ярмарка · полный пробник YCT 1</title>
+  <link rel="stylesheet" href="yct1-check.css">
+  <link rel="stylesheet" href="yct1-mock.css">
+  <script src="yct1-mock-data.js" defer></script>
+  <script src="yct1-mock.js" defer></script>
+</head>
+<body>
+<main class="mock">
+  <header class="masthead">
+    <a class="back-link" href="yct1-check.html">‹ К короткой проверке</a>
+    <button class="button secondary" id="open-guide" type="button">Преподавателю</button>
+  </header>
+  <div class="title-wrap">
+    <p class="eyebrow">Детский китайский · полный пробник YCT 1</p>
+    <h1>Школьная ярмарка</h1>
+  </div>
+  <div id="exam-flow" class="exam-flow" aria-label="Разделы пробника">
+    <span data-phase="start" aria-current="step">Старт</span><span data-phase="listen" aria-label="Аудирование">Слух</span><span data-phase="check">Проверка</span><span data-phase="read">Чтение</span><span data-phase="result">Итоги</span>
+  </div>
+  <div id="mock-view"></div>
+  <p id="mock-notice" class="status" role="status"></p>
+  <noscript><p class="panel">Включите JavaScript, чтобы пройти пробник.</p></noscript>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <form method="dialog"><button class="button secondary" type="submit">Закрыть</button></form>
+    <h2 id="guide-title">Как провести пробник</h2>
+    <ul>
+      <li>Перед стартом проверьте звук. Отведите 30 минут на выполнение и ещё около пяти на объяснение правил.</li>
+      <li>С таймером аудирование идёт автоматически. Каждая запись уже содержит два предъявления. За 10 минут прозвучат 20 заданий.</li>
+      <li>Затем три минуты можно проверить отмеченные ответы слухового блока. В чтении 15 заданий на 17 минут.</li>
+      <li>Режим с преподавателем позволяет включать записи и переходить к заданиям вручную. При любом режиме английские буквы обозначают общие варианты в последних двух частях.</li>
+    </ul>
+    <p>Это авторский комплект по структуре YCT 1. Итог показывает число верных ответов по разделам. Ответы сохраняются на этом устройстве.</p>
+    <p><a href="https://www.chinesetest.cn/userfiles/file/dagang/YCT1.pdf">Официальное описание и образец YCT 1</a></p>
+  </dialog>
+  <dialog id="submit-dialog" aria-labelledby="submit-title">
+    <h2 id="submit-title">Завершить пробник?</h2><p id="submit-message"></p>
+    <div class="actions"><button class="button secondary" data-dialog="close" type="button">Продолжить</button><button class="button" data-dialog="submit" type="button">Завершить</button></div>
+  </dialog>
+  <dialog id="reset-dialog" aria-labelledby="reset-title">
+    <h2 id="reset-title">Начать заново?</h2><p>Этот результат и отмеченные ответы будут удалены из браузера.</p>
+    <div class="actions"><button class="button secondary" data-dialog="close" type="button">Отмена</button><button class="button" data-dialog="reset" type="button">Начать заново</button></div>
+  </dialog>
+</main>
+</body>
+</html>

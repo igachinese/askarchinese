@@ -113,7 +113,7 @@
   window.addEventListener('pagehide',stopAudio);
 
   function intro() {
-    return `<article class="hero"><img src="${atlas}art/cover.webp" alt="Панда с картой у школы" width="1280" height="720"><div class="hero-copy"><h2>Помоги панде найти картинки</h2><p>Сначала слушай, потом читай. Выбери картинку или короткий ответ. На каждом экране одно задание.</p><div class="actions"><a class="button" href="#listening">Начать со звука</a><a class="button secondary" href="#bank">Проверить слова</a></div></div></article>`;
+    return `<article class="hero"><img src="${atlas}art/cover.webp" alt="Панда с картой у школы" width="1280" height="720"><div class="hero-copy"><h2>Помоги панде найти картинки</h2><p>Сначала слушай, потом читай. Выбери картинку или короткий ответ. На каждом экране одно задание.</p><div class="actions"><a class="button" href="#listening">Начать со звука</a><a class="button secondary" href="#bank">Проверить слова</a><a class="button secondary" href="yct1-mock.html">Полный пробник</a></div></div></article>`;
   }
 
   function exercise(kind) {
@@ -151,7 +151,7 @@
     const assisted = Object.values(state.oral).filter(value=>value==='help').length;
     const complete = l.done===5 && r.done===5;
     const next = !complete ? 'Заверши оба коротких блока. Затем можно решить, с чего продолжить.' :
-      l.correct>=4 && r.correct>=4 ? 'Хороший результат для короткой проверки. Попробуйте целый официальный образец YCT 1 в спокойном темпе.' :
+      l.correct>=4 && r.correct>=4 ? 'Хороший результат для короткой проверки. Теперь можно попробовать полный пробник YCT 1.' :
       'Повторите слова из пропусков и ошибок. Затем дайте новые примеры с теми же словами.';
     const details = [...data.listening,...data.reading].filter(item=>known(state.answers,item.clip)).map(item=>{
       const marked = state.answers[item.clip];
@@ -160,7 +160,7 @@
       return `<div class="review-item"><p><strong>${esc(verdict)}</strong> · ${esc(item.ask)}</p>${zh(item.text)}${item.pinyin?py(item.pinyin):''}<p>Выбор: ${esc(picked)}. Ответ: ${esc(caption(item.options[item.answer]))}.</p>${speaker(item.clip,'Послушать образец')}</div>`;
     }).join('');
     return `<article class="panel"><h2>Как прошла проверка</h2><div class="scores"><div class="score"><strong>${l.correct} из 5</strong>На слух · ${l.done} отмечено · ${l.skipped} проп.</div><div class="score"><strong>${r.correct} из 5</strong>Чтение · ${r.done} отмечено · ${r.skipped} проп.</div><div class="score"><strong>${spoken} из 3</strong>Устно сам · ${assisted} с опорой</div></div>
-      <p class="teacher-note">${esc(next)}</p>${details?`<details class="teacher-note"><summary>Разбор завершённых заданий</summary>${details}</details>`:''}<div class="actions"><a class="button secondary" href="#bank">Открыть словарь</a></div></article>`;
+      <p class="teacher-note">${esc(next)}</p>${details?`<details class="teacher-note"><summary>Разбор завершённых заданий</summary>${details}</details>`:''}<div class="actions"><a class="button" href="yct1-mock.html">Открыть полный пробник</a><a class="button secondary" href="#bank">Открыть словарь</a></div></article>`;
   }
 
   const groupWords = () => data.words.map((entry,index)=>({entry,index})).filter(item=>item.entry[4]===bankGroup);

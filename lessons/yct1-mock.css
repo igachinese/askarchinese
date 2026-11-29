@@ -1,0 +1,20 @@
+.mock .title-wrap{padding-bottom:1rem}
+.exam-flow{display:flex;align-items:center;justify-content:space-between;gap:.33rem;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);padding:.35rem 0 .58rem}
+.exam-flow::-webkit-scrollbar{display:none}.exam-flow span{flex:1 0 auto;padding:.5rem .78rem;border-radius:999px;text-align:center;font-size:.9rem;color:var(--muted);font-weight:750;white-space:nowrap}
+.exam-flow span[aria-current]{background:var(--jade);color:white}.mock .hero img{object-position:center 45%;aspect-ratio:2.75}
+.mock .hero-copy .actions{margin-top:1.05rem}.mock .hero-copy .button{max-width:100%}
+.panel .question-kicker{display:block;color:var(--jade);font-weight:790;line-height:1.25;margin:.56rem 0 .25rem}
+.timer{font-variant-numeric:tabular-nums;display:flex;gap:.32em;align-items:center;white-space:nowrap;color:var(--jade)}
+.timer[data-soon=true]{color:#844100}.mock .question-art{display:block;width:min(100%,19rem);max-height:14.5rem;aspect-ratio:1.3;object-fit:contain;background:#fbf4e8;border-radius:.9rem;margin:.7rem 0}
+.mock .options.match{grid-template-columns:repeat(2,minmax(0,1fr))}.mock .options.pool{grid-template-columns:repeat(3,minmax(0,1fr))}.mock .options.pool .choice{display:flex;flex-direction:column;align-items:center;gap:.35rem}
+.mock .options.pool .choice img{max-height:7.2rem}.mock .choice-id{display:block;font-size:.84rem;color:var(--jade);font-weight:820;line-height:1.2}
+.mock .choice[data-used=true]{opacity:.48}.mock .choice .used{font-size:.71rem;font-weight:650;color:var(--muted)}
+.mock .language .zh+.py{margin-bottom:.25rem}.mock .language .py:last-child{margin-bottom:0}
+.mock .language .zh{white-space:pre-wrap}.mock .choice .zh{font-size:clamp(1.06rem,3.6vw,1.5rem)}
+.mock .language{max-width:32rem}.paired{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.8rem;align-items:center;margin:.6rem 0}
+.paired img{max-height:9rem!important}.paired .language,.paired .question-art{margin:0}
+.apple-count{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.06em;font-size:clamp(.95rem,3vw,1.6rem);min-height:3.3rem}.age-card{min-height:4.4rem;display:grid;place-items:center;font-size:clamp(1.75rem,5vw,2.65rem);font-weight:870;color:var(--jade);background:var(--warm);border-radius:.6rem}.paired .age-card{width:min(100%,15rem)}
+.mock .answer-sheet{display:flex;flex-wrap:wrap;gap:.32rem;margin:.85rem 0}.answer-sheet button{width:2.45rem;height:2.45rem;border:1px solid var(--line);border-radius:.64rem;background:white;color:var(--ink);font-weight:720}.answer-sheet button[data-done=true]{background:var(--soft);color:var(--jade)}.answer-sheet button[aria-current=true]{border:2px solid var(--jade);box-shadow:0 0 0 2px #1c5e4a25}
+.mock .question-actions{margin:.75rem 0 0}.mock .review-item p+p{margin-top:.32rem}.score-list{list-style:none;padding:0;display:grid;gap:.32rem;margin:.85rem 0}.score-list li{display:flex;align-items:center;justify-content:space-between;gap:.5rem;border-bottom:1px solid var(--line);padding:.42rem .1rem}
+@media(min-width:710px){.mock .hero{display:grid;grid-template-columns:1fr 1fr;align-items:center}.mock .hero img{grid-column:2;grid-row:1;aspect-ratio:auto;height:100%;min-height:15rem;object-position:42% center}.mock .hero-copy{grid-column:1;grid-row:1}.mock .hero-copy .actions{align-items:flex-start}}
+@media(max-width:570px){.mock .hero img{aspect-ratio:1.9}.exam-flow span{padding:.42rem .62rem;font-size:.8rem}.mock .question-art{max-height:10rem}.mock .options.pool .choice{min-height:3rem}.mock .options.pool .choice img{max-height:5.25rem}.paired{gap:.4rem}.paired .language{padding:.5rem}.paired .language .zh{font-size:1.14rem}.paired .language .py{font-size:.8rem}.answer-sheet button{width:2.15rem;height:2.15rem}}
