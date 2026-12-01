@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Шахматы для Аскара и преподавателя на одной доске. Перед каждым ходом — короткая реплика на китайском.">
+  <title>Ход за тобой · Шахматы на китайском</title>
+  <link rel="stylesheet" href="chess-talk.css">
+  <script type="module" src="chess-talk.js"></script>
+</head>
+<body>
+  <main>
+    <nav class="top" aria-label="Навигация">
+      <a href="../index.html">‹ В кабинет</a>
+      <button type="button" class="button quiet" id="guide-open">Как играть</button>
+    </nav>
+    <header class="intro">
+      <div>
+        <h1>Ход за тобой</h1>
+        <p>Шахматы на китайском для двоих. Сначала скажи слово или фразу, затем ходи.</p>
+      </div>
+      <img src="../assets/topics/chess.webp" width="480" height="480" alt="">
+    </header>
+
+    <div class="game">
+      <section class="board-pane" aria-label="Шахматная доска">
+        <div class="board-top">
+          <strong id="turn" role="status">Ход белых</strong>
+          <span id="move-count">Ход 1</span>
+        </div>
+        <div id="board" class="board" role="group" aria-label="Шахматные клетки" aria-describedby="board-status"></div>
+        <p id="board-status" class="board-status" role="status"></p>
+        <div class="actions board-actions">
+          <button type="button" class="button quiet" id="undo" disabled>Отменить ход</button>
+          <button type="button" class="button quiet" id="new-game">Новая партия</button>
+        </div>
+      </section>
+
+      <section class="prompt" aria-labelledby="prompt-title">
+        <h2 id="prompt-title" tabindex="-1">Скажи по-китайски</h2>
+        <p class="question" id="prompt-question" aria-live="polite"></p>
+        <div id="prompt-answer" class="answer" hidden></div>
+        <div class="actions" id="prompt-controls">
+          <button type="button" class="button quiet" id="listen">Слушать</button>
+          <button type="button" class="button quiet" id="hint" aria-controls="prompt-answer" aria-expanded="false">Показать подсказку</button>
+          <button type="button" class="button primary" id="allow">Ответили, можно ходить</button>
+        </div>
+        <p class="audio-status" id="audio-status" role="status"></p>
+        <details><summary>Ходы партии</summary><p id="empty-history">Ходов пока нет.</p><ol id="history" hidden></ol></details>
+      </section>
+    </div>
+    <noscript><p>Для игры включите JavaScript в браузере.</p></noscript>
+  </main>
+
+  <dialog id="guide" aria-labelledby="guide-title">
+    <h2 id="guide-title">Как играть вдвоём</h2>
+    <p>Аскар играет белыми, преподаватель играет чёрными. Перед своим ходом один отвечает или повторяет, другой слушает. Если слово забылось, откройте подсказку и произнесите вместе.</p>
+    <p>Нажмите «Ответили, можно ходить», выберите фигуру и клетку. На клавиатуре между клетками можно двигаться стрелками.</p>
+    <p>У партии нет таймера. Если осталось мало времени, можно остановиться на любом ходу. Позиция сохраняется в этом браузере.</p>
+    <form method="dialog"><button class="button primary" type="submit">К доске</button></form>
+  </dialog>
+  <dialog id="promote" aria-labelledby="promote-title">
+    <h2 id="promote-title">В кого превратить пешку?</h2>
+    <form method="dialog" class="actions">
+      <button class="button primary" value="q">Ферзь</button>
+      <button class="button quiet" value="r">Ладья</button>
+      <button class="button quiet" value="b">Слон</button>
+      <button class="button quiet" value="n">Конь</button>
+      <button class="button quiet" value="">Отмена</button>
+    </form>
+  </dialog>
+  <dialog id="reset" aria-labelledby="reset-title">
+    <h2 id="reset-title">Начать новую партию?</h2>
+    <p>Фигуры вернутся на начальные клетки.</p>
+    <form method="dialog" class="actions">
+      <button class="button quiet" value="">Вернуться к партии</button>
+      <button class="button primary" value="reset">Новая партия</button>
+    </form>
+  </dialog>
+</body>
+</html>
