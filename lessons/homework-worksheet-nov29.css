@@ -22,15 +22,16 @@
 * { box-sizing: border-box; }
 html, body { overflow-x: clip; }
 body { margin: 0; color: var(--ink); background: var(--background); font: 1rem/1.5 var(--body-font); }
-h1, h2, p { margin: 0; }
+h1, h2, h3, p { margin: 0; }
 [lang="zh-Hans"] { font-family: var(--hanzi-font); }
 .workspace { max-width: 57rem; margin-inline: auto; padding: 1rem clamp(.65rem, 4vw, 2.5rem) 2rem; }
 .worksheet-nav, .worksheet-actions { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
 .worksheet-nav { justify-content: space-between; margin-bottom: .85rem; }
-.worksheet-nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent-dark); font-weight: 700; text-underline-offset: .2em; }
+.worksheet-nav a, .worksheet-jump { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent-dark); font-weight: 700; text-underline-offset: .2em; }
 .sheet { padding: clamp(.9rem, 4.5vw, 2.6rem); border: 1px solid var(--line); border-radius: 1.5rem; background: var(--paper); }
+.sheet + .sheet { margin-top: 1rem; }
 .worksheet-header { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 29%); gap: .65rem; align-items: center; }
-h1 { min-width: 0; overflow-wrap: break-word; text-wrap: balance; font-size: clamp(1.42rem, 5.2vw, 2.62rem); line-height: 1.13; letter-spacing: -.035em; }
+h1, .sheet-heading { min-width: 0; overflow-wrap: break-word; text-wrap: balance; font-size: clamp(1.42rem, 5.2vw, 2.62rem); line-height: 1.13; letter-spacing: -.035em; }
 .student { margin-top: .75rem; font-weight: 700; color: var(--accent-dark); }
 .fair-art { display: block; width: 100%; color: var(--accent-dark); }
 .paper-fill { fill: var(--paper); }
@@ -54,7 +55,7 @@ h1 { min-width: 0; overflow-wrap: break-word; text-wrap: balance; font-size: cla
 .print-button:hover:enabled { background: var(--accent-dark); }
 .button:active:enabled { transform: translateY(1px); }
 .button:disabled { opacity: .6; cursor: default; }
-.worksheet-nav a:focus-visible, .button:focus-visible { outline: 3px solid var(--accent-dark); outline-offset: 3px; }
+.worksheet-nav a:focus-visible, .worksheet-jump:focus-visible, .button:focus-visible { outline: 3px solid var(--accent-dark); outline-offset: 3px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); white-space: nowrap; }
 .instructions { max-width: 67ch; border-block: 1px solid var(--line); padding: .7rem 0; font-size: 1rem; }
 
@@ -64,8 +65,8 @@ h1 { min-width: 0; overflow-wrap: break-word; text-wrap: balance; font-size: cla
   gap: clamp(1rem, 17vw, 13rem);
   margin: 1rem 0;
 }
-h2 { font-size: clamp(.98rem, 3.9vw, 1.28rem); line-height: 1.2; }
-.matching h2 { min-height: 1.4em; margin-bottom: .25rem; color: var(--accent-dark); }
+h2, h3 { font-size: clamp(.98rem, 3.9vw, 1.28rem); line-height: 1.2; }
+.matching :is(h2,h3) { min-height: 1.4em; margin-bottom: .25rem; color: var(--accent-dark); }
 .words { display: grid; grid-auto-rows: 3.65rem; margin: 0; padding: 0; list-style: none; }
 .words li { display: flex; align-items: center; gap: clamp(.3rem, 1.8vw, .85rem); border-bottom: 1px solid var(--line); }
 .chinese li { justify-content: space-between; }
@@ -83,12 +84,23 @@ h2 { font-size: clamp(.98rem, 3.9vw, 1.28rem); line-height: 1.2; }
 .self-check { padding: .65rem 0; color: var(--muted); font-size: .9rem; }
 .rating { display: flex; gap: .55rem; margin-top: .55rem; }
 .rating .star { width: 1.85rem; height: 1.85rem; }
+.conversation-art { max-width: 9.5rem; justify-self: end; }
+.conversation .chinese li > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.sentence-practice p { margin-top: .3rem; }
+.sentence-example { color: var(--muted); }
+.sentence-line { display: flex; align-items: center; gap: .75rem; min-height: 3.3rem; margin-top: .45rem; }
+.sentence-line strong, .sentence-line small { display: block; line-height: 1.2; }
+.sentence-line strong { font-size: 1.35rem; }
+.sentence-line small { color: var(--muted); }
+.write-on { flex: 1; align-self: stretch; border-bottom: 1px solid var(--muted); }
 
 @media screen and (max-width: 520px) {
   .worksheet-header { grid-template-columns: minmax(0, 1fr) minmax(0, 26%); }
   .student { font-size: .85rem; margin-top: .5rem; }
   .matching { gap: clamp(1.2rem, 12vw, 4.4rem); }
-  .matching h2 { min-height: 2.45em; display: flex; align-items: end; }
+  .matching :is(h2,h3) { min-height: 2.45em; display: flex; align-items: end; }
+  .conversation .matching { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(1rem, 8vw, 2.5rem); }
+  .conversation .words { grid-auto-rows: 5rem; }
   .bonus { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
   .self-check { padding-bottom: 0; }
 }
@@ -109,13 +121,14 @@ h2 { font-size: clamp(.98rem, 3.9vw, 1.28rem); line-height: 1.2; }
   .screen-only { display: none !important; }
   .workspace { width: auto; max-width: none; margin: 0; padding: 0; }
   .sheet { padding: 0; border: 0; border-radius: 0; }
+  .sheet + .sheet { break-before: page; margin-top: 0; }
   .worksheet-header { grid-template-columns: minmax(0, 1fr) 43mm; gap: 3mm; }
-  h1 { font-size: 23pt; line-height: 1.14; }
+  h1, .sheet-heading { font-size: 23pt; line-height: 1.14; }
   .student { margin-top: 3mm; font-size: 11pt; }
   .instructions { max-width: none; padding: 2.8mm 0; margin-top: 2.5mm; font-size: 11pt; }
   .matching { grid-template-columns: minmax(0, 55mm) minmax(0, 57mm); gap: 0; justify-content: space-between; margin: 4mm 0 5mm; }
-  .matching h2 { margin: 0 0 1mm; min-height: 0; }
-  h2 { font-size: 13pt; }
+  .matching :is(h2,h3) { margin: 0 0 1mm; min-height: 0; }
+  h2, h3 { font-size: 13pt; }
   .words { grid-auto-rows: 14mm; }
   .words li { gap: 3mm; break-inside: avoid; border-bottom-width: .5pt; }
   .chinese strong { font-size: 19pt; }
@@ -129,4 +142,8 @@ h2 { font-size: clamp(.98rem, 3.9vw, 1.28rem); line-height: 1.2; }
   .self-check { font-size: 10pt; padding: 0 0 2mm; }
   .rating { gap: 3mm; margin-top: 2mm; }
   .rating .star { width: 8mm; height: 8mm; }
+  .conversation .matching { grid-template-columns: minmax(0, 73mm) minmax(0, 57mm); }
+  .sentence-practice { break-inside: avoid; font-size: 10.5pt; }
+  .sentence-line { min-height: 13mm; margin-top: 2mm; gap: 4mm; }
+  .sentence-line strong { font-size: 15pt; }
 }

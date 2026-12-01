@@ -1,10 +1,9 @@
 const printButton = document.querySelector('#print-sheet');
 const shuffleButton = document.querySelector('#shuffle-words');
-const translations = document.querySelector('#translations');
+const columns = [...document.querySelectorAll('.translations')];
 const status = document.querySelector('#shuffle-status');
 
-printButton.addEventListener('click', () => window.print());
-shuffleButton.addEventListener('click', () => {
+function shuffleColumn(translations) {
   const before = Array.from(translations.children);
   const shuffled = before.slice();
   for (let i = shuffled.length - 1; i > 0; i--) {
@@ -13,7 +12,13 @@ shuffleButton.addEventListener('click', () => {
   }
   if (shuffled.every((row, i) => row === before[i])) shuffled.push(shuffled.shift());
   translations.replaceChildren(...shuffled);
-  status.textContent = status.textContent === 'Переводы перемешаны.' ? 'Готов новый порядок переводов.' : 'Переводы перемешаны.';
+}
+
+printButton.addEventListener('click', () => window.print());
+shuffleButton.addEventListener('click', () => {
+  columns.forEach(shuffleColumn);
+  const message = 'Переводы перемешаны на обоих листах.';
+  status.textContent = status.textContent === message ? 'Готов новый порядок переводов.' : message;
 });
 printButton.disabled = false;
 shuffleButton.disabled = false;

@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <meta name="description" content="Лист для печати по уроку «Ярмарка загадок». Соедини китайские слова с переводами и раскрась рисунок.">
-  <title>Домашний квест · лист для печати</title>
-  <link rel="stylesheet" href="homework-worksheet-nov29.css">
-  <script src="homework-worksheet-nov29.js" defer></script>
+  <meta name="description" content="Два листа для печати по уроку «Ярмарка загадок». Соедини слова и разговорные фразы с переводами, затем допиши свои фразы.">
+  <title>Домашний квест · листы для печати</title>
+  <link rel="stylesheet" href="homework-worksheet-nov29.css?v=2">
+  <script src="homework-worksheet-nov29.js?v=2" defer></script>
 </head>
 <body>
   <main class="workspace">
@@ -52,8 +52,9 @@
       </header>
 
       <div class="screen-only worksheet-actions" aria-label="Действия с листочком">
-        <button class="button print-button" id="print-sheet" type="button" disabled>Распечатать листочек</button>
-        <button class="button" id="shuffle-words" type="button" aria-controls="translations" disabled>Перемешать правую колонку</button>
+        <button class="button print-button" id="print-sheet" type="button" disabled>Распечатать оба листа</button>
+        <button class="button" id="shuffle-words" type="button" aria-controls="translations conversation-translations" disabled>Перемешать переводы</button>
+        <a class="worksheet-jump" href="#conversation">К разговорным фразам</a>
         <span class="visually-hidden" id="shuffle-status" role="status"></span>
       </div>
 
@@ -106,6 +107,65 @@
             <svg class="star" viewBox="0 0 20 20"><use href="#worksheet-star"/></svg>
           </div>
         </div>
+      </section>
+    </article>
+
+    <article class="sheet conversation" id="conversation" aria-labelledby="conversation-title">
+      <header class="worksheet-header">
+        <div>
+          <h2 class="sheet-heading" id="conversation-title">Что сказать по-китайски?</h2>
+          <p class="student">Имя: Аскар (<span lang="zh-Hans">阿斯凯</span>) · К уроку 6 декабря</p>
+        </div>
+        <svg class="fair-art conversation-art" viewBox="0 0 165 100" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path class="accent-fill" d="M22 13h78a12 12 0 0 1 12 12v16a12 12 0 0 1-12 12H56L38 66l2-13H22a12 12 0 0 1-12-12V25a12 12 0 0 1 12-12Z"/>
+            <path class="gold-fill" d="M81 43h65a10 10 0 0 1 10 10v17a10 10 0 0 1-10 10h-8l3 12-16-12H81a10 10 0 0 1-10-10V53a10 10 0 0 1 10-10Z"/>
+            <path fill="none" d="M31 33h12m10 0h12m10 0h12m10 29h9m8 0h9m8 0h7"/>
+          </g>
+        </svg>
+      </header>
+
+      <p class="instructions">Соедини китайские фразы с переводами. Вопросы произнеси вслух. На месте многоточия можно добавить свои слова.</p>
+
+      <div class="matching">
+        <section aria-labelledby="conversation-chinese-heading">
+          <h3 id="conversation-chinese-heading">Китайские фразы</h3>
+          <ul class="words chinese">
+            <li><span><strong lang="zh-Hans">我叫……</strong><small lang="zh-Latn">wǒ jiào…</small></span><span class="match-start" aria-hidden="true"></span></li>
+            <li><span><strong lang="zh-Hans">我有……</strong><small lang="zh-Latn">wǒ yǒu…</small></span><span class="match-start" aria-hidden="true"></span></li>
+            <li><span><strong lang="zh-Hans">我没有……</strong><small lang="zh-Latn">wǒ méiyǒu…</small></span><span class="match-start" aria-hidden="true"></span></li>
+            <li><span><strong lang="zh-Hans">我喜欢……</strong><small lang="zh-Latn">wǒ xǐhuan…</small></span><span class="match-start" aria-hidden="true"></span></li>
+            <li><span><strong lang="zh-Hans">我也……</strong><small lang="zh-Latn">wǒ yě…</small></span><span class="match-start" aria-hidden="true"></span></li>
+            <li><span><strong lang="zh-Hans">我住在……</strong><small lang="zh-Latn">wǒ zhù zài…</small></span><span class="match-start" aria-hidden="true"></span></li>
+            <li><span><strong lang="zh-Hans">这是什么？</strong><small lang="zh-Latn">Zhè shì shénme?</small></span><span class="match-start" aria-hidden="true"></span></li>
+            <li><span><strong lang="zh-Hans">你叫什么名字？</strong><small lang="zh-Latn">Nǐ jiào shénme míngzi?</small></span><span class="match-start" aria-hidden="true"></span></li>
+            <li><span><strong lang="zh-Hans">你住在哪儿？</strong><small lang="zh-Latn">Nǐ zhù zài nǎr?</small></span><span class="match-start" aria-hidden="true"></span></li>
+            <li><span><strong lang="zh-Hans">你喜欢什么？</strong><small lang="zh-Latn">Nǐ xǐhuan shénme?</small></span><span class="match-start" aria-hidden="true"></span></li>
+          </ul>
+        </section>
+        <section aria-labelledby="conversation-translations-heading">
+          <h3 id="conversation-translations-heading">Переводы</h3>
+          <ul class="words translations" id="conversation-translations">
+            <li><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><use href="#worksheet-star"/></svg><span>Где ты живёшь?</span></li>
+            <li><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><use href="#worksheet-star"/></svg><span>Мне нравится…</span></li>
+            <li><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><use href="#worksheet-star"/></svg><span>Как тебя зовут?</span></li>
+            <li><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><use href="#worksheet-star"/></svg><span>У меня есть…</span></li>
+            <li><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><use href="#worksheet-star"/></svg><span>Что это?</span></li>
+            <li><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><use href="#worksheet-star"/></svg><span>Что тебе нравится?</span></li>
+            <li><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><use href="#worksheet-star"/></svg><span>Я живу в…</span></li>
+            <li><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><use href="#worksheet-star"/></svg><span>Меня зовут…</span></li>
+            <li><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><use href="#worksheet-star"/></svg><span>У меня нет…</span></li>
+            <li><svg class="star" viewBox="0 0 20 20" aria-hidden="true"><use href="#worksheet-star"/></svg><span>Я тоже…</span></li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="sentence-practice" aria-labelledby="sentence-title">
+        <h3 id="sentence-title">Теперь расскажи о себе</h3>
+        <p>Допиши две фразы и прочитай их вслух. Можно писать иероглифами или пиньинем.</p>
+        <p class="sentence-example">Например, <span lang="zh-Hans">我喜欢苹果。</span> <span lang="zh-Latn">Wǒ xǐhuan píngguǒ.</span></p>
+        <div class="sentence-line"><span><strong lang="zh-Hans">我喜欢</strong><small lang="zh-Latn">wǒ xǐhuan</small></span><span class="write-on" aria-hidden="true"></span></div>
+        <div class="sentence-line"><span><strong lang="zh-Hans">我有</strong><small lang="zh-Latn">wǒ yǒu</small></span><span class="write-on" aria-hidden="true"></span></div>
       </section>
     </article>
   </main>
