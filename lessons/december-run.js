@@ -143,6 +143,7 @@
     const submitted = answered.size;
     const first = [...answered.values()].filter(answer=>answer.first).length;
     const listening = [...answered.values()].filter(answer=>answer.unassisted).length;
+    if (!byId('teacher-score')) return;
     byId('teacher-score').textContent = submitted ? `С первой попытки ${first} из ${submitted}. Из них по аудио без текста и замедления — ${listening}.` : 'Ответы пока не проверялись.';
   }
 
@@ -234,7 +235,7 @@
   }
   byId('back').addEventListener('click',()=>route(current-1,true));
   byId('next').addEventListener('click',()=>route(current+1,true));
-  byId('teacher-open').addEventListener('click',()=> { stop(); byId('teacher').showModal(); });
+  byId('teacher-open')?.addEventListener('click',()=> { stop(); byId('teacher').showModal(); });
   const fromHash = () => route(Math.max(tabs.findIndex(tab=>tab.hash===location.hash),0));
   window.addEventListener('hashchange',()=>{ stop(); fromHash(); });
   updateScore();

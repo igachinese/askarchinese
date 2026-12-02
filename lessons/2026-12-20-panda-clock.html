@@ -7,10 +7,10 @@
   <title>Завтрак по часам · Аскар</title>
   <link rel="stylesheet" href="./december.css">
   <script src="december-run.js" defer></script>
-</head>
+<style>.exchange{margin:18px 0;padding:16px;border:1px solid #bdcbc4;border-radius:16px;background:#f8faf6;color:#203b34}.exchange button,.exchange select{font:inherit;margin:4px;padding:8px;min-height:44px}.exchange textarea{width:100%;font:inherit}.exchange [hidden]{display:none!important}.exchange [role=status]{min-height:1.6em}</style></head>
 <body class="kid">
 <main>
-  <nav class="top" aria-label="Навигация"><a href="../index.html">‹ В кабинет</a><a href="2026-12-20-home-clock.html">Домашнее задание</a><button id="teacher-open" class="button soft" type="button">Сценарий урока</button></nav>
+  <nav class="top" aria-label="Навигация"><a href="../index.html">‹ В кабинет</a><a href="2026-12-20-home-clock.html">Домашнее задание</a></nav>
   <header class="title"><p class="kicker">20 декабря · урок · 40 мин</p><h1>Завтрак по часам</h1></header>
   <nav class="route" aria-label="Этапы урока"><div class="rail"><a data-stage href="#stage-1">Разминка</a><a data-stage href="#stage-2">Часы</a><a data-stage href="#stage-3">Старт</a><a data-stage href="#stage-4">Игра</a><a data-stage href="#stage-5">Говори</a><a data-stage href="#stage-6">Финиш</a></div><progress id="route-progress" max="6" value="1" aria-label="Позиция в уроке"></progress></nav>
   <div class="toolbar"><button class="button soft sound" id="ambient" aria-pressed="false" type="button">Звук сцены</button><button id="speed" class="button soft" aria-pressed="false" aria-label="Медленный темп аудио" type="button">Темп 1×</button></div>
@@ -85,7 +85,21 @@
 
 
 
-  </section>
+  <div class="exchange" aria-label="Часы будят панду"><h3>Часы будят панду</h3><p>Послушай загаданное время в исполнении партнёра. Переведи стрелку и скажи, во сколько панда завтракает.</p><p><span data-clock style="font-size:4rem" aria-hidden="true">🕕</span> <output>6:00</output></p><button class="button" type="button" data-minus>− час</button> <button class="button" type="button" data-plus>+ час</button> <button type="button" class="button btn secondary" data-start>Открыть секрет партнёру</button> <span data-secret></span> <button type="button" class="button btn secondary" data-verify>Сверить часы</button><p role="status" data-result></p></div>
+<script>(() => {
+  const card = document.currentScript.previousElementSibling;
+  const find = (selector) => card.querySelector(selector);
+  const report = (text) => { find('[data-result]').textContent = text; };
+
+ let hour=6,round=0,target=null;
+ const faces=['🕕','🕖','🕗','🕘','🕙'],rounds=[8,7,10,9];
+ function draw(){find('[data-clock]').textContent=faces[hour-6];find('output').textContent=hour+':00';}
+ find('[data-minus]').onclick=()=>{hour=hour===6?10:hour-1;draw();};find('[data-plus]').onclick=()=>{hour=hour===10?6:hour+1;draw();};
+ find('[data-start]').onclick=()=>{if(target===null)target=rounds[round%rounds.length];const s=find('[data-secret]');s.textContent=s.textContent?'':target+':00';report(s.textContent?'Партнёр запоминает число. Нажми ещё раз, чтобы спрятать.':'Партнёр произносит время по-китайски.');};
+ find('[data-verify]').onclick=()=>{if(target===null){report('Сначала выберите секретное время.');return;}if(hour!==target){report('Попроси повторить число перед 点 и передвинь стрелку.');return;}report('Будильник готов! Скажи фразу с 吃早饭.');round++;target=null;find('[data-secret]').textContent='';};
+
+})();</script>
+</section>
   <section id="stage-6" class="stage" aria-labelledby="title-6" hidden>
     <h2 tabindex="-1" id="title-6">Последний будильник</h2><p>Послушай другой голос. Назови время капитана до выбора картинки.</p>
 
@@ -101,7 +115,7 @@
     <div class="after"><p>После урока</p><a class="button soft" href="2026-12-20-home-clock.html">Будильник панды · домашнее задание</a></div>
   </section>
   <footer class="footer"><button class="button soft" id="back" type="button">Назад</button><output id="stage-status" aria-live="polite"></output><button class="button" id="next" type="button">Дальше</button><a class="button" id="home" href="../index.html" hidden>В кабинет</a></footer>
-  <dialog id="teacher" aria-labelledby="teacher-title"><form method="dialog"><button class="button soft" type="submit">Закрыть</button></form><h2 id="teacher-title">Сценарий урока · 40 мин</h2><ol><li>5 мин. Изобразить две разгадки жестом и заказать продукт без образца.</li><li>6 мин. Показать 七点 и 八点 на больших часах, 早饭 в знакомой ситуации. 七点半 только для узнавания.</li><li>6 мин. Контраст на слух: выбрать часы. Если сложно, пропустить половину.</li><li>10 мин. Игра на сбор завтрака. Сначала часы и продукт раздельно, затем одна короткая реплика.</li><li>9 мин. Сменить роли, назвать свой завтрак или время одним предложением.</li><li>4 мин. Новое голосовое и рефлексия.</li></ol><h3>Первые ответы</h3><p id="teacher-score"></p><p>Для устной части попросите ответить без образца. Результаты страницы остаются в этом браузере.</p></dialog>
+
   <noscript><p>Для переключения этапов включите JavaScript.</p></noscript>
 </main>
 <script type="application/json" id="unit-data">{"student":"askar","slug":"2026-12-20-panda-clock","ambient":"media/december-a20/morning.mp3","kid":true,"stages":[{},{},{"questions":[{"ask":"Которые часы звенят?","options":[{"label":"Восемь часов","art":"08:00"},{"label":"Семь часов","art":"07:00"},{"label":"Девять часов","art":"09:00"}],"answer":1,"correct":"Да, 七点.","hint":"Скажи или покажи цифру перед 点.","listen":"a20-clock"}]},{"questions":[{"ask":"Когда капитан завтракает?","options":[{"label":"Семь","art":"07:00"},{"label":"Восемь","art":"08:00"}],"answer":1,"correct":"Да, 八点.","hint":"Слушай то, что звучит до 吃早饭.","listen":"a20-round"},{"ask":"Что он хочет пить?","options":[{"label":"Чай","art":"media/team-studio/tea.webp"},{"label":"Вода","art":"media/team-studio/water.webp"},{"label":"Молоко","art":"media/team-studio/milk.webp"}],"answer":0,"correct":"Точно, 茶!","hint":"Слушай последнее слово.","listen":"a20-round"}]},{},{"questions":[{"ask":"Во сколько завтрак?","options":[{"label":"Девять","art":"09:00"},{"label":"Семь","art":"07:00"}],"answer":1,"correct":"Панда завтракает в семь.","hint":"Прислушайся к цифре перед 点.","listen":"a20-exit"}]}]}</script>

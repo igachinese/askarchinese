@@ -11,10 +11,10 @@
   <link rel="stylesheet" href="dec13-packing.css">
   <link rel="stylesheet" href="team-studio.css">
   <script type="module" src="dec13-packing.js?v=studio1"></script>
-</head>
+<style>.exchange{margin:18px 0;padding:16px;border:1px solid #bdcbc4;border-radius:16px;background:#f8faf6;color:#203b34}.exchange button,.exchange select{font:inherit;margin:4px;padding:8px;min-height:44px}.exchange textarea{width:100%;font:inherit}.exchange [hidden]{display:none!important}.exchange [role=status]{min-height:1.6em}</style></head>
 <body class="dec06 packing team-studio" data-theme="field" style="--accent:#18594b">
 <main>
-  <nav class="top" aria-label="Навигация"><a href="../index.html">В кабинет</a><a href="homework-team-boxes.html">Домашка после 6 декабря</a><button class="btn secondary" id="lesson-teacher-open" type="button">Сценарий урока · 40 минут</button></nav>
+  <nav class="top" aria-label="Навигация"><a href="../index.html">В кабинет</a><a href="2026-12-13-home-breakfast.html">Домашка после 13 декабря</a></nav>
   <div class="team-heading">
   <p class="dec-kicker">13 декабря · игра для команды</p>
   <h1 class="journey-title">Завтрак перед матчем</h1>
@@ -66,7 +66,18 @@
         <details class="hint" hidden><summary>Сверить свою фразу</summary><p><span lang="zh-Hans"></span><span class="dec-pinyin" lang="zh-Latn"></span></p></details>
       </div><p>Если легко, поменяйтесь ролями. Спроси <span lang="zh-Hans">你要什么？</span>.</p>
       <details class="hint dec-note"><summary>Если готово быстро · как сказать «вкусно»</summary><p><span lang="zh-Hans">好吃</span> · hǎochī. Скажи так про любимое блюдо.</p><button type="button" class="btn secondary" data-clip="media/dec13/tasty.mp3">Послушать пример</button></details>
-  </section>
+  <div class="exchange" aria-label="Что панда пить не будет?"><h3>Что панда пить не будет?</h3><p>Гость тайно выбирает напиток. Назови его с 不, а продавец предложит другой. В следующем раунде поменяйтесь ролями.</p><label>Секрет гостя <select><option>🥛 牛奶</option><option>🍵 茶</option><option>💧 水</option></select></label> <button type="button" class="button btn secondary" data-start>Спрятать выбор</button> <details><summary>Опора для двух голосов</summary><p lang="zh">我不喝……。／ 那你喝……吗？</p></details> <button type="button" class="button btn secondary" data-offer>Проверить предложение</button> <label>Предложение продавца <select data-seller><option>💧 水</option><option>🍵 茶</option><option>🥛 牛奶</option></select></label><p role="status" data-result></p></div>
+<script>(() => {
+  const card = document.currentScript.previousElementSibling;
+  const find = (selector) => card.querySelector(selector);
+  const report = (text) => { find('[data-result]').textContent = text; };
+
+ const secret=find('select'),seller=find('[data-seller]');let target;
+ find('[data-start]').onclick=()=>{target=secret.value;secret.hidden=true;report('Скажи, что не будешь пить. Продавец слушает.');};
+ find('[data-offer]').onclick=()=>{if(!target){report('Сначала спрячь выбор гостя.');return;}if(target===seller.value){report('Гость сказал 不 перед этим напитком. Предложи другой.');return;}secret.hidden=false;target=null;report('Подходит! Теперь поменяйтесь ролями.');};
+
+})();</script>
+</section>
   <section class="sheet lesson-block" id="finish" aria-labelledby="finish-title">
     <h2 id="finish-title">Последняя коробка</h2>
     <p>Послушай новый заказ. Сначала скажи или покажи преподавателю, что положишь. Затем проверь себя.</p><button type="button" class="btn secondary" data-clip="media/dec13/finish.mp3">Слушать заказ</button>
@@ -75,7 +86,7 @@
   <p><a class="btn secondary" href="2026-12-13-home-breakfast.html">Три заявки для панды · домашняя игра</a></p>
   </section>
   <footer id="lesson-footer" hidden><button class="btn secondary" id="lesson-back" type="button">Назад</button><span id="lesson-count"></span><button class="btn" id="lesson-next" type="button">Дальше</button><a class="btn" id="lesson-home" href="../index.html" hidden>В кабинет</a></footer>
-  <dialog id="lesson-teacher" aria-labelledby="teacher-title"><form method="dialog"><button class="btn secondary">Закрыть</button></form><h2 id="teacher-title">Сценарий урока · 40 минут</h2><ol><li>5 мин. Заказ без образца и одно короткое аудио на знакомых словах.</li><li>5 мин. Чай и вода с жестами. Открыть 牛奶, если Аскар сам попросил знакомый продукт. Если трудно, повторить 我要 на известных словах.</li><li>5 мин. Прочитать карточку с пиньинем. Записать первый самостоятельный выбор.</li><li>12 мин. Две коробки, короткая смена движения между заказами. Бонус только после знакомства с 牛奶.</li><li>9 мин. Ролевой буфет. Начать с одного продукта. 好吃 дать как бонус при уверенном ответе.</li><li>4 мин. Новый заказ, первый ответ без подсказки и один устный итог.</li></ol><p>Для мини-среза отметьте отдельно узнавание на слух, чтение карточки и самостоятельную фразу.</p></dialog>
+
 </main>
 </body>
 </html>
