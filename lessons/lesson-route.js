@@ -69,7 +69,7 @@ export function setupLessonRoute({stopAudio, onStage} = {}) {
   });
   back.addEventListener('click',()=>navigate(current-1));
   next.addEventListener('click',()=>navigate(current+1));
-  document.querySelector('#lesson-teacher-open').addEventListener('click',()=>{
+  document.querySelector('#lesson-teacher-open')?.addEventListener('click',()=>{
     stopAudio?.();
     teacher.showModal();
   });
