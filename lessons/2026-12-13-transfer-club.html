@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Финальный урок Аскара по китайскому: позвони агентам, проверь досье и подпиши контракт.">
+  <title>Контракт со звездой · Аскар FC</title>
+  <link rel="stylesheet" href="lesson-studio-v2.css">
+  <link rel="stylesheet" href="lesson-route.css">
+  <link rel="stylesheet" href="transfer-club.css">
+  <script src="transfer-scenarios.js" defer></script>
+  <script src="transfer-club.js" defer></script>
+</head>
+<body class="transfer" data-mode="lesson">
+  <main>
+    <div class="topbar">
+      <a href="../index.html">← В кабинет</a>
+      <button type="button" class="secondary" id="open-guide">Сценарий для учителя (40 мин)</button>
+    </div>
+    <header class="office">
+      <div>
+        <p>Трансферный штаб Аскара FC</p>
+        <h1>Контракт со звездой</h1>
+        <p>Позвони агентам, проверь досье и подпиши игрока в свою команду.</p>
+        <button type="button" id="start">Начать</button>
+      </div>
+      <img src="media/transfer-club/office.webp" alt="Панда в чёрных очках в офисе у футбольного поля" width="1000" height="620" fetchpriority="high">
+    </header>
+    <noscript><p>Для игры нужен JavaScript. Можно потренироваться устно: продиктуйте внутренний код с цифрами 1 и 0, разыграйте заказ и спросите «Кто это?» и «Где он?».</p></noscript>
+    <nav id="route" aria-label="Этапы"></nav>
+    <section id="mission" tabindex="-1" aria-label="Текущее задание"></section>
+    <p id="audio-status" role="status"></p>
+    <footer class="paging">
+      <button type="button" id="previous" class="secondary">Назад</button>
+      <output id="position" aria-label="Позиция в игре"></output>
+      <button type="button" id="next">Дальше</button>
+    </footer>
+    <dialog id="guide" aria-labelledby="guide-title">
+      <form method="dialog"><button class="secondary">Закрыть</button></form>
+      <h2 id="guide-title">Сценарий урока</h2>
+      <ol>
+        <li><b>5 мин · Штаб.</b> День недели и игровые цены 100, 1 000, 10 000. Аскар формулирует ответ сам, потом сверяет две детали с записью.</li>
+        <li><b>7 мин · Звонки.</b> Разбейте коды на пары. После каждого звонка дайте произнести имя и страну. Каннаваро, Буффон и Роналду уже в составе.</li>
+        <li><b>7 мин · Кандидат.</b> Аскар выбирает игрока. Проверьте страну, день и остаток бюджета. На минуту поменяйтесь ролями и спросите друг у друга возраст и город.</li>
+        <li><b>8 мин · VIP-встреча.</b> Первый заказ и изменение вслух. После двух подносов разыграйте третий заказ с любимым напитком Аскара.</li>
+        <li><b>8 мин · Блиц.</b> После выбора попросите объяснить одну ловушку. Подсказки используйте по просьбе. Если времени мало, пройдите часть вопросов вместе.</li>
+        <li><b>5 мин · Финал.</b> Аскар представляет нового игрока, подписывает контракт и говорит, что запомнил. Спросите, какую сцену он хочет сыграть в следующем блоке.</li>
+      </ol>
+    </dialog>
+  </main>
+</body>
+</html>

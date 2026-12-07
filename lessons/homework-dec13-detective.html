@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Домашнее задание Аскара по китайскому: код агента, два заказа и шесть ситуаций.">
+  <title>Досье трансферного детектива · Аскар FC</title>
+  <link rel="stylesheet" href="lesson-studio-v2.css">
+  <link rel="stylesheet" href="lesson-route.css">
+  <link rel="stylesheet" href="transfer-club.css">
+  <script src="transfer-scenarios.js" defer></script>
+  <script src="transfer-club.js" defer></script>
+</head>
+<body class="transfer" data-mode="homework">
+  <main>
+    <div class="topbar">
+      <a href="../index.html#homework">← В кабинет</a>
+      <p>К 13 декабря · 8–12 минут</p>
+    </div>
+    <header class="office">
+      <div>
+        <p>Аскар FC</p>
+        <h1>Досье трансферного детектива</h1>
+        <p>Расшифруй код агента, проверь заказ гостя и подготовь досье к переговорам.</p>
+        <button type="button" id="start">Начать</button>
+      </div>
+      <img src="media/transfer-club/office.webp" alt="Панда в чёрных очках в офисе у футбольного поля" width="1000" height="620" fetchpriority="high">
+    </header>
+    <noscript><p>Для игры нужен JavaScript. Можно потренироваться устно: продиктуйте внутренний код с цифрами 1 и 0, разыграйте заказ и спросите «Кто это?» и «Где он?».</p></noscript>
+    <nav id="route" aria-label="Этапы"></nav>
+    <section id="mission" tabindex="-1" aria-label="Текущее задание"></section>
+    <p id="audio-status" role="status"></p>
+    <footer class="paging">
+      <button type="button" id="previous" class="secondary">Назад</button>
+      <output id="position" aria-label="Позиция в игре"></output>
+      <button type="button" id="next">Дальше</button>
+    </footer>
+
+  </main>
+</body>
+</html>
