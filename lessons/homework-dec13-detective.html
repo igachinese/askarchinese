@@ -8,9 +8,11 @@
   <title>Досье трансферного детектива · Аскар FC</title>
   <link rel="stylesheet" href="lesson-studio-v2.css">
   <link rel="stylesheet" href="lesson-route.css">
-  <link rel="stylesheet" href="transfer-club.css">
-  <script src="transfer-scenarios.js" defer></script>
-  <script src="transfer-club.js" defer></script>
+  <link rel="stylesheet" href="transfer-club.css?v=world">
+  <script src="transfer-scenarios.js?v=world" defer></script>
+  <script src="transfer-world.js" defer></script>
+  <script src="transfer-voices.js" defer></script>
+  <script src="transfer-club.js?v=world" defer></script>
 </head>
 <body class="transfer" data-mode="homework">
   <main>
@@ -18,24 +20,35 @@
       <a href="../index.html#homework">← В кабинет</a>
       <p>К 13 декабря · 8–12 минут</p>
     </div>
-    <header class="office">
-      <div>
-        <p>Аскар FC</p>
-        <h1>Досье трансферного детектива</h1>
-        <p>Расшифруй код агента, проверь заказ гостя и подготовь досье к переговорам.</p>
-        <button type="button" id="start">Начать</button>
-      </div>
-      <img src="media/transfer-club/office.webp" alt="Панда в чёрных очках в офисе у футбольного поля" width="1000" height="620" fetchpriority="high">
+    <header class="game-title">
+      <h1>Досье трансферного детектива</h1>
+      <button type="button" class="secondary" id="effects">Эффекты: вкл.</button>
     </header>
     <noscript><p>Для игры нужен JavaScript. Можно потренироваться устно: продиктуйте внутренний код с цифрами 1 и 0, разыграйте заказ и спросите «Кто это?» и «Где он?».</p></noscript>
-    <nav id="route" aria-label="Этапы"></nav>
-    <section id="mission" tabindex="-1" aria-label="Текущее задание"></section>
-    <p id="audio-status" role="status"></p>
-    <footer class="paging">
-      <button type="button" id="previous" class="secondary">Назад</button>
-      <output id="position" aria-label="Позиция в игре"></output>
-      <button type="button" id="next">Дальше</button>
-    </footer>
+    <nav id="route" aria-label="Маршрут по штабу"></nav>
+    <div class="game-layout">
+      <section id="scene" class="scene" aria-label="Игровая сцена">
+        <img id="backdrop" src="media/transfer-world/phone.webp" width="1440" height="810" alt="" fetchpriority="high">
+        <div class="scene-hud">
+          <div class="scene-location">
+            <strong id="objective"></strong>
+            <span>Миссии <output id="mission-progress"></output></span>
+          </div>
+          <button type="button" class="radio" id="radio" aria-pressed="false">Слушать задание</button>
+        </div>
+        <div class="agent-track" id="agent" aria-hidden="true"><img src="media/transfer-world/agent.webp" alt=""></div>
+        <button type="button" class="hotspot" id="prop"></button>
+      </section>
+      <div class="game-dock">
+        <section id="mission" tabindex="-1" aria-label="Текущее задание"></section>
+        <p id="audio-status" role="status"></p>
+        <footer class="paging">
+          <button type="button" id="previous" class="secondary">Назад</button>
+          <output id="position" aria-label="Позиция в игре"></output>
+          <button type="button" id="next">Дальше</button>
+        </footer>
+      </div>
+    </div>
 
   </main>
 </body>

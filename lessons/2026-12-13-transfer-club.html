@@ -8,9 +8,11 @@
   <title>Контракт со звездой · Аскар FC</title>
   <link rel="stylesheet" href="lesson-studio-v2.css">
   <link rel="stylesheet" href="lesson-route.css">
-  <link rel="stylesheet" href="transfer-club.css">
-  <script src="transfer-scenarios.js" defer></script>
-  <script src="transfer-club.js" defer></script>
+  <link rel="stylesheet" href="transfer-club.css?v=world">
+  <script src="transfer-scenarios.js?v=world" defer></script>
+  <script src="transfer-world.js" defer></script>
+  <script src="transfer-voices.js" defer></script>
+  <script src="transfer-club.js?v=world" defer></script>
 </head>
 <body class="transfer" data-mode="lesson">
   <main>
@@ -18,34 +20,45 @@
       <a href="../index.html">← В кабинет</a>
       <button type="button" class="secondary" id="open-guide">Сценарий для учителя (40 мин)</button>
     </div>
-    <header class="office">
-      <div>
-        <p>Трансферный штаб Аскара FC</p>
-        <h1>Контракт со звездой</h1>
-        <p>Позвони агентам, проверь досье и подпиши игрока в свою команду.</p>
-        <button type="button" id="start">Начать</button>
-      </div>
-      <img src="media/transfer-club/office.webp" alt="Панда в чёрных очках в офисе у футбольного поля" width="1000" height="620" fetchpriority="high">
+    <header class="game-title">
+      <h1>Контракт со звездой</h1>
+      <button type="button" class="secondary" id="effects">Эффекты: вкл.</button>
     </header>
     <noscript><p>Для игры нужен JavaScript. Можно потренироваться устно: продиктуйте внутренний код с цифрами 1 и 0, разыграйте заказ и спросите «Кто это?» и «Где он?».</p></noscript>
-    <nav id="route" aria-label="Этапы"></nav>
-    <section id="mission" tabindex="-1" aria-label="Текущее задание"></section>
-    <p id="audio-status" role="status"></p>
-    <footer class="paging">
-      <button type="button" id="previous" class="secondary">Назад</button>
-      <output id="position" aria-label="Позиция в игре"></output>
-      <button type="button" id="next">Дальше</button>
-    </footer>
+    <nav id="route" aria-label="Маршрут по штабу"></nav>
+    <div class="game-layout">
+      <section id="scene" class="scene" aria-label="Игровая сцена">
+        <img id="backdrop" src="media/transfer-world/hq.webp" width="1440" height="810" alt="" fetchpriority="high">
+        <div class="scene-hud">
+          <div class="scene-location">
+            <strong id="objective"></strong>
+            <span>Миссии <output id="mission-progress"></output></span>
+          </div>
+          <button type="button" class="radio" id="radio" aria-pressed="false">Слушать задание</button>
+        </div>
+        <div class="agent-track" id="agent" aria-hidden="true"><img src="media/transfer-world/agent.webp" alt=""></div>
+        <button type="button" class="hotspot" id="prop"></button>
+      </section>
+      <div class="game-dock">
+        <section id="mission" tabindex="-1" aria-label="Текущее задание"></section>
+        <p id="audio-status" role="status"></p>
+        <footer class="paging">
+          <button type="button" id="previous" class="secondary">Назад</button>
+          <output id="position" aria-label="Позиция в игре"></output>
+          <button type="button" id="next">Дальше</button>
+        </footer>
+      </div>
+    </div>
     <dialog id="guide" aria-labelledby="guide-title">
       <form method="dialog"><button class="secondary">Закрыть</button></form>
       <h2 id="guide-title">Сценарий урока</h2>
       <ol>
         <li><b>5 мин · Штаб.</b> День недели и игровые цены 100, 1 000, 10 000. Аскар формулирует ответ сам, потом сверяет две детали с записью.</li>
-        <li><b>7 мин · Звонки.</b> Разбейте коды на пары. После каждого звонка дайте произнести имя и страну. Каннаваро, Буффон и Роналду уже в составе.</li>
-        <li><b>7 мин · Кандидат.</b> Аскар выбирает игрока. Проверьте страну, день и остаток бюджета. На минуту поменяйтесь ролями и спросите друг у друга возраст и город.</li>
+        <li><b>7 мин · Звонки.</b> На месте изучите 打电话. Разбейте коды на пары. После каждого звонка дайте произнести имя и страну. Каннаваро, Буффон и Роналду уже в составе.</li>
+        <li><b>7 мин · Кандидат.</b> Аскар знакомится с 球员 и выбирает игрока. Проверьте страну, день и остаток бюджета. На минуту поменяйтесь ролями и спросите друг у друга возраст и город.</li>
         <li><b>8 мин · VIP-встреча.</b> Первый заказ и изменение вслух. После двух подносов разыграйте третий заказ с любимым напитком Аскара.</li>
         <li><b>8 мин · Блиц.</b> После выбора попросите объяснить одну ловушку. Подсказки используйте по просьбе. Если времени мало, пройдите часть вопросов вместе.</li>
-        <li><b>5 мин · Финал.</b> Аскар представляет нового игрока, подписывает контракт и говорит, что запомнил. Спросите, какую сцену он хочет сыграть в следующем блоке.</li>
+        <li><b>5 мин · Финал.</b> Аскар представляет нового игрока, произносит 签合同 и подписывает контракт и говорит, что запомнил. Спросите, какую сцену он хочет сыграть в следующем блоке.</li>
       </ol>
     </dialog>
   </main>

@@ -10,6 +10,9 @@
   --muted: #4a6055;
   --line: #c1d0c3;
   --gold: #8a581e;
+  --rim: #f5bf68;
+  --hud: #142e27f5;
+  --shadow: #11291f4d;
   --focus: #9c5e22;
   --latin: "Segoe UI", system-ui, sans-serif;
   --hanzi: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
@@ -21,7 +24,7 @@
   overflow-x: clip;
 }
 html { overflow-x: clip; }
-.transfer main { max-width: 1030px; padding: 20px clamp(12px,4vw,36px) 28px; margin: auto; }
+.transfer main { max-width: 1330px; padding: 20px clamp(12px,3vw,36px) 28px; margin: auto; }
 .transfer h1, .transfer h2, .transfer h3 { margin: 0 0 .4em; line-height: 1.14; min-width: 0; overflow-wrap: break-word; }
 .transfer h1, .transfer h2 { text-wrap: balance; }
 .transfer p { margin: 0 0 .55em; }
@@ -30,10 +33,23 @@ html { overflow-x: clip; }
 .topbar, .paging, #route, .actions, .tiles { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .topbar, .paging { justify-content: space-between; }
 .topbar { margin-bottom: 12px; }
-.office { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); overflow: clip; border-radius: 22px; background: var(--mint); }
-.office > div { align-self: center; padding: clamp(16px,4vw,36px); }
-.office h1 { font-size: clamp(2.35rem,5vw,4.2rem); letter-spacing: -.055em; }
-.office img { width: 100%; height: 100%; max-height: 335px; min-height: 230px; object-fit: cover; }
+.game-title { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
+.game-title h1 { font-size: clamp(1.7rem,4vw,3rem); letter-spacing: -.055em; }
+.game-layout { display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); gap: 16px; align-items: start; }
+.game-dock { min-width: 0; }
+.scene { position: relative; overflow: clip; border-radius: 20px; isolation: isolate; background: var(--mint); box-shadow: 0 12px 26px var(--shadow); aspect-ratio: 16 / 10; }
+#backdrop { width: 100%; height: 100%; display: block; object-fit: cover; }
+.scene-hud { position: absolute; inset: 12px 12px auto; display: flex; align-items: start; justify-content: space-between; z-index: 3; gap: 6px; }
+.scene-location { display: grid; gap: 2px; padding: 8px 12px; border-radius: 12px; color: var(--white); background: var(--hud); line-height: 1.25; }
+.scene-location strong { font-size: clamp(.95rem,2vw,1.25rem); }
+.scene-location span { font-size: .79rem; }
+.scene-location output { font-variant-numeric: tabular-nums; }
+.transfer .radio { border-color: var(--line); background: var(--hud); }
+.transfer .radio[aria-pressed=true] { border-color: var(--rim); background: var(--gold); }
+.agent-track { position: absolute; inset: 0; pointer-events: none; z-index: 1; transform: translate(var(--agent-x,22%),var(--agent-y,86%)); transition: transform .42s ease; }
+.agent-track img { position: absolute; width: clamp(62px,13vw,132px); height: auto; max-width: 27%; left: 0; top: 0; transform: translate(-50%,-100%); filter: drop-shadow(0 6px 6px var(--shadow)); }
+.transfer .hotspot { position: absolute; z-index: 2; left: var(--prop-x,50%); top: var(--prop-y,50%); transform: translate(-50%,-50%); min-height: 47px; font-size: clamp(.86rem,1.8vw,1.04rem); background: var(--hud); border: 2px solid var(--rim); white-space: nowrap; border-radius: 14px; box-shadow: 0 0 0 5px var(--shadow); }
+.transfer .hotspot.ready { background: var(--field); border-color: var(--mint); }
 .transfer button, .transfer .anchor { font: inherit; line-height: 1.2; border: 1px solid var(--field); border-radius: 11px; background: var(--field); color: var(--white); font-weight: 650; cursor: pointer; min-height: 44px; padding: 8px 12px; }
 .transfer button:disabled { background: var(--cream); color: var(--muted); border-color: var(--line); cursor: default; }
 .transfer button:not(:disabled):hover { background: var(--field-dark); }
@@ -41,8 +57,8 @@ html { overflow-x: clip; }
 .transfer button.secondary:not(:disabled):hover, .transfer .tile:not(:disabled):hover, .transfer .slot:not(:disabled):hover { background: var(--mint); color: var(--field-dark); }
 .transfer :is(button,a,summary):focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .transfer button:active { box-shadow: inset 0 0 0 2px var(--gold); }
-#route { margin: 16px 0 12px; }
-#route button { min-height: 38px; font-size: .92em; }
+#route { margin: 12px 0; }
+#route button { min-height: 44px; font-size: .92em; }
 #route button[data-done]::after { content: " ✓"; }
 #route button[aria-current="step"], .transfer [aria-pressed="true"], .transfer .verified { background: var(--field); color: var(--white); }
 #mission { scroll-margin-block-start: 12px; border: 1px solid var(--line); border-radius: 18px; padding: clamp(16px,3vw,28px); background: var(--white); }
@@ -56,12 +72,25 @@ html { overflow-x: clip; }
 .transfer details p { margin: 4px 0; }
 .chinese { font-size: 1.18rem; }
 .slots { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit,minmax(104px,1fr)); margin: 12px 0; }
-.slots.phone { grid-template-columns: repeat(6,minmax(0,1fr)); max-width: 560px; }
+.slots.phone { grid-template-columns: repeat(var(--slots,6),minmax(0,1fr)); max-width: 560px; }
 .transfer .slot { display: grid; gap: 4px; place-content: center; min-height: 64px; text-align: center; border-style: dashed; padding: 4px; }
 .slot span { font-size: 1.15rem; }
 .slot small { font-size: .78rem; }
 .transfer .tile { min-width: 56px; padding: 8px 12px; border-style: solid; }
 .transfer .tile[draggable="true"] { cursor: grab; }
+.tile-label { display: block; }
+.tile-reading { display: block; font-size: .73em; font-weight: 500; }
+.item-art { display: block; width: 49px; height: 44px; object-fit: cover; border-radius: 8px; margin: 0 auto 4px; }
+.player-card { flex: 1 1 100px; }
+.portrait { width: 100%; max-height: 104px; object-fit: cover; display: block; border-radius: 8px; margin-bottom: 4px; }
+.signed-portrait { width: min(100%,140px); border-radius: 12px; }
+.vocab { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; padding: 8px; border-block: 1px solid var(--line); margin-block: 8px; }
+.vocab b { font-size: 1.3rem; }
+.vocab small { color: var(--muted); }
+.vocab button { margin-left: auto; }
+.quiz-option { display: inline-flex; gap: 4px; }
+.quiz-option .speech { min-width: 36px; padding-inline: 8px; }
+.transfer .enter { margin-top: 8px; }
 .transfer .tiles { margin: 8px 0 12px; }
 .transfer .keypad { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); max-width: 445px; }
 .transfer .keypad .tile { min-width: 0; }
@@ -77,10 +106,18 @@ html { overflow-x: clip; }
 .roster li { background: var(--mint); border-radius: 8px; padding: 8px 12px; }
 #open-guide { white-space: nowrap; }
 .roster li:last-child { background: var(--field); color: var(--white); }
-@media (max-width: 610px) {
-  .office { grid-template-columns: minmax(0,1fr); }
-  .office img { height: 150px; min-height: 0; }
+@media (max-width: 760px) {
+  .game-layout { grid-template-columns: minmax(0,1fr); gap: 12px; }
+  .scene { aspect-ratio: 16 / 9; }
   .topbar { font-size: .9rem; }
   #route button { font-size: .8rem; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (max-width: 420px) {
+  .scene-hud { inset: 8px 8px auto; }
+  .scene-location { padding: 6px 8px; }
+  .transfer .radio { padding-inline: 8px; font-size: .84rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .agent-track { transition: none; }
+}

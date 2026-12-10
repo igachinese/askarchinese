@@ -3,9 +3,9 @@ const a = (cue, slots, choices, answers, hint, clip, transcript) =>
 
 const club = ["Каннаваро", "Буффон", "Роналду"];
 const candidates = {
-  mbappe: { name: "Килиан Мбаппе", nation: "法国人", day: "星期二", price: 6000, transcript: "你好！我是姆巴佩，我是法国人。我会踢足球。星期二见！" },
-  dembele: { name: "Усман Дембеле", nation: "法国人", day: "星期五", price: 5000, transcript: "你好！我是登贝莱，我是法国人。我会踢足球。星期五见！" },
-  pulisic: { name: "Кристиан Пулишич", nation: "美国人", day: "星期四", price: 4000, transcript: "你好！我是普利西奇，我是美国人。我会踢足球。星期四见！" },
+  mbappe: { name: "Килиан Мбаппе", nation: "法国人", day: "星期二", price: 6000, extension: "201", transcript: "你好！我是姆巴佩，我是法国人。我会踢足球。星期二见！" },
+  dembele: { name: "Усман Дембеле", nation: "法国人", day: "星期五", price: 5000, extension: "401", transcript: "你好！我是登贝莱，我是法国人。我会踢足球。星期五见！" },
+  pulisic: { name: "Кристиан Пулишич", nation: "美国人", day: "星期四", price: 4000, extension: "510", transcript: "你好！我是普利西奇，我是美国人。我会踢足球。星期四见！" },
 };
 const nations = ["葡萄牙人", "法国人", "意大利人", "美国人", "哈萨克斯坦人", "阿根廷人"];
 const digits = "0123456789".split("");
