@@ -362,7 +362,7 @@
 
 
 
-<section id="overview" data-section aria-labelledby="welcome-title"><div class="intro"><div><h1 id="welcome-title">Привет, Аскар!</h1><p>Твоя команда уже здесь. Готов к маленькой победе?</p></div><span class="level-badge"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/></svg>HSK 1 · мой путь</span></div><aside class="new-lesson-banner" id="new-student-lesson" aria-labelledby="current-student-lesson-title"><div><p class="new-lesson-label">Урок 7 декабря</p><h2 id="current-student-lesson-title">Перекус для команды</h2></div><div class="new-lesson-actions"><a class="btn" href="lessons/2026-12-06-team-snack.html">Открыть урок →</a><a class="btn btn-light" href="lessons/homework-dec13-detective.html">Домашка к 13 декабря</a></div></aside>
+<section id="overview" data-section aria-labelledby="welcome-title"><div class="intro"><div><h1 id="welcome-title">Привет, Аскар!</h1><p>Твоя команда уже здесь. Готов к маленькой победе?</p></div><span class="level-badge"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/></svg>HSK 1 · мой путь</span></div><aside class="new-lesson-banner" id="new-student-lesson" aria-labelledby="current-student-lesson-title"><div><p class="new-lesson-label">Следующий урок 13 декабря</p><h2 id="current-student-lesson-title">Контракт со звездой</h2></div><div class="new-lesson-actions"><a class="btn" href="lessons/2026-12-13-transfer-club.html">Открыть урок</a><a class="btn btn-light" href="lessons/homework-dec13-detective.html">Домашка к 13 декабря</a></div></aside>
 
 
 
@@ -1782,12 +1782,6 @@ const dayKey=date=>new Intl.DateTimeFormat('sv-SE',{timeZone:zone}).format(date)
 
 
 const today=new Date(); const todayKey=dayKey(today);
-if(todayKey==='2026-12-13'){
-  const banner=$('new-student-lesson');
-  banner.querySelector('.new-lesson-label').textContent='Урок 13 декабря';
-  $('current-student-lesson-title').textContent='Трансферный штаб: Контракт со звездой';
-  banner.querySelector('.new-lesson-actions a').href='lessons/2026-12-13-transfer-club.html';
-}
 
 
 

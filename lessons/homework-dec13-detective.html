@@ -6,33 +6,36 @@
   <meta name="robots" content="noindex">
   <meta name="description" content="Домашнее задание Аскара по китайскому: код агента, два заказа и шесть ситуаций.">
   <title>Досье трансферного детектива · Аскар FC</title>
-  <link rel="stylesheet" href="lesson-studio-v2.css">
-  <link rel="stylesheet" href="lesson-route.css">
-  <link rel="stylesheet" href="transfer-club.css?v=world">
+  <link rel="stylesheet" href="transfer-club.css?v=campaign">
   <script src="transfer-scenarios.js?v=world" defer></script>
   <script src="transfer-world.js" defer></script>
   <script src="transfer-voices.js" defer></script>
-  <script src="transfer-club.js?v=world" defer></script>
+  <script src="transfer-club.js?v=campaign" defer></script>
 </head>
-<body class="transfer" data-mode="homework">
+<body class="transfer campaign" data-mode="homework">
   <main>
     <div class="topbar">
-      <a href="../index.html#homework">← В кабинет</a>
-      <p>К 13 декабря · 8–12 минут</p>
+      <a href="../index.html#homework">В кабинет</a>
+      <div class="campaign-tools">
+        <p>К 13 декабря, от 8 до 12 минут</p>
+        <button type="button" class="secondary" id="effects">Эффекты: вкл.</button>
+      </div>
     </div>
     <header class="game-title">
       <h1>Досье трансферного детектива</h1>
-      <button type="button" class="secondary" id="effects">Эффекты: вкл.</button>
+      <div class="campaign-score">
+        <label for="campaign-meter">Миссии <output id="mission-progress"></output></label>
+        <progress id="campaign-meter" value="0" max="3"></progress>
+      </div>
     </header>
     <noscript><p>Для игры нужен JavaScript. Можно потренироваться устно: продиктуйте внутренний код с цифрами 1 и 0, разыграйте заказ и спросите «Кто это?» и «Где он?».</p></noscript>
-    <nav id="route" aria-label="Маршрут по штабу"></nav>
     <div class="game-layout">
       <section id="scene" class="scene" aria-label="Игровая сцена">
         <img id="backdrop" src="media/transfer-world/phone.webp" width="1440" height="810" alt="" fetchpriority="high">
         <div class="scene-hud">
           <div class="scene-location">
             <strong id="objective"></strong>
-            <span>Миссии <output id="mission-progress"></output></span>
+            <output id="position" aria-label="Позиция в игре"></output>
           </div>
           <button type="button" class="radio" id="radio" aria-pressed="false">Слушать задание</button>
         </div>
@@ -44,12 +47,14 @@
         <p id="audio-status" role="status"></p>
         <footer class="paging">
           <button type="button" id="previous" class="secondary">Назад</button>
-          <output id="position" aria-label="Позиция в игре"></output>
           <button type="button" id="next">Дальше</button>
         </footer>
       </div>
     </div>
-
+    <section class="campaign-map" aria-labelledby="campaign-map-title">
+      <h2 id="campaign-map-title">Маршрут</h2>
+      <nav id="route" aria-label="Маршрут по штабу"></nav>
+    </section>
   </main>
 </body>
 </html>

@@ -6,33 +6,36 @@
   <meta name="robots" content="noindex">
   <meta name="description" content="Финальный урок Аскара по китайскому: позвони агентам, проверь досье и подпиши контракт.">
   <title>Контракт со звездой · Аскар FC</title>
-  <link rel="stylesheet" href="lesson-studio-v2.css">
-  <link rel="stylesheet" href="lesson-route.css">
-  <link rel="stylesheet" href="transfer-club.css?v=world">
+  <link rel="stylesheet" href="transfer-club.css?v=campaign">
   <script src="transfer-scenarios.js?v=world" defer></script>
   <script src="transfer-world.js" defer></script>
   <script src="transfer-voices.js" defer></script>
-  <script src="transfer-club.js?v=world" defer></script>
+  <script src="transfer-club.js?v=campaign" defer></script>
 </head>
-<body class="transfer" data-mode="lesson">
+<body class="transfer campaign" data-mode="lesson">
   <main>
     <div class="topbar">
-      <a href="../index.html">← В кабинет</a>
-      <button type="button" class="secondary" id="open-guide">Сценарий для учителя (40 мин)</button>
+      <a href="../index.html">В кабинет</a>
+      <div class="campaign-tools">
+        <button type="button" class="secondary" id="effects">Эффекты: вкл.</button>
+        <button type="button" class="secondary" id="open-guide">Сценарий урока</button>
+      </div>
     </div>
     <header class="game-title">
       <h1>Контракт со звездой</h1>
-      <button type="button" class="secondary" id="effects">Эффекты: вкл.</button>
+      <div class="campaign-score">
+        <label for="campaign-meter">Миссии <output id="mission-progress"></output></label>
+        <progress id="campaign-meter" value="0" max="6"></progress>
+      </div>
     </header>
     <noscript><p>Для игры нужен JavaScript. Можно потренироваться устно: продиктуйте внутренний код с цифрами 1 и 0, разыграйте заказ и спросите «Кто это?» и «Где он?».</p></noscript>
-    <nav id="route" aria-label="Маршрут по штабу"></nav>
     <div class="game-layout">
       <section id="scene" class="scene" aria-label="Игровая сцена">
         <img id="backdrop" src="media/transfer-world/hq.webp" width="1440" height="810" alt="" fetchpriority="high">
         <div class="scene-hud">
           <div class="scene-location">
             <strong id="objective"></strong>
-            <span>Миссии <output id="mission-progress"></output></span>
+            <output id="position" aria-label="Позиция в игре"></output>
           </div>
           <button type="button" class="radio" id="radio" aria-pressed="false">Слушать задание</button>
         </div>
@@ -44,14 +47,17 @@
         <p id="audio-status" role="status"></p>
         <footer class="paging">
           <button type="button" id="previous" class="secondary">Назад</button>
-          <output id="position" aria-label="Позиция в игре"></output>
           <button type="button" id="next">Дальше</button>
         </footer>
       </div>
     </div>
+    <section class="campaign-map" aria-labelledby="campaign-map-title">
+      <h2 id="campaign-map-title">Маршрут</h2>
+      <nav id="route" aria-label="Маршрут по штабу"></nav>
+    </section>
     <dialog id="guide" aria-labelledby="guide-title">
       <form method="dialog"><button class="secondary">Закрыть</button></form>
-      <h2 id="guide-title">Сценарий урока</h2>
+      <h2 id="guide-title">Сценарий для учителя (40 мин)</h2>
       <ol>
         <li><b>5 мин · Штаб.</b> День недели и игровые цены 100, 1 000, 10 000. Аскар формулирует ответ сам, потом сверяет две детали с записью.</li>
         <li><b>7 мин · Звонки.</b> На месте изучите 打电话. Разбейте коды на пары. После каждого звонка дайте произнести имя и страну. Каннаваро, Буффон и Роналду уже в составе.</li>

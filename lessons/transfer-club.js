@@ -146,7 +146,16 @@ function refreshRoute() {
     else item.removeAttribute("aria-current");
   });
   document.querySelector("#position").textContent = (state.page + 1) + " / " + missions.length;
-  worldState.textContent = missions.filter((_, i) => state.done[i]).length + " / " + missions.length;
+  const completed = missions.filter((_, i) => state.done[i]).length;
+  worldState.textContent = completed + " / " + missions.length;
+  const meter = document.querySelector("#campaign-meter");
+  if (meter) {
+    meter.max = missions.length;
+    meter.value = completed;
+    const destination = world[roomKeys[state.page + 1]];
+    next.textContent = destination ? "Вперёд: " + destination.name : "Финал";
+    next.hidden = !destination;
+  }
   previous.disabled = !state.page;
   next.disabled = state.page === missions.length - 1 || !unlocked(state.page + 1);
   prop.classList.toggle("ready", Boolean(state.done[state.page]));
@@ -487,7 +496,18 @@ function render() {
   renderMission();
   refreshRoute();
 }
-missions.forEach((mission,index) => button(route,world[roomKeys[index]].name,() => go(index),"secondary"));
+missions.forEach((_, index) => {
+  const key = roomKeys[index];
+  const stop = button(route, world[key].name, () => go(index), "secondary");
+  if (route.closest(".campaign-map")) {
+    const thumbnail = node("img", stop);
+    thumbnail.src = "media/transfer-world/" + key + ".webp";
+    thumbnail.alt = "";
+    thumbnail.width = 144;
+    thumbnail.height = 81;
+    stop.prepend(thumbnail);
+  }
+});
 previous.addEventListener("click", () => go(state.page - 1));
 next.addEventListener("click", () => go(state.page + 1));
 prop.addEventListener("click", () => enter());
