@@ -56,7 +56,7 @@
    "摸摸鼻子！~0"
   ],
   "scene": "За ширмой",
-  "role": "Одна кукла ошибается и хлопает вместо того, чтобы показать уши. Исправь её командой.",
+  "role": "Скажи команду. Если партнёр хлопнул вместо того, чтобы показать уши, поправь его.",
   "exitQuiz": [
    "Кто произнёс загадку о длинном носе?",
    "Слон",
@@ -135,7 +135,7 @@
   "再 вводит последнее движение."
  ],
  "missionAction": "Послушай команду и покажи движение."
-}</script><script src="winter.js"></script><script data-speaking-cycle>
+}</script><script src="puppet/scene.js"></script><script src="winter.js"></script><script data-speaking-cycle>
 (()=>{
 const [id,icon,label,first,last,stem,py,example,phon,answer,finpy,task,caption,a,b,c,more]=["puppet", "🐘", "Кто за ширмой?", "Покажи нос и назови его.", "Покажи уши и назови их.", "这是我的…", "Zhè shì wǒ de…", "这是我的鼻子。", "Zhè shì wǒ de bízi.", "这是我的耳朵。", "Zhè shì wǒ de ěrduo.", "Веди игру. Назови часть тела, партнёр её показывает. Проверь его.", "Покажи и назови", "нос", "уши", "рука", "Покажи другую часть тела и назови её."]
 const kid=true,tint="#11634e"
@@ -178,8 +178,8 @@ function attach(){
  if(!mount||total<3||at<0)return
  const k=at===0?0:at===total-1?2:at===Math.floor(total/2)?1:-1
  if(k<0){if(host.isConnected)host.remove();return}
- host.dataset.phase=k;if(k!==stage){stage=k;folded=false;draw()}
- if(!mount.contains(host))mount.prepend(host)
+ host.dataset.phase=k;if(k!==stage){stage=k;folded=!!mount.querySelector('.booth');draw()}
+ if(!mount.contains(host)){if(mount.querySelector('.booth'))mount.append(host);else mount.prepend(host)}
 }
 let scheduled=false
 new MutationObserver(()=>{if(!scheduled){scheduled=true;requestAnimationFrame(()=>{scheduled=false;attach()})}}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','aria-current']})
