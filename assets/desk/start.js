@@ -1,7 +1,7 @@
 (()=>{
 'use strict'
 const get=q=>document.querySelector(q),d=JSON.parse(get('#dashboard-data').textContent),s=d.student,assets='assets/desk/',base=''
-const [name,headline,sub,cta,hw,firstWord,firstPy,firstRu,,,report,advice,cards]=['Аскар','Секретный код агента','Послушай звонок и открой досье. Впереди три миссии!','Начать игру','lessons/homework-dec13-detective.html','球员','qiúyuán','игрок','19:00 Астана / 17:00 МСК',9,'Аскар принимал заказы игроков и называл блюда по-китайски. В телефонных номерах повторил 幺 и 零.','Поменяйтесь ролями. Пусть Аскар позвонит и закажет чай или рис.',[['Контракт со звездой','Урок 13 декабря','lessons/2026-12-13-transfer-club.html'],['Кубок звёзд','Альбом команды','askar-fc.html#stars'],['Мои слова','Тренажёр','trainer.html']]]
+const [name,headline,sub,cta,hw,firstWord,firstPy,firstRu,,,report,advice,cards]=['Аскар','Досье трансферного детектива','Послушай звонок и открой досье. Впереди три миссии!','Начать игру','lessons/homework-dec13-detective.html','球员','qiúyuán','игрок','19:00 Астана / 17:00 МСК',9,'В финале Аскар выбрал Мбаппе, проверил условия встречи и довёл переговоры до подписания контракта. С опорой на повтор записи разобрал телефонные коды и изменение заказа.','Назовите возраст и попросите Аскара представить футболиста. Затем предложите те же цифры как телефонный код.',[['Контракт со звездой','Урок 13 декабря','lessons/2026-12-13-transfer-club.html'],['Кубок звёзд','Альбом команды','askar-fc.html#stars'],['Мои слова','Тренажёр','trainer.html']]]
 const host=document.createElement('student-desk'),ui=host.attachShadow({mode:'open'}),$=q=>ui.querySelector(q)
 host.className=s
 const escape=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -19,10 +19,10 @@ const timeFor=x=>{
 function fmtTime(t,timeZone){return t.toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit',timeZone})}
 const clock=next?timeFor(next[0]):'',count=Number(get('.balance-caption').textContent.match(/(\d+) из 10/)[1])
 const plural=n=>n===1?' урок':n>=2&&n<=4?' урока':' уроков'
-const assigned=next?.[0]===d.lesson_date.slice(0,10)
+const assigned=!!next&&next[0]===d.lesson_date?.slice(0,10)
 const link=get('#new-student-lesson a')?.getAttribute('href')
 if(link&&link!==cards[0][2])cards[0]=[get('#new-student-lesson h2')?.textContent||'Материалы','Урок',link]
-const current=last[0]===({katya:'2026-12-06',lera:'2026-12-09',askarchinese:'2026-12-07'})[s]
+const current=last[0]===({katya:'2026-12-06',lera:'2026-12-09',askarchinese:'2026-12-13'})[s]
 const summary=current?report:last[1],tip=current?advice:'Откройте свежий отчёт с рекомендациями преподавателя.'
 let sel=(next||last)[0],month=date(sel);month.setDate(1)
 const icon=k=>'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+({left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7',sound:'M3 9h4l5-4v14l-5-4H3z M16 9q3 3 0 6 M19 6q6 6 0 12',play:'M6 4l13 8-13 8z',go:'M4 12h16m-7-7 7 7-7 7',check:'M4 12l5 5L20 6'})[k]+'"/></svg>'
@@ -110,6 +110,7 @@ function heroView(done){
  const soon=next&&Date.now()>=startOf(next[0])-15*60000
  const zoom=get('.lesson-card a[href^="https://"][href*="zoom"]')?.getAttribute('href')
  let [tag,h,p,u,b]=fresh?[s==='lera'?'Тетрадь / 10–12 мин':s==='katya'?'Домашка / 8–10 мин':'Домашняя игра / 8–12 мин',headline,sub,url,cta]:['Домашняя работа','Пора заниматься','Посмотри, что нужно сделать к уроку.','#homework','К заданиям']
+ if(d.revision==='2026-12-13-club-finale')[tag,h,p,u,b]=['Задание директора','Твой VIP-зал','Нарисуй зал клуба или составь список того, что в нём будет.','#homework','Посмотреть задание']
  if(done)[tag,h,p,u,b]=['Задание отмечено','Отличная работа!','Хочешь ещё раз пройти сложные слова?','trainer.html','Повторить слова']
  if(assigned&&next[0]===today&&!soon)[tag,h,p,u,b]=['Сегодня / '+d.duration+' минут',cards[0][0],clock,cards[0][2],'Открыть урок']
  if(soon)[tag,h,p,u,b]=['Встреча с Игорем','Пора на урок',clock,zoom||'#zoom-instructions',zoom?'Войти в Zoom':'Как подключиться']
@@ -117,7 +118,7 @@ function heroView(done){
  return '<section class="hero">'+art+'<div class="copy"><span class="tag">'+tag+'</span><h2>'+escape(h)+'</h2><p>'+escape(p)+'</p><a class="cta" href="'+escape(u||'#homework')+'">'+icon('play')+b+'</a></div><button id="say" aria-label="Послушать '+word+'">'+icon('sound')+'<b lang="zh">'+word+'</b><span>'+py+'</span></button></section>'
 }
 const lessons={
- askarchinese:{'11-01':'professii-askar.html','11-15':'askar-fc.html','11-22':'lessons/2026-11-22-press-room.html','11-29':'lessons/riddle-fair.html','12-07':'lessons/2026-12-06-team-snack.html'},
+ askarchinese:{'11-01':'professii-askar.html','11-15':'askar-fc.html','11-22':'lessons/2026-11-22-press-room.html','11-29':'lessons/riddle-fair.html','12-07':'lessons/2026-12-06-team-snack.html','12-13':'lessons/2026-12-13-transfer-club.html'},
  katya:{'10-18':'time-trainer.html','10-25':'time-trainer.html','11-22':'lessons/2026-11-22-daily-routine.html','12-06':'lessons/two-days.html'},
  lera:{'11-18':'hsk2-backpack.html','11-20':'hsk2-tickets.html','11-25':'lessons/2026-11-25-platform-change.html','11-27':'lessons/rail-time.html','12-02':'lessons/2026-12-02-school-mystery.html','12-04':'lessons/2026-12-02-school-mystery.html#pharmacy','12-09':'lessons/winter/2026-12-04-rain.html'}
 }[s]
@@ -762,7 +763,7 @@ function transitionSection(move=false){
 function familyUI(){
  const main=$('main'),g=main.querySelector('.greeting'),pair=main.querySelector('.pair')
  if(!pair)return
- const topics={askarchinese:['Заказ для команды','Распознать две цифры на слух','Спросите, какие две цифры назвал агент. Затем поменяйтесь ролями.','Один, затем ноль. В номере единица может звучать как yāo.'],katya:['День двух подруг','Отличить подъём от завтрака','Попросите Катю назвать время подъёма Кэ-кэ. Пусть покажет его на часах.','Первое время — подъём. Второе — завтрак.'],lera:['В аптеке','Услышать, где находится девочка','Попросите Леру объяснить, где сейчас Сяоюй и где её ждут.','Сяоюй в библиотеке, бабушка у школьных ворот. 不在 означает, что девочки там нет.']}[s]
+ const topics={askarchinese:['Контракт со звездой','Различать возраст и цифры кода','Спросите, какие две цифры назвал агент. Затем поменяйтесь ролями.','Один, затем ноль. В номере единица может звучать как yāo.'],katya:['День двух подруг','Отличить подъём от завтрака','Попросите Катю назвать время подъёма Кэ-кэ. Пусть покажет его на часах.','Первое время — подъём. Второе — завтрак.'],lera:['В аптеке','Услышать, где находится девочка','Попросите Леру объяснить, где сейчас Сяоюй и где её ждут.','Сяоюй в библиотеке, бабушка у школьных ворот. 不在 означает, что девочки там нет.']}[s]
  const i=s==='lera'?2:0,q=scenes[i],box=document.createElement('section')
  box.className='review'
  const nav=['Урок','Вместе','Результаты','Расписание']
