@@ -212,12 +212,13 @@ function wireGame(){
  $('#again').onclick=()=>{idx=(idx+1)%pool.length;$('.flip').classList.remove('answer');$('#char').textContent='?';$('#meaning').textContent='';play()}
 
 }
+const termReport='<a class="termReport" href="report-3.html"><img src="assets/dashboard-hero.webp" alt=""><span><strong>Итоги абонемента №3</strong>Чему научился Аскар за 10 занятий<span>Читать отчёт</span></span></a>'
 const pageNames={'#voice':7,'#dates':1,'#schedule':1,'#zoom-instructions':1,'#family':2,'#parents':3,'#journal':3,'#subscription-history':3,'#homework':4,'#trainers':5,'#archive':5,'#progress':6,'#learning-results':6,'#kungfu':5}
 const tabs=['Главная','Календарь','Родителям','Отчёты и журнал','Домашняя работа','Все материалы','Мой прогресс','Мой голос']
 const navigation='<div class="quick"><a href="#homework">Домашка</a><a href="#trainers">Материалы</a><a href="#progress">Мой прогресс</a><a href="#journal">Журнал</a></div>'
 function screen(page,done,st){
  const heading='<div class="row greeting"><h1>'+tabs[page]+'</h1><a class="more" href="#home">На главную</a></div>'
- if(page===3)return heading+'<a class="more" href="#family">Семейный обзор</a><slot name="reports"></slot><slot name="history"></slot>'
+ if(page===3)return heading+termReport+'<a class="more" href="#family">Семейный обзор</a><slot name="reports"></slot><slot name="history"></slot>'
  if(page===4)return heading+'<div class="work"><slot name="tasks"></slot><aside><img width="560" height="380" src="'+assets+'1.webp" alt=""><h2>После задания</h2><p>Проверь отметку на этой странице. Если всё готово, можно повторить слова.</p><a class="more" href="life-stories.html">Китайский в жизни '+icon('right')+'</a></aside></div>'
  if(page===5)return heading+library()
  if(page===7)return heading+studio()
@@ -599,7 +600,7 @@ function render(){
   const family='<div class="pair"><article><small>Игорь, преподаватель / '+fmt(date(last[0]))+'</small><h2>Что получилось</h2><p>'+summary+'</p><h2>Как помочь дома</h2><p>'+tip+'</p><a class="more" href="'+base+'#parents">Полный отчёт и журнал '+icon('right')+'</a></article><article><h2>Абонемент №'+d.subscription+'</h2><div class="ring" style="--pct:'+count*10+'%"><div><b>'+count+' / 10</b>проведено</div></div><strong>Остаток по журналу — '+(10-count)+(plural(10-count))+'</strong><p>'+(next?'Ближайший урок '+fmt(date(next[0]))+'<br>'+clock:'Дата уточняется')+'</p></article></div>'
  const greet='<div class="row greeting"><h1>'+['Привет, '+name+'!','Расписание','Родителям'][page]+'</h1>'+(page===1?'<button id="nearest">К ближайшему уроку</button>':'<span>'+(page===2?name:fmt(now,{weekday:'long',day:'numeric',month:'long'}))+'</span>')+'</div>'
  const quick='<div class="quick"><a data-symbol="习" href="#homework">'+(done?'Домашка отмечена':'Моя домашка')+'</a><a data-symbol="说" href="#voice">Мой голос</a><a data-symbol="学" href="#progress">Мой прогресс</a><a data-symbol="书" href="#trainers">Материалы</a></div>'
- $('main').innerHTML=!page?room(hero)+toolbox+mapView():page>2?screen(page,done,st)+navigation:greet+(page===2?family+soundTrace()+reportView()+brief(st,done)+familyGame()+chart(st):'<div class="pair">'+(page?'<article id="agenda"></article>':hero)+cal+'</div>'+(page?'<p class="note">Зелёные даты — проведённые уроки. Точки — план. Зачёркнутые даты — отмены и переносы.</p>'+meetings()+'':quick+toolbox+mapView()))
+ $('main').innerHTML=!page?room(hero)+toolbox+mapView():page>2?screen(page,done,st)+navigation:greet+(page===2?termReport+family+soundTrace()+reportView()+brief(st,done)+familyGame()+chart(st):'<div class="pair">'+(page?'<article id="agenda"></article>':hero)+cal+'</div>'+(page?'<p class="note">Зелёные даты — проведённые уроки. Точки — план. Зачёркнутые даты — отмены и переносы.</p>'+meetings()+'':quick+toolbox+mapView()))
  if(page===1)calendar()
  if(page===1&&location.hash==='#dates'&&next&&!events.some(e=>e[0]===sel)){sel=next[0];month=date(sel);month.setDate(1);calendar()}
  if(page===2){wireGame();monthPanel(st);familyUI();ui.querySelectorAll('[data-replay]').forEach(b=>b.onclick=()=>{audio.src='lessons/media/'+scenes[+b.dataset.replay][0]+'.mp3';audio.playbackRate=1;audio.play().catch(()=>b.title='Повтори попытку')})}
@@ -641,7 +642,7 @@ mode.textContent='body.fresh{display:block!important;background:#f5f6f8!importan
 mode.textContent+='student-desk #homework,student-desk #parents,student-desk #progress,student-desk #subscription-history{width:100%;max-width:100%;min-width:0;box-sizing:border-box;overflow-wrap:anywhere} student-desk .card{border-radius:22px;box-shadow:0 6px 26px #15273a09} student-desk #parents .legacy{max-width:100%;overflow:auto} student-desk .table-scroll{overflow:auto} student-desk .btn{white-space:normal} student-desk #homework{margin:0} student-desk .voice-settings select{max-width:100%}'
 document.head.append(mode)
 const css=document.createElement('link')
-css.rel='stylesheet';css.href=assets+'desk.css?v=17'
+css.rel='stylesheet';css.href=assets+'desk.css?v=19'
 const panel=document.createElement('div')
 panel.className='desk'
 panel.innerHTML='<a class="skipDesk" href="#content">К содержанию</a><header><div class="wrap"><div id="brand"><b lang="zh">中</b><a href="#home">Мой китайский</a></div><nav><a href="#home">Главная</a><a href="#dates">Календарь</a><a href="#family">Родителям</a></nav><button id="avatar" aria-label="Подсказка от друга">'+companion()+'</button><div id="bubble" role="status" hidden></div></div></header><main id="content" class="wrap" tabindex="-1"></main><footer class="wrap"><a href="#trainers">Материалы</a><button id="motion"></button></footer>'
@@ -769,7 +770,7 @@ function familyUI(){
  const nav=['Урок','Вместе','Результаты','Расписание']
  box.innerHTML='<div class="switcher">'+nav.map(t=>'<button>'+t+'</button>').join('')+'</div><div class="spread"><div class="letter"><small>Игорь · '+fmt(date(last[0]))+'</small><h2>'+(current?topics[0]:last[1])+'</h2><p>'+summary+'</p><strong>На повторение дома</strong><p>'+topics[1]+'.</p><button class="cta" id="tryIt">Попробовать вместе '+icon('go')+'</button></div><div class="sample"><small>Пример из разминки</small><div lang="zh">'+q[2]+'</div><p>'+q[3]+'</p><button data-sample>'+icon('sound')+' Слушать</button></div></div><div class="joint"><small>Семейная практика · 1 минута</small><h2>'+topics[1]+'</h2><p>'+topics[2]+'</p><button class="cta" data-sample>'+icon('sound')+' Включить запись</button><details><summary>Посмотреть ответ и объяснение</summary><p>'+q[2]+'<br>'+q[3]+'</p><b>'+titleOf(q[4])+'</b><p>'+topics[3]+'</p></details><a href="#home" class="more">Пройти разминку</a></div><div class="proof"></div><div class="familyDates"></div>'
  const panes=[...box.children].slice(1),buttons=[...box.querySelectorAll('.switcher button')]
- const old=[...main.children].filter(x=>x!==pair&&x!==g)
+ const old=[...main.children].filter(x=>x!==pair&&x!==g&&!x.matches('.termReport'))
  panes[2].append(...old)
  panes[3].append(pair.children[1])
  panes[3].insertAdjacentHTML('beforeend','<a class="more" href="#dates">Открыть календарь →</a>')

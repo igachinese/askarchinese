@@ -1,0 +1,52 @@
+/* Hallmark: custom / editorial / watercolor */
+/* Critique: the panda opens the letter, the ten dates index the work. */
+:root{--ink:#19392e;--accent:#126046;--paper:#fffdf6;--tan:#f8eedb;--rule:#d8dac9;--muted:#516357;--white:#fffdf6;--body:"Segoe UI",Arial,sans-serif;--display:Georgia,serif}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{max-width:1160px;margin:auto;padding:0 28px;background:var(--paper);color:var(--ink);font:18px/1.6 var(--body)}
+header,footer,.dates{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:16px;padding:24px 0}
+a,summary{color:var(--accent);font-weight:600;text-underline-offset:5px}
+a:active,summary:active{opacity:.75}
+a:hover,summary:hover{text-decoration:underline;text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.cover{background:linear-gradient(90deg,var(--tan) 26%,color-mix(in srgb,var(--tan) 93%,transparent) 43%,transparent 60%),url(assets/dashboard-hero.webp) center 52%/cover;border-radius:22px;padding:6%}
+.cover div{max-width:49%}
+h1,h2{font:normal clamp(38px,5.6vw,74px)/1.07 var(--display);margin:0;min-width:0;overflow-wrap:break-word;text-wrap:balance}
+h2{font-size:clamp(31px,4vw,47px);margin-bottom:24px}
+.cover p{max-width:36ch;margin:24px 0 32px}
+.button{display:inline-block;background:var(--accent);color:var(--white);text-decoration:none;padding:12px 24px;border-radius:10px}
+.dates{border-bottom:1px solid var(--rule)}
+article,.history{max-width:720px;margin:clamp(48px,7vw,88px) auto;scroll-margin-top:32px}
+.sign,figcaption,time{color:var(--muted);font-size:16px}
+.sign{margin-top:28px;font-style:italic}
+.examples{max-width:940px;margin:auto}
+.example{display:grid;grid-template-columns:37% 1fr;border-top:1px solid var(--rule);padding:24px 0;align-items:center}
+.example div{font-size:34px;color:var(--accent);line-height:1.35}
+.example span{display:block;font-size:17px}
+.example p{margin:0}
+figure{margin:40px auto;max-width:940px}
+img{width:100%;height:auto;border-radius:16px;display:block}
+figcaption{margin-top:8px}
+details{border-bottom:1px solid var(--rule)}
+summary{display:flex;align-items:center;cursor:pointer;gap:20px;padding:16px 0}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";margin-left:auto;font-size:24px}
+details[open] summary:after{content:"−"}
+time{font-variant-numeric:tabular-nums;min-width:52px}
+details p{margin:0 0 28px 72px}
+details a{display:inline-block;margin-top:12px}
+.next{border-top:4px solid var(--accent);padding-top:36px}
+footer{border-top:1px solid var(--rule);padding-bottom:44px}
+@media(max-width:760px){
+body{padding:0 16px;font-size:17px}
+header,footer,.dates{font-size:14px;gap:8px;padding:16px 0}
+header span{order:3;flex-basis:100%}
+.cover{background:linear-gradient(180deg,transparent 31vw,var(--tan) 43vw),url(assets/dashboard-hero.webp) right top/110% auto no-repeat,var(--tan);padding:46% 24px 24px}
+.cover div{max-width:100%}
+.cover p{margin:16px 0 20px}
+.example{display:block}
+.example p{margin-top:12px}
+summary{gap:8px}
+details p{margin-left:0}
+footer a{padding:8px 0}
+}
