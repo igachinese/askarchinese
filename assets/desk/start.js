@@ -226,7 +226,7 @@ function screen(page,done,st){
 }
 function meetings(){
  const meeting=get('.lesson-card a[href*="zoom.us/"]')
- return '<section class="block"><h2>Как подключиться</h2>'+(meeting?'<a class="cta" rel="noopener noreferrer" target="_blank" href="'+escape(meeting.href)+'">Войти в Zoom</a><p>Если приложение не открылось, попробуйте открыть ссылку в браузере.</p>':'<p>Ссылка на встречу у преподавателя в переписке.</p>')+'<a href="#journal" class="more">Журнал занятий '+icon('right')+'</a></section>'
+ return '<section class="block"><h2>Каждый понедельник</h2><p>17:00 МСК / 19:00 Астана</p><h2>Как подключиться</h2>'+(meeting?'<a class="cta" rel="noopener noreferrer" target="_blank" href="'+escape(meeting.href)+'">Войти в Zoom</a><p>Если приложение не открылось, попробуйте открыть ссылку в браузере.</p>':'<p>Ссылка на встречу у преподавателя в переписке.</p>')+'<a href="#journal" class="more">Журнал занятий '+icon('right')+'</a></section>'
 }
 
 const conditions=matchMedia('(prefers-reduced-motion: reduce)')
