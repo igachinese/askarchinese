@@ -1,0 +1,71 @@
+/* Hallmark: custom / illustrated football shop / watercolor */
+/* Critique: the canvas is the counter, with one clear turn at a time. */
+:root{--ink:#113d33;--jade:#105945;--lit:#ffda70;--paper:#fffaf0;--pale:#eeefdf;--line:#c8d3c5;--dim:#51665b;--shade:#0b241e99;--body:"Segoe UI",Arial,"Microsoft YaHei",sans-serif;--display:Georgia,serif}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font:clamp(18px,1.55vw,24px)/1.4 var(--body);min-height:100dvh;display:flex;flex-direction:column}
+button,select,input{font:600 16px/1.2 var(--body);color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 16px;min-height:46px;max-width:100%;cursor:pointer}
+button:hover,button:focus-visible,summary:hover{outline:3px solid var(--lit)}
+button:active{transform:translateY(1px)}
+button:disabled{background:var(--pale);color:var(--dim);cursor:default}
+header,footer,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer{width:min(100%,1500px);margin:0 auto;padding:12px 3%;justify-content:space-between}
+header strong{flex:1;text-align:center}
+#full{font-size:24px;padding:4px 12px}
+#rail{background:var(--pale);height:4px}
+#rail i{display:block;background:var(--jade);height:100%;}
+main{width:min(100%,1450px);margin:auto;padding:20px 4%;min-width:0}
+main:has(.cover){width:100%;padding:0}
+.cover{min-height:calc(100dvh - 166px);display:flex;align-items:center;padding:5%;background:linear-gradient(90deg,var(--paper) 6%,var(--paper) 25%,transparent 61%),url(0.webp) center 58%/cover}
+.cover>div{max-width:min(460px,40%)}
+h1,h2,h3{line-height:1.08;overflow-wrap:break-word;min-width:0;margin:0 0 16px;text-wrap:balance}
+h1{font:normal clamp(48px,6.6vw,104px)/.99 var(--display)}
+h2{font-size:clamp(30px,3vw,48px)}
+p{margin:12px 0 20px}
+footer{border-top:1px solid var(--line);background:var(--paper)}
+small{font-size:15px;color:var(--dim)}
+.primary,button[aria-pressed=true]{background:var(--jade);color:var(--paper);border-color:var(--jade)}
+#next{font-size:20px;padding:16px 32px}
+.talk,.studio,.warm,.grid,.chapters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:clamp(20px,3vw,44px)}
+.studio{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+img,video,svg{width:100%;border-radius:24px;display:block;margin-bottom:12px}
+video{aspect-ratio:16/9}
+.row{gap:8px;margin:8px 0}
+.grades{display:flex;gap:8px;margin:16px 0;flex-wrap:wrap}
+.grades button{flex:1;min-height:82px;font-size:clamp(16px,1.35vw,22px)}
+.active,.aid{background:var(--lit);color:var(--ink)}
+.aid,.cue{padding:8px;border-radius:12px;margin:8px 0}
+.han,.cue{font-size:clamp(24px,2.4vw,36px)}
+.line{padding:8px 0;border-bottom:1px solid var(--line)}
+.line button{padding:8px;margin:0px}
+#script{max-height:43vh;overflow:auto}
+details{margin:12px 0}
+summary{cursor:pointer;font-size:16px;color:var(--dim)}
+label{display:inline-grid;margin:8px;font-size:16px;gap:4px}
+input{width:min(680px,74vw)}
+dialog{max-width:min(92vw,840px);max-height:85dvh;border:0;border-radius:24px;padding:28px;background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:var(--shade)}
+#close{display:block;margin:0 0 12px auto}
+.chapters,.grid{gap:12px;align-items:stretch;margin-bottom:16px}
+.chapters button{text-align:left}
+.result{border-top:2px solid var(--line);padding:16px 4px;overflow-wrap:anywhere}
+.result button{display:block;margin-top:8px}
+article{max-width:1024px;margin:auto}
+@media(min-width:861px) and (prefers-reduced-motion:no-preference){main>section{animation:appear .24s ease-out}@keyframes appear{from{opacity:.3;transform:translateY(5px)}}}
+@media(max-width:860px){
+.talk,.studio,.grid{grid-template-columns:minmax(0,1fr);gap:12px}
+.cover{background:linear-gradient(180deg,transparent 35vw,var(--paper) 57vw),url(0.webp) center top/100% auto no-repeat;min-height:0;padding:52vw 6% 20px}
+.cover>div{max-width:none}
+header,footer{gap:8px;padding:8px 3%}
+header strong{font-size:16px}
+#status{order:3;flex-basis:100%;text-align:center;font-size:13px}
+#next{font-size:17px;padding:12px 16px}
+button{padding:8px;font-size:15px}
+.chapters{grid-template-columns:1fr}
+#script{max-height:none}
+.talk img{max-height:34vh;object-fit:cover}
+.grades button{min-height:58px}
+main{padding:16px 4%}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{header,footer,#rail,button,.result button,article button{display:none}body,main{display:block;margin:0;padding:0;font-size:11pt}h2{font-size:20pt}.result{break-inside:avoid;padding:8px}.result p{margin:4px 0}.grid{display:grid;grid-template-columns:1fr 1fr}}

@@ -1,0 +1,32 @@
+/* Hallmark: custom / jade football shop / interactive counter */
+/* Critique: the printed shirt number and the price must look distinct. */
+:root{--kgDark:#143d34;--kgLight:#fff9ed;--kgGold:#ffcf53;--kgLine:#a9bdb2;--kgPale:#e2eee2;--kgInk:#112821}
+.kg{width:min(100%,1080px);margin:auto;text-align:center;color:var(--kgDark);font-size:clamp(18px,1.8vw,25px);line-height:1.35;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.kg h2,.kg p{margin:0 auto;min-width:0;overflow-wrap:break-word;max-width:62ch;color:inherit}
+.kg h2{font-size:clamp(28px,3vw,44px);line-height:1.1}
+.kgRow{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;font-weight:600}
+.kg .kgBtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;min-width:48px;padding:8px 20px;font-size:clamp(17px,1.65vw,24px);font-weight:650;line-height:1.25;cursor:pointer;background:var(--kgLight);border:2px solid var(--kgLine);border-radius:16px;color:var(--kgDark);box-shadow:none}
+.kg .kgGo,.kg .kgPick{background:var(--kgDark);color:var(--kgLight);border-color:var(--kgDark)}
+.kg .kgBtn:disabled{background:var(--kgPale);color:var(--kgDark);cursor:default;cursor:default}
+.kg .kgBtn:enabled:hover,.kg .kgBtn:focus-visible{outline:3px solid var(--kgGold);outline-offset:1px}
+.kg .kgBtn:enabled:active{background:var(--kgGold);color:var(--kgInk)}
+.kg .kgHan,.kg .kgNote,.kg .kgPrice{font-size:clamp(28px,3.8vw,48px)}
+.kg .kgNote{background:var(--kgGold);border-radius:8px;width:fit-content;margin:8px auto;padding:16px 24px}
+.kg .kgSlot{min-width:clamp(72px,10vw,148px);background:var(--kgPale);border-style:dashed}
+.kgShirt{display:inline-grid;place-items:center;clip-path:polygon(0 21%,30% 0,40% 7%,60% 7%,70% 0,100% 21%,89% 43%,78% 39%,78% 100%,22% 100%,22% 39%,11% 43%);background:linear-gradient(134deg,var(--kgDark) 60%,var(--kgGold) 60% 67%,var(--kgDark) 67%);color:var(--kgLight);font-size:34px;line-height:1;width:116px;height:96px;font-weight:bold;padding-bottom:8px}
+.kg .kgOffer{flex-direction:column;gap:4px;padding:12px 32px}
+.kg .kgBill{border:6px double var(--kgLine);border-radius:4px;padding:16px 32px}
+.kgMsg{font-size:clamp(16px,1.6vw,22px);font-weight:600}
+.kgMsg:empty{display:none}
+.kgTalk{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:16px}
+.kgTalk img{width:100%;height:clamp(140px,24vh,240px);object-fit:cover;border-radius:20px}
+.kg summary{cursor:pointer;padding:8px}
+@media(max-width:680px){
+.kg .kgBtn{padding:8px;gap:4px}
+.kg .kgSlot{min-width:50px}
+.kg .kgHan{font-size:23px}
+.kgRow{gap:8px}
+.kgShirt{width:75px;height:66px;font-size:24px}
+.kgTalk{grid-template-columns:minmax(0,1fr)}
+.kg .kgNote{padding:12px}
+}
