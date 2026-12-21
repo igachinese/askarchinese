@@ -1,7 +1,7 @@
 (()=>{
 'use strict'
 const get=q=>document.querySelector(q),d=JSON.parse(get('#dashboard-data').textContent),s=d.student,assets='assets/desk/',base=''
-const [name,headline,sub,cta,hw,firstWord,firstPy,firstRu,,,report,advice,cards]=['Аскар','Досье трансферного детектива','Послушай звонок и открой досье. Впереди три миссии!','Начать игру','lessons/homework-dec13-detective.html','球员','qiúyuán','игрок','19:00 Астана / 17:00 МСК',9,'В финале Аскар выбрал Мбаппе, проверил условия встречи и довёл переговоры до подписания контракта. С опорой на повтор записи разобрал телефонные коды и изменение заказа.','Назовите возраст и попросите Аскара представить футболиста. Затем предложите те же цифры как телефонный код.',[['До первого свистка','Урок 21 декабря','lessons/kit/index.html'],['Кубок звёзд','Альбом команды','askar-fc.html#stars'],['Мои слова','Тренажёр','trainer.html']]]
+const [name,headline,sub,cta,hw,firstWord,firstPy,firstRu,,,report,advice,cards]=['Аскар','Майка №40','Найди форму для запасного игрока. Спроси цену и проверь сдачу.','Начать игру','lessons/kit/number40.html','球员','qiúyuán','игрок','19:00 Астана / 17:00 МСК',1,'Аскар услышал цену 26 юаней и после повтора узнал 18. При бюджете 20 юаней вместе выбрали подходящую майку. За шахматной доской повторили названия фигур и слова для передачи хода.','Покажите на футболку и дайте Аскару время самому спросить цену. Целиком провести разговор без подсказок попробуем на следующей встрече.',[['До первого свистка','Урок 21 декабря','lessons/kit/index.html'],['Кубок звёзд','Альбом команды','askar-fc.html#stars'],['Мои слова','Тренажёр','trainer.html']]]
 const host=document.createElement('student-desk'),ui=host.attachShadow({mode:'open'}),$=q=>ui.querySelector(q)
 host.className=s
 const escape=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -22,7 +22,7 @@ const plural=n=>n===1?' урок':n>=2&&n<=4?' урока':' уроков'
 const assigned=!!next&&next[0]===d.lesson_date?.slice(0,10)
 const link=get('#new-student-lesson a')?.getAttribute('href')
 if(link&&link!==cards[0][2])cards[0]=[get('#new-student-lesson h2')?.textContent||'Материалы','Урок',link]
-const current=last[0]===({katya:'2026-12-06',lera:'2026-12-09',askarchinese:'2026-12-13'})[s]
+const current=last[0]===({katya:'2026-12-06',lera:'2026-12-09',askarchinese:'2026-12-21'})[s]
 const summary=current?report:last[1],tip=current?advice:'Откройте свежий отчёт с рекомендациями преподавателя.'
 let sel=(next||last)[0],month=date(sel);month.setDate(1)
 const icon=k=>'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+({left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7',sound:'M3 9h4l5-4v14l-5-4H3z M16 9q3 3 0 6 M19 6q6 6 0 12',play:'M6 4l13 8-13 8z',go:'M4 12h16m-7-7 7 7-7 7',check:'M4 12l5 5L20 6'})[k]+'"/></svg>'
@@ -109,7 +109,7 @@ function heroView(done){
  const url=get('#homework a[href]')?.getAttribute('href'),fresh=url===hw
  const soon=next&&Date.now()>=startOf(next[0])-15*60000
  const zoom=get('.lesson-card a[href^="https://"][href*="zoom"]')?.getAttribute('href')
- let [tag,h,p,u,b]=fresh?[s==='lera'?'Тетрадь / 10–12 мин':s==='katya'?'Домашка / 8–10 мин':'Домашняя игра / 8–12 мин',headline,sub,url,cta]:['Домашняя работа','Пора заниматься','Посмотри, что нужно сделать к уроку.','#homework','К заданиям']
+ let [tag,h,p,u,b]=fresh?[s==='lera'?'Тетрадь / 10–12 мин':s==='katya'?'Домашка / 8–10 мин':'Домашняя игра / 10–12 мин',headline,sub,url,cta]:['Домашняя работа','Пора заниматься','Посмотри, что нужно сделать к уроку.','#homework','К заданиям']
  if(d.revision==='2026-12-13-club-finale')[tag,h,p,u,b]=['Задание директора','Твой VIP-зал','Нарисуй зал клуба или составь список того, что в нём будет.','#homework','Посмотреть задание']
  if(done)[tag,h,p,u,b]=['Задание отмечено','Отличная работа!','Хочешь ещё раз пройти сложные слова?','trainer.html','Повторить слова']
  if(assigned&&next[0]===today&&!soon)[tag,h,p,u,b]=['Сегодня / '+d.duration+' минут',cards[0][0],clock,cards[0][2],'Открыть урок']
@@ -118,7 +118,7 @@ function heroView(done){
  return '<section class="hero">'+art+'<div class="copy"><span class="tag">'+tag+'</span><h2>'+escape(h)+'</h2><p>'+escape(p)+'</p><a class="cta" href="'+escape(u||'#homework')+'">'+icon('play')+b+'</a></div><button id="say" aria-label="Послушать '+word+'">'+icon('sound')+'<b lang="zh">'+word+'</b><span>'+py+'</span></button></section>'
 }
 const lessons={
- askarchinese:{'11-01':'professii-askar.html','11-15':'askar-fc.html','11-22':'lessons/2026-11-22-press-room.html','11-29':'lessons/riddle-fair.html','12-07':'lessons/2026-12-06-team-snack.html','12-13':'lessons/2026-12-13-transfer-club.html'},
+ askarchinese:{'11-01':'professii-askar.html','11-15':'askar-fc.html','11-22':'lessons/2026-11-22-press-room.html','11-29':'lessons/riddle-fair.html','12-07':'lessons/2026-12-06-team-snack.html','12-13':'lessons/2026-12-13-transfer-club.html','12-21':'lessons/kit/index.html'},
  katya:{'10-18':'time-trainer.html','10-25':'time-trainer.html','11-22':'lessons/2026-11-22-daily-routine.html','12-06':'lessons/two-days.html'},
  lera:{'11-18':'hsk2-backpack.html','11-20':'hsk2-tickets.html','11-25':'lessons/2026-11-25-platform-change.html','11-27':'lessons/rail-time.html','12-02':'lessons/2026-12-02-school-mystery.html','12-04':'lessons/2026-12-02-school-mystery.html#pharmacy','12-09':'lessons/winter/2026-12-04-rain.html'}
 }[s]
@@ -212,7 +212,7 @@ function wireGame(){
  $('#again').onclick=()=>{idx=(idx+1)%pool.length;$('.flip').classList.remove('answer');$('#char').textContent='?';$('#meaning').textContent='';play()}
 
 }
-const termReport='<a class="termReport" href="report-3.html"><img src="assets/dashboard-hero.webp" alt=""><span><strong>Итоги абонемента №3</strong>Чему научился Аскар за 10 занятий<span>Читать отчёт</span></span></a>'
+const termReport='<a class="termReport" href="lessons/kit/report21.html"><img src="lessons/kit/2.webp" alt=""><span><strong>Урок 1. Магазин и шахматы</strong>21 декабря, абонемент №4<span>Читать отчёт</span></span></a><a class="termReport" href="report-3.html"><img src="assets/dashboard-hero.webp" alt=""><span><strong>Итоги абонемента №3</strong>Чему научился Аскар за 10 занятий<span>Читать отчёт</span></span></a>'
 const pageNames={'#voice':7,'#dates':1,'#schedule':1,'#zoom-instructions':1,'#family':2,'#parents':3,'#journal':3,'#subscription-history':3,'#homework':4,'#trainers':5,'#archive':5,'#progress':6,'#learning-results':6,'#kungfu':5}
 const tabs=['Главная','Календарь','Родителям','Отчёты и журнал','Домашняя работа','Все материалы','Мой прогресс','Мой голос']
 const navigation='<div class="quick"><a href="#homework">Домашка</a><a href="#trainers">Материалы</a><a href="#progress">Мой прогресс</a><a href="#journal">Журнал</a></div>'
@@ -483,15 +483,15 @@ function celebrate(reason,force=false){
 }
 
 const theme={
- askarchinese:['На связи агент','Собери номер из трёх пар. В каждой записи звучат две цифры.','Принять звонок','Номер собран','Назови весь номер. В телефоне единица звучит как yāo.','Клуб Аскара','Код'],
+ askarchinese:['Цены в магазине','Послушай три цены. Набери каждую сумму на клавиатуре.','Слушать цены','Все цены найдены','Спроси продавца, сколько стоит майка.','Клуб Аскара','Цена'],
  katya:['Дневники подруг','Восстанови дневник по голосовым. Слушай, кто что делает и когда.','Включить дневник','Дневник восстановлен','Сравни утро девочек и расскажи о своём.','Студия Кати','Дневник'],
  lera:['Где искать Сяоюй?','Сообщения приходят одно за другим. Отметь, как меняется маршрут.','Получить улику','Маршрут восстановлен','Объясни бабушке, где теперь девочка и где её ждать.','Бюро Леры','Улика']
 }[s]
 const scenes={
 askarchinese:[
- ['transfer-world/audio/tile-42','Первые две цифры','幺、零','yāo, líng','10','01','16','幺 — это 1, 零 — это 0.'],
- ['transfer-world/audio/tile-40','Середина номера','一、六','yī, liù','16','61','10','Первый звук — yī, второй — liù.'],
- ['transfer-world/audio/tile-41','Последняя пара','零、幺','líng, yāo','01','10','06','Сначала ноль. Слушай, что идёт за ним.']],
+ ['../kit/audio/p18','Сколько стоит майка?','十八块','shíbā kuài','18','16','36','Цена — 18 юаней.'],
+ ['../kit/audio/p26','Сколько стоит майка?','二十六块','èrshíliù kuài','26','16','36','Цена — 26 юаней.'],
+ ['../kit/audio/p28','Сколько стоит майка?','二十八块','èrshíbā kuài','28','16','36','Цена — 28 юаней.']],
 katya:[
  ['diary-dec06/keke-am','Когда Кэ-кэ встаёт?','早上六点起床，六点半吃早饭。','Zǎoshang liù diǎn qǐchuáng, liù diǎn bàn chī zǎofàn.','06:00','06:30','08:30','起床 — вставать. Второе время относится к завтраку.'],
  ['diary-dec06/xiaoyu-am','Когда встаёт Сяоюй?','早上八点半起床，九点吃早饭。','Zǎoshang bā diǎn bàn qǐchuáng, jiǔ diǎn chī zǎofàn.','08:30','08:00','09:00','Полчаса передаёт слово 半 bàn.'],
@@ -501,7 +501,7 @@ lera:[
  ['notebook-fix/s-dengta','Где ждёт бабушка?','她奶奶在校门口等她。','Tā nǎinai zài xiàoménkǒu děng tā.','校门口','教室','图书馆','Место названо перед 等她 — ждёт её.'],
  ['notebook-fix/s-library','Куда ушла Сяоюй?','她现在不在教室，在图书馆。她奶奶还在校门口等她。','Tā xiànzài bú zài jiàoshì, zài túshūguǎn. Tā nǎinai hái zài xiàoménkǒu děng tā.','图书馆','校门口','教室','不在 отрицает первое место. Бабушка остаётся у ворот.']]
 }[s]
-const sceneKey=s+':listening-room:dec12'
+const sceneKey=s+':listening-room:dec21'
 const getScene=()=>{const v=safeJSON(read(sceneKey));return Array.isArray(v.steps)&&v.steps.length===3?v:{steps:[{},{},{}],current:0}}
 const places={'教室':'класс','校门口':'школьные ворота','图书馆':'библиотека'}
 const titleOf=v=>places[v]||v
@@ -541,7 +541,7 @@ function runScene(){
  const done=a.steps.filter(k=>k.ok).length
  const reel='<div class="reel">'+a.steps.map((k,j)=>'<button data-part="'+j+'" '+(k.ok?'':'disabled')+' class="'+(k.ok?'got':active&&i===j?'now':'')+'">'+(k.ok?escape(scenes[j][4]):s==='askarchinese'?'••':s==='katya'?['Кэ-кэ','Сяоюй','Обед'][j]:['Школа','Бабушка','Сяоюй'][j])+'</button>').join('')+'</div>'
  const tag=finished?'Разминка пройдена':active?theme[6]+' '+(i+1)+' из 3':'Разминка на слух'
- const text=finished?theme[4]:active?(v.ok?q[2]:s==='askarchinese'?'Введи цифры на клавиатуре телефона.':s==='katya'?'Меняй время по полчаса кнопками − и +.':'Послушай и выбери место.'):theme[1]
+ const text=finished?theme[4]:active?(v.ok?q[2]:s==='askarchinese'?'Введи цену на клавиатуре.':s==='katya'?'Меняй время по полчаса кнопками − и +.':'Послушай и выбери место.'):theme[1]
  copy.innerHTML=live?original:'<span class="tag">'+tag+'</span><h2>'+(finished?theme[3]:active?q[1]:theme[0])+'</h2><p>'+escape(text)+'</p>'+(finished?'<a class="cta" href="#voice">Записать ответ</a>':'<button id="listenNow" class="cta">'+icon(active?'sound':'play')+(active?'Слушать ещё':theme[2])+'</button>')
  if(live){$('.after').hidden=true;dock.innerHTML='<a class="more" href="#homework">К домашней работе</a>';return}
  let controls=''
@@ -600,7 +600,7 @@ function render(){
   const family='<div class="pair"><article><small>Игорь, преподаватель / '+fmt(date(last[0]))+'</small><h2>Что получилось</h2><p>'+summary+'</p><h2>Как помочь дома</h2><p>'+tip+'</p><a class="more" href="'+base+'#parents">Полный отчёт и журнал '+icon('right')+'</a></article><article><h2>Абонемент №'+d.subscription+'</h2><div class="ring" style="--pct:'+count*10+'%"><div><b>'+count+' / 10</b>проведено</div></div><strong>Остаток по журналу — '+(10-count)+(plural(10-count))+'</strong><p>'+(next?'Ближайший урок '+fmt(date(next[0]))+'<br>'+clock:'Дата уточняется')+'</p></article></div>'
  const greet='<div class="row greeting"><h1>'+['Привет, '+name+'!','Расписание','Родителям'][page]+'</h1>'+(page===1?'<button id="nearest">К ближайшему уроку</button>':'<span>'+(page===2?name:fmt(now,{weekday:'long',day:'numeric',month:'long'}))+'</span>')+'</div>'
  const quick='<div class="quick"><a data-symbol="习" href="#homework">'+(done?'Домашка отмечена':'Моя домашка')+'</a><a data-symbol="说" href="#voice">Мой голос</a><a data-symbol="学" href="#progress">Мой прогресс</a><a data-symbol="书" href="#trainers">Материалы</a></div>'
- $('main').innerHTML=!page?'<a class="cta" style="display:flex;justify-content:center;margin:0 0 16px;padding:18px;background:var(--accent);color:var(--paper);border-radius:16px" href="lessons/kit/index.html">Открыть урок 1 · До первого свистка</a>'+room(hero)+toolbox+mapView():page>2?screen(page,done,st)+navigation:greet+(page===2?termReport+family+soundTrace()+reportView()+brief(st,done)+familyGame()+chart(st):'<div class="pair">'+(page?'<article id="agenda"></article>':hero)+cal+'</div>'+(page?'<p class="note">Зелёные даты — проведённые уроки. Точки — план. Зачёркнутые даты — отмены и переносы.</p>'+meetings()+'':quick+toolbox+mapView()))
+ $('main').innerHTML=!page?'<a class="cta" style="display:flex;justify-content:center;margin:0 0 16px;padding:18px;background:var(--accent);color:var(--paper);border-radius:16px" href="lessons/kit/number40.html">Домашняя миссия · Майка №40</a>'+room(hero)+toolbox+mapView():page>2?screen(page,done,st)+navigation:greet+(page===2?termReport+family+soundTrace()+reportView()+brief(st,done)+familyGame()+chart(st):'<div class="pair">'+(page?'<article id="agenda"></article>':hero)+cal+'</div>'+(page?'<p class="note">Зелёные даты — проведённые уроки. Точки — план. Зачёркнутые даты — отмены и переносы.</p>'+meetings()+'':quick+toolbox+mapView()))
  if(page===1)calendar()
  if(page===1&&location.hash==='#dates'&&next&&!events.some(e=>e[0]===sel)){sel=next[0];month=date(sel);month.setDate(1);calendar()}
  if(page===2){wireGame();monthPanel(st);familyUI();ui.querySelectorAll('[data-replay]').forEach(b=>b.onclick=()=>{audio.src='lessons/media/'+scenes[+b.dataset.replay][0]+'.mp3';audio.playbackRate=1;audio.play().catch(()=>b.title='Повтори попытку')})}
@@ -656,7 +656,7 @@ const rails=[
 panel.querySelector('nav').innerHTML=rails.map(([u,t,label,path])=>'<a data-short="'+label+'" aria-label="'+t+'" href="#'+u+'">'+icon('left').replace('M15 5l-7 7 7 7',path)+'<span>'+t+'</span></a>').join('')
 
 const course={
- askarchinese:['Я могу принять заказ','Сейчас тренируем цифры в телефонном номере.','Назвать игрока и заказать ему напиток без образца.','Игрок передумал. Сможешь изменить заказ?','Сыграйте за другого игрока и закажите другое блюдо.','Блюда и цифры','Две цифры на слух','Звонок с новым заказом'],
+ askarchinese:['Покупаю форму','Тренируем вопрос о цене.','Указать на майку, попросить её и спросить цену.','Хватит ли 20 юаней?','Измените цену и дайте время на ответ.','Майка','Цена на слух','Разговор в магазине'],
  katya:['Я могу рассказать о своём дне','Сейчас различаем время подъёма и завтрака.','Назвать три действия по порядку, используя 先 и 然后.','А как проходит утро в выходной?','Предложите другое время и попросите перестроить рассказ.','Время и еда','Два расписания','Мой выходной'],
  lera:['Я могу объяснить, где мы встретимся','Сейчас ищем место встречи в сообщении без пиньиня.','Сказать, где Сяоюй, где её ждут и куда идти.','Если встречу перенесли, что скажешь бабушке?','Поменяйте место встречи и попросите пересказать сообщение.','Слова и места','Сообщение на слух','Новая точка встречи']
 }[s]
@@ -703,7 +703,7 @@ function familyExtras(panes){
  where.append(details);details.append(el)
  }
  const assignments={
- askarchinese:{'2026-11-29':'lessons/homework-worksheet-nov29.html','2026-12-07':'lessons/homework-dec13-detective.html'},
+ askarchinese:{'2026-11-29':'lessons/homework-worksheet-nov29.html','2026-12-07':'lessons/homework-dec13-detective.html','2026-12-21':'lessons/kit/number40.html'},
  katya:{'2026-12-06':'lessons/homework-dec06-diaries.html'},
  lera:{'2026-11-20':'hsk2-tickets-homework.html','2026-12-02':'lessons/media/school-mystery/worksheet-2026-12-02.pdf','2026-12-04':'lessons/homework-pharmacy.html','2026-12-09':'lessons/2026-12-11-notebook-fix.html'}
  }[s]
@@ -764,7 +764,7 @@ function transitionSection(move=false){
 function familyUI(){
  const main=$('main'),g=main.querySelector('.greeting'),pair=main.querySelector('.pair')
  if(!pair)return
- const topics={askarchinese:['Контракт со звездой','Различать возраст и цифры кода','Спросите, какие две цифры назвал агент. Затем поменяйтесь ролями.','Один, затем ноль. В номере единица может звучать как yāo.'],katya:['День двух подруг','Отличить подъём от завтрака','Попросите Катю назвать время подъёма Кэ-кэ. Пусть покажет его на часах.','Первое время — подъём. Второе — завтрак.'],lera:['В аптеке','Услышать, где находится девочка','Попросите Леру объяснить, где сейчас Сяоюй и где её ждут.','Сяоюй в библиотеке, бабушка у школьных ворот. 不在 означает, что девочки там нет.']}[s]
+ const topics={askarchinese:['Магазин и шахматы','Спросить цену майки','Пусть Аскар спросит цену. Затем включите ответ продавца.','Хватит ли 20 юаней? Сколько останется?'],katya:['День двух подруг','Отличить подъём от завтрака','Попросите Катю назвать время подъёма Кэ-кэ. Пусть покажет его на часах.','Первое время — подъём. Второе — завтрак.'],lera:['В аптеке','Услышать, где находится девочка','Попросите Леру объяснить, где сейчас Сяоюй и где её ждут.','Сяоюй в библиотеке, бабушка у школьных ворот. 不在 означает, что девочки там нет.']}[s]
  const i=s==='lera'?2:0,q=scenes[i],box=document.createElement('section')
  box.className='review'
  const nav=['Урок','Вместе','Результаты','Расписание']

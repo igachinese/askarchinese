@@ -2,8 +2,8 @@
   "student": "askar",
   "name": "Аскар",
   "source": "data/askar.json",
-  "dictionarySize": 249,
-  "targets": 103,
+  "dictionarySize": 259,
+  "targets": 104,
   "scenes": [
     "На футбольном поле",
     "Праздник с друзьями",
@@ -2485,6 +2485,30 @@
       },
       "art": 39,
       "dialoguePinyin": "wǒ … nǐ."
+    },
+    {
+      "id": "askar-104",
+      "scene": 2,
+      "target": "该我了",
+      "choices": [
+        "该你了",
+        "该我了",
+        "我们赢了"
+      ],
+      "prompt": "Соперник только что сделал ход. Как скажешь, что теперь твоя очередь?",
+      "outcome": "Твой ход. Какую фигуру выберешь?",
+      "dialogue": "",
+      "pinyin": {
+        "该你了": "gāi nǐ le",
+        "该我了": "gāi wǒ le",
+        "我们赢了": "wǒmen yíng le"
+      },
+      "meanings": {
+        "该你了": "твоя очередь",
+        "该我了": "моя очередь",
+        "我们赢了": "мы выиграли"
+      },
+      "art": 14
     }
   ],
   "artwork": [
