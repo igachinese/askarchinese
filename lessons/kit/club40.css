@@ -86,3 +86,20 @@ details{margin:16px 0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 .keys button{padding:8px 4px;font-size:clamp(16px,2.1vw,22px)}.split>div:first-child{text-shadow:0 2px 6px var(--night)}.split button{text-shadow:none}.net button{z-index:1}.kick{position:relative;z-index:2}
+.mom{font-size:clamp(18px,2vw,24px);margin:14px 0;font-weight:600}
+.mom b{color:var(--gold);margin-right:6px}
+dialog .mom b{color:inherit}
+.term{display:inline-flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:3px 8px;vertical-align:middle;line-height:1.28;font:600 17px/1.3 var(--body)}
+.term strong{font-size:26px}
+.term small{color:inherit;font:500 15px/1.2 var(--body)}
+.echo{margin:4px 6px 10px 0;background:var(--gold);max-width:100%}
+.food .term,.net .term,.pair .term,.panel .flag+.term{display:flex;align-items:center;flex-direction:column;gap:2px}
+.food button,.pair{padding:7px;min-width:0}
+.pair{flex:1}
+.panel .row,.pitch .row{justify-content:center}
+.panel .flag{margin:0 auto 4px}
+.net{justify-content:space-between}
+.net button{margin:0 3%;padding:7px}
+#quote{margin:12px auto}
+#msg:not(:empty){position:sticky;bottom:6px;z-index:5;pointer-events:none}
+@media(max-width:600px){.food,.row{gap:7px}.food button{padding:5px 1px}.food small,.net small{font-size:13px}.food .term{font-size:15px}.hunt>div:last-child{grid-row:1}.panel{padding:10px}.panel button:has(.flag){padding:6px;flex:1}.net button{margin:0}.term strong{font-size:22px}.echo{padding:10px}.pitch .row button{font-size:15px;padding:8px}}
