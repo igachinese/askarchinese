@@ -1,353 +1,308 @@
+document.addEventListener('DOMContentLoaded',()=>{
 'use strict';
-const $ = q => document.querySelector(q);
-const stage = $('#stage');
-const show = $('#show');
-const dialog = $('#detail');
-const base = 'assets/winter26/';
-// In the compact travel copy only, the files are small, offline previews.
-const asset = name => window.winterPocket?.[name] || base + name;
-const S = SEASON;
-const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-const lessonLabel = S.lessons === 31 ? 'урок' : 'уроков';
-const art = ['captain','globe','crab','','','','panda','globe',''];
-const labels = ['Обложка','Год в цифрах','Словарик','Твои жанры','Звёздные моменты','Карта тем','Баттл с Пандой','Новый сезон','Открытка'];
-const fragments = {
-  arrow:'<path d="M4 12h16m-7-7 7 7-7 7"/>',
-  prev:'<path d="M20 12H4m7-7-7 7 7 7"/>',
-  down:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>',
-  plus:'<path d="M5 12h14M12 5v14"/>',
-  sound:'<path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 4q8 8 0 16"/>',
-  mute:'<path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6"/>',
-  star:'<path fill="currentColor" stroke="none" d="M12 0C13 9 15 11 24 12 15 13 13 15 12 24 11 15 9 13 0 12 9 11 11 9 12 0"/>',
-  trophy:'<path d="M6 3h12v5c0 11-12 11-12 0ZM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 5v4m-5 0h10"/>',
-  gift:'<path d="M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8C1 8 5-3 12 8 19-3 23 8 12 8Z"/>',
-  ball:'<circle cx="12" cy="12" r="10"/><path d="M12 7l5 4-2 5H9l-2-5ZM12 7V2m5 9 5-1m-7 6 3 4m-9-4-3 4m1-9-5-1"/>',
-  mic:'<rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 8v3"/>',
-  print:'<path d="M6 8V3h12v5M6 17H2V8h20v9h-4M6 14h12v8H6zM17 11h1"/>',
-  chess:'<path d="M5 21h14l-2-4H7zM7 17l3-9h4l3 9M9 8h6M12 2v5M9 4h6"/>',
-  heart:'<path d="M12 21 3 12C-3 5 7 0 12 7c5-7 15-2 9 5Z"/>'
+const $=q=>document.querySelector(q), all=q=>[...document.querySelectorAll(q)];
+const WRAPPED_DATA = {
+  "year": 2026,
+  "teacher": "Игорь",
+  "student": "Аскар",
+  "han": "阿斯凯",
+  "slug": "askar",
+  "home": "./",
+  "heading": "Капитан выбирает",
+  "number": 40,
+  "unit": "номер на майке",
+  "date": "Твой футбольный клуб «Аскар FC»",
+  "moment": "Ты сам выбрал номер 40. А когда собирал команду, придумал своё правило про возраст игроков.",
+  "wordsTitle": "На футбольном поле",
+  "prompt": "Нажми на слово, чтобы открыть пиньинь и перевод.",
+  "words": [
+    [
+      "足球",
+      "zúqiú",
+      "футбол"
+    ],
+    [
+      "球衣",
+      "qiúyī",
+      "футбольная майка"
+    ],
+    [
+      "球门",
+      "qiúmén",
+      "футбольные ворота"
+    ]
+  ],
+  "tip": "Один знак в трёх словах — 球 qiú (мяч).",
+  "victory": "Краб-бизнесмен!",
+  "memory": "Помнишь, кому ты придумал профессию бизнесмена? Крабу! Мне очень нравится, как ты придумываешь истории.",
+  "crab": "螃蟹",
+  "crabPy": "pángxiè",
+  "crabRu": "(краб)",
+  "motto": "我会踢足球。",
+  "pinyin": "Wǒ huì tī zúqiú.",
+  "translation": "(Я умею играть в футбол.)",
+  "wishes": "Хороших каникул, капитан! Желаю тебе новых голов, классных матчей и самых неожиданных историй на китайском. С тобой здорово играть!",
+  "onlineHome": "https://igachinese.github.io/askarchinese/"
 };
-function icon(id){return '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true">'+fragments[id]+'</svg>'}
-const star = icon('star');
-const button = (action,html,style='',attrs='') => '<button data-action="'+action+'" class="'+style+'" '+attrs+'>'+html+'</button>';
-const zh = ([z,p,r]) => '<span class="zh"><strong lang="zh-Hans">'+z+'</strong><span>'+p+'</span><small>('+r+')</small></span>';
-const count = (n,end='') => '<b class="value"><span data-count="'+n+'">'+n+'</span>'+end+'</b>';
-const intro = text => '<div class="overline">'+star+text+'</div>';
-const two = text => String(text).padStart(2,'0');
-const action = (id,name,ico='plus') => button(id,icon(ico)+name,'outline more');
-const jump = icon('arrow');
-const stat = (n,end,label) => '<div>'+count(n,end)+'<span>'+label+'</span></div>';
-const posterURL = asset('poster-'+S.lessons+'.png');
-const saveName = 'Askar-FC-2026.png';
-let saveURL = posterURL;
-if (window.winterPocket) {
-  const img = new Image();
-  img.onload = ()=>{
-    const poster=document.createElement('canvas');
-    poster.width=img.naturalWidth;
-    poster.height=img.naturalHeight;
-    poster.getContext('2d').drawImage(img,0,0);
-    poster.toBlob(blob=>{
-      if(!blob)return;
-      saveURL=URL.createObjectURL(blob);
-      if($('a[download]'))$('a[download]').href=saveURL;
-    }, 'image/png');
-  };
-  img.src=posterURL;
+const d=WRAPPED_DATA;
+const motion=matchMedia('(prefers-reduced-motion: reduce)'), box=$('#wrap'),stage=$('#episode'),detail=$('#detail');
+const title='Аскар FC · Твой китайский '+d.year;
+document.title=title;
+const clean=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const asset=k=>$('#art-'+k).src;
+const pic=(k,c='full')=>'<img alt="" class="'+c+'" src="'+asset(k)+'">';
+const arrow=(side=1)=>'<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(12 12) scale('+side+' 1)" d="M-8 0H8M1 -7L8 0 1 7"/></svg>';
+const star='<svg aria-hidden="true" viewBox="0 0 32 32" width="18" height="18" fill="currentColor"><path d="M16 0C18 13 19 14 32 16C19 18 18 19 16 32C14 19 13 18 0 16C13 14 14 13 16 0Z"/></svg>';
+const flare=(x,y,w,delay=0)=>'<i class="flare" aria-hidden="true" style="left:'+x+'%;top:'+y+'%;width:'+w+'%;animation-delay:-'+delay+'s">'+star+'</i>';
+const count=(n,prefix='',suffix='')=>prefix+'<span data-to="'+parseInt(n)+'">'+parseInt(n)+'</span>'+(''+n).replace(/^\d+/,'')+suffix;
+const link=(text,id)=>'<button class="link" data-info="'+id+'">'+text+arrow()+'</button>';
+const zh=s=>'<span lang="zh-Hans">'+s+'</span>';
+const shell=(style,mark,content)=>'<section class="stage '+style+'" data-mark="'+mark+'"><div class="pagebody">'+content+'</div>'+(['rhythm','chapters','cinema','tomorrow'].includes(style)?burst:'')+'</section>';
+const paragraphs=(...a)=>a.filter(Boolean).map(s=>'<p>'+s+'</p>').join('');
+const bar=(n,mark=0)=>'<div aria-hidden="true" class="bar"><i style="width:'+n+'%"></i>'+(mark?'<u style="left:'+mark+'%"></u>':'')+'</div>';
+const music=storyMusic($('#theme'),$('#music'),'askar.winter.2026.music.v1');
+if(location.protocol==='file:')d.home=d.onlineHome;
+const homeLink='<a href="'+clean(d.home)+'">'+arrow(-1)+'В личный кабинет</a>';
+const burst='<svg class="burst" viewBox="-100 -100 200 200" aria-hidden="true">'+Array.from({length:36},(_,i)=>'<path transform="rotate('+i*10+')" stroke="currentColor" fill="none" stroke-width="1.25" stroke-linecap="round" stroke-dasharray="1 3 2 4 25 3 1 4 1 3" d="M0 -'+(16+i%5*4)+'v-'+(35+i%4*10)+'"/>').join('')+'</svg>';
+const orbit='<svg viewBox="0 0 358 195" aria-hidden="true"><g fill="none" stroke="currentColor"><ellipse cx="179" cy="98" rx="173" ry="75" transform="rotate(-13 179 98)" opacity=".7"/><ellipse cx="179" cy="98" rx="169" ry="72" transform="rotate(-16 179 98)" opacity=".35"/></g><g fill="currentColor"><path d="M36 64l4 14 14 4-14 4-4 14-4-14-14-4 14-4zm270 21 5 19 19 5-19 5-5 19-5-19-19-5 19-5z"/><circle cx="67" cy="181" r="3"/><circle cx="288" cy="14" r="4"/></g></svg>';
+const S=SEASON, lessonsWord=S.lessons===31?'урок':'уроков';
+const path='assets/winter26/',posterURL=path+'poster-'+S.lessons+'.png';
+$('#print').src=posterURL;
+let celebrated=false;
+const speaker='<svg class="speaker" width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 4q8 8 0 16"/></svg>';
+const voice=$('#voice');
+let enabled=true;
+try{enabled=localStorage.getItem('askar.winter.2026.effects')!=='off'}catch{}
+function stopVoice(){
+ voice.pause();music.duck(false);
 }
-const wordChip = (item,i) => button('word:'+i,zh(item.word)+(item.clip?icon('sound'):''),'word');
-const views = [
-  () => `<div class="copy cover">
-    <div class="dedication">${star} Капитану №40 ${star}</div>
-    <h1>Твой китайский <span class="year">2026</span></h1>
-    <div class="name">${zh(captain)}</div>
-    ${button('next','Открыть итоги года '+jump,'gold launch')}
-  </div>`,
-  () => `<div class="copy numbers">
-    ${intro('3 мая — декабрь')}<h2>Вот это <em>сезон!</em></h2>
-    <div class="stats">
-      ${stat(S.lessons,'',lessonLabel+' с Игорем')}
-      ${stat(S.hours,'+','часов практики')}
-      ${stat(S.months,'','месяцев вместе')}
-      ${stat(S.quests,'+','игр и квестов')}
-    </div>
-    <p>Больше 1 200 минут ты говорил по-китайски, разгадывал загадки и играл в футбол.</p>
-    ${action('games','Вспомнить игры','ball')}
-  </div>`,
-  () => `<div class="copy words">
-    ${intro('Личный словарь')}<h2>${count(S.words)} слов <br>в тренажёре</h2>
-    <p>В словарике ${S.dictionary} записей. Из них <b>${S.personal} слов</b> ты сам попросил добавить или придумал на уроках!</p>
-    <div class="wordgrid">${sayings.map(wordChip).join('')}</div>
-    <div class="hint">Нажми на слово, чтобы вспомнить его историю.</div>
-    ${button('trainer',S.topics+' тема · '+S.sentences+' предложений · '+S.traps+' ловушек '+jump,'textlink')}
-  </div>`,
-  () => `<div class="wide genres">
-    <div>${intro('Личный хит-парад')}<h2>Твои <em>4</em><br> любимых<br> жанра</h2><p>Как краб попал в один список с футболом? Открывай строчки!</p></div>
-    <div class="ranking">${genres.map(([name],i)=>button('genre:'+i,'<span class="rank">'+two(i+1)+'</span><span class="genre">'+name+'<span class="track"><i style="--pct:'+(100-16*i)+'%"></i></span></span>'+icon('plus'),'rankrow')).join('')}</div>
-  </div>`,
-  () => `<div class="wide moments">
-    <div>${intro('С мая по декабрь')}<h2>Пять звёздных <em>моментов</em></h2>
-    <p>Помнишь, как ты увидел ворота дома и сам сказал…</p>
-    <div class="quote">${zh(home)}</div></div>
-    <div class="timeline">${moments.map(([date,title],i)=>button('moment:'+i,'<i>'+star+'</i><span><small>'+date+'</small>'+title+'</span>'+jump,'memory')).join('')}</div>
-  </div>`,
-  () => `<div class="center syllabus">
-    ${intro('Твоя карта китайского')}<h2><em>8</em> тем пройдено, ещё <em>2</em> начаты</h2>
-    <p>Что ты уже можешь сказать? Открой любую тему.</p>
-    <div class="doors">${topics.map(([title],i)=>button('topic:'+i,'<span>'+two(i+1)+'</span><b>'+title+'</b><small>'+(i<8?'✓ Пройдено':'Начали')+'</small>',i<8?'door':'door start')).join('')}</div>
-  </div>`,
-  () => `<div class="copy panda">
-    ${intro('Аскар против Панды')}<h2 class="match" aria-label="Счёт два ноль">${count(2)}<i>:</i>0</h2>
-    <h3>Ты выиграл баттл года!</h3>
-    <p>А в серии пенальти — <b>6 : 0</b>. Вот это удар, капитан!</p>
-    <div class="stance">${zh(horse)}<b>13 сек.</b></div>
-    ${button('cheer',icon('ball')+' Зажечь шесть мячей','gold')}<div class="balls" aria-hidden="true">${icon('ball').repeat(6)}</div>
-  </div>`,
-  () => `<div class="missions center">
-    ${intro('Планы клуба · 2027')}<h2>Дальше — <em>9 миссий</em></h2>
-    <p>Нажми на миссию. Впереди путь к YCT 1!</p>
-    <div class="map">${plans.map(([title],i)=>button('plan:'+i,'<b>'+(i+1)+'</b><span>'+title+'</span>','mission')).join('')}</div>
-    ${action('voice','Секретный челлендж','mic')}
-  </div>`,
-  () => `<div class="wide finale">
-    <button class="poster" data-action="poster" aria-label="Увеличить открытку"><img alt="Открытка для капитана №40. Итоги 2026 года" src="${posterURL}"></button>
-    <div class="letter">${intro('Тебе от Игоря')}<h2>С Новым годом,<br> <em>Аскар!</em></h2>
-      <p>В сентябре ты сам сказал про ворота. А в декабре уже решал, кого брать в команду! Желаю тебе новых голов и таких же смелых идей.</p>
-      <p>Жду нашей встречи в новом году, капитан!</p>
-      <div class="wishes">${zh(wishes)}${zh(cheer)}</div>
-      <div class="actions"><a class="gold" href="${saveURL}" download="${saveName}">${icon('down')} Сохранить открытку</a>${button('print',icon('print'),'outline','aria-label="Распечатать открытку" title="Печать"')}</div>
-      <a class="textlink" href="index.html">Вернуться в кабинет ${jump}</a>
-    </div>
-  </div>`
+function playClip(clip,manual=false){
+ stopVoice();
+ if(!clip||(!enabled&&!manual))return;
+ voice.src=path+clip+'.mp3';
+ voice.play().catch(()=>{if(voice.paused)music.duck(false)});
+}
+voice.addEventListener('playing',()=>music.duck(true));
+for(const event of ['pause','error','abort','ended','emptied'])voice.addEventListener(event,()=>{if(voice.paused||voice.error||voice.ended)music.duck(false)});
+window.addEventListener('pagehide',stopVoice);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopVoice()});
+detail.addEventListener('close',stopVoice);
+const labels=['Обложка','Номер капитана','На футбольном поле','Краб-бизнесмен','Год в цифрах','Словарик','Твои жанры','Звёздные моменты','Карта тем','Баттл с Пандой','Девять миссий','Письмо от Игоря','Открытка'];
+const openBtn=(key,content,cl='')=>'<button class="'+cl+'" data-info="'+key+'">'+content+'</button>';
+const selectGrid=(key,data)=>'<div class="select-grid">'+data.map(([label],i)=>openBtn(key+':'+i,'<span>'+(key==='plan'?('0'+(i+1)):i<8?'✓':'✦')+'</span>'+label)).join('')+'</div>';
+const triad=([word,py,ru])=>'<div class="triad"><b lang="zh-Hans">'+word+'</b><span>'+py+'</span> <span>('+ru+')</span></div>';
+const picture=(key,alt)=>'<img src="'+path+key+'.webp" alt="'+alt+'">';
+const clips=new Map([[crab[0],'crabword'],[keeper[0],'goalieword'],[jersey[0],'jersey'],[sprite[0],'sprite']]);
+function showMore(title,note='',words=[],extra='',art=''){
+ stopVoice();
+ $('#detailBody').innerHTML=(art?'<div class="picture">'+picture(art,'')+'</div>':'')+'<h3 id="dialogtitle">'+title+'</h3>'+(note?'<p>'+note+'</p>':'')+words.map(item=>triad(item)+(clips.has(item[0])?openBtn('listen:'+clips.get(item[0]),speaker+'Послушать слово','audio-btn'):'')).join('')+extra;
+ if(!detail.open)detail.showModal();
+ detail.scrollTop=0;$('#close').focus({preventScroll:true});
+}
+function showWord(n){
+ const [word,pinyin,ru]=d.words[n];
+ all('[data-word]').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===n)));
+ $('#meaning').innerHTML='<b class="accent">'+zh(word.replace('球','<u>球</u>'))+'　'+pinyin+'</b><br>('+ru+')';
+ playClip(clips.get(word));
+}
+function wordCard(n){
+ const data=sayings[n];
+ showMore(data.name,data.note,[data.word,...data.more],'',n===0?'crab':'');
+ playClip(data.clip);
+}
+// The local file preview uses the PNG itself. On Pages a same-origin blob
+// keeps the browser on the story even when it opens downloads in a new tab.
+let savedCard=posterURL;
+if(location.protocol!=='file:'){
+ fetch(posterURL).then(response=>{
+  if(!response.ok)throw new Error('PNG');
+  return response.blob()
+ }).then(blob=>{savedCard=URL.createObjectURL(blob)}).catch(()=>{});
+}
+function download(){
+ if(location.protocol==='file:')return info('post');
+ const a=document.createElement('a');a.download='Аскар — Китайский 2026.png';a.href=savedCard;
+ document.body.append(a);a.click();a.remove();
+}
+function info(key){
+ const [action,value]=key.split(':'),n=Number(value);
+ switch(action){
+  case 'menu': return showMore('Твой год','',[],openBtn('effects',speaker+(enabled?'Звуки игры включены':'Звуки игры выключены'),'audio-btn')+
+   '<div class="contents">'+labels.map((x,j)=>openBtn('goto:'+j,(j+1)+' · '+x,j===index?'here':'')).join('')+'</div>');
+  case 'effects': {
+   enabled=!enabled;stopVoice();
+   try{localStorage.setItem('askar.winter.2026.effects',enabled?'on':'off')}catch{}
+   $('#detailBody [data-info="effects"]').innerHTML=speaker+(enabled?'Звуки игры включены':'Звуки игры выключены');return;
+  }
+  case 'goto': detail.close();draw(n);return;
+  case 'listen': return playClip(value,true);
+  case 'name':return showMore('Капитан № 40','Вот как звучит твоё имя в «Аскар FC».',[captain],'','captain');
+  case 'ball':return showMore('Поймай мяч!','Какой знак похож на тот, что спрятался в слове «футбол»?',[['球','qiú','мяч']],'<div class="pick">'+['门','球','衣'].map((x,i)=>openBtn('pick:'+i,zh(x))).join('')+'</div><div id="picked" aria-live="polite"></div>');
+  case 'pick':{
+   const rule=[['门','mén','ворота'],['球','qiú','мяч'],['衣','yī','одежда']];
+   $('#picked').innerHTML=triad(rule[n])+(n===1?'<p>Гол! Вот он, твой мяч!</p>'+triad(football):'<p>Ещё попытка! Сравни знак с образцом.</p>');
+   if(n===1)playClip('goal');
+   return;
+  }
+  case 'word':return wordCard(n);
+  case 'crab':return wordCard(0);
+  case 'genre':return showMore(...genres[n]);
+  case 'moment':{const [date,title,text,words]=moments[n];return showMore(title,date+'. '+text,words)}
+  case 'topic':return showMore(...topics[n]);
+  case 'plan':return showMore(...plans[n]);
+  case 'voice':return showMore('Узнаешь свой голос?','Запишем две твои фразы. Через несколько уроков скажем их ещё раз и послушаем обе записи. Интересно, что станет легче? А ещё нас ждут распорядок дня, транспорт, цвета, одежда и части тела.',[phrase,['我要喝茶。','Wǒ yào hē chá.','Я хочу пить чай.']]);
+  case 'games':return showMore('Игры для капитана','С 3 мая по декабрь мы провели вместе '+(S.lessons*40).toLocaleString('ru-RU')+' минут. Вот несколько наших игр. А ещё у тебя есть два игровых листа на бумаге.',[], '<ul>'+games.map(g=>'<li>'+g+'</li>').join('')+'</ul>');
+  case 'trainer':return showMore('Загадки под фонариками','В тренажёре '+S.words+' разных слов, '+S.topics+' тема, '+S.sentences+' предложений и '+S.traps+' ловушек. 29 ноября ты разгадал все четыре загадки. Вспомни ответы!',[['苹果','píngguǒ','яблоко'],crab,['大象','dàxiàng','слон'],keeper]);
+  case 'cheer':{
+   const row=$('.balls');row.classList.remove('lit');void row.offsetWidth;row.classList.add('lit');
+   row.setAttribute('aria-label','Зажжены все шесть мячей!');
+   $('#cheered').textContent='Гол! 6 : 0 · Ещё раз';playClip('goal');return;
+  }
+  case 'post':return showMore('Твоя открытка','',[], '<img alt="Открытка Аскар FC" src="'+posterURL+'"><p>На телефоне удерживай открытку. На компьютере нажми на неё правой кнопкой и выбери «Сохранить картинку как…».</p><a class="audio-btn" href="'+posterURL+'" target="_blank" rel="noopener">Открыть PNG целиком</a>');
+  case 'print':return window.print();
+  case 'wish':return showMore('С Новым годом!','Скажи это маме по-китайски.',[wishes,cheer,phrase],'','globe');
+ }
+}
+detail.addEventListener('click',e=>{const btn=e.target.closest('button[data-info]');if(btn)info(btn.dataset.info)});
+const tinyBall='<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="22" cy="22" r="20"/><path d="m22 13 9 7-4 10H17l-4-10Z" fill="currentColor"/><path d="m22 13V6l-7-3m7 3 7-3m2 17 7-3 1-5m-1 5 4 6M13 20l-7-3-1-5m1 5-4 6m15 7-5 6-5-1m5 1 4 5m11-11 5 6 5-1m-5 1-4 5"/></svg>';
+
+const stories=[
+ ()=>'<section class="stage hero" aria-label="Итоги '+d.year+' года">'+pic('hero')+'<div class="title"><button class="name" data-info="name">'+clean(d.student)+' '+zh(clean(d.han))+'</button><h1>Твой китайский<span class="year">'+d.year+'</span></h1><svg viewBox="0 0 260 30" aria-hidden="true"><path d="M6 22Q96 -6 250 11Q153 5 46 27" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/><path fill="currentColor" d="M204 -4l3 11 11 3-11 3-3 11-3-11-11-3 11-3Z"/></svg></div>'+ '<button class="gold-ball" data-info="ball" aria-label="Нажми на золотой мяч">'+flare(83,18,19)+'</button>'+flare(7,15,4.2)+flare(81,11,3.8,1.8)+flare(81,33,5,1)+flare(9,28,2.4,2)+'</section>',
+ ()=>shell('rhythm','年','<h2 class="center">'+d.heading+'</h2><p class="center">'+d.date+'</p><div class="orbit">'+orbit+'<b class="giant">'+count(d.number)+'</b></div><h3 class="center accent">'+d.unit+'</h3><div class="record">'+d.moment+'</div>'),
+ ()=>shell('dictionary','字','<h2>'+d.wordsTitle+'</h2><p>'+d.prompt+'</p><div class="worddrop">'+d.words.map(([word],i)=>'<button data-word="'+i+'" aria-pressed="false">'+zh(word.replace('球','<strong>球</strong>'))+'</button>').join('')+'</div><div id="meaning" aria-live="polite">Выбери слово</div><div class="record">'+d.tip.replace('球',zh('球'))+'</div>'),
+ ()=>'<section class="stage success"><div class="portrait">'+pic('hero')+'</div><div class="pagebody"><h2>'+d.victory+'</h2><p>'+d.memory+'</p><button data-info="crab" class="listen-crab" aria-label="Краб. Послушать и открыть историю"><b class="wish-cn">'+zh(d.crab)+'</b>'+speaker+'<br>'+d.crabPy+'<br>'+d.crabRu+'</button><p class="sign">'+d.teacher+'</p></div></section>',
+ ()=>shell('chapters','年','<h2 class="center">Вот это сезон!</h2><p class="center">С 3 мая по декабрь</p><div class="orbit">'+orbit+'<b class="giant">'+count(S.lessons)+'</b></div><h3 class="center accent">'+lessonsWord+' с Игорем</h3><div class="nums"><span><b>'+count(S.hours,'','+')+'</b>часов практики</span><span><b>'+count(S.months)+'</b>месяцев вместе</span><span><b>'+count(S.quests,'','+')+'</b>игр и квестов</span></div>'+link('Вспомнить игры','games')),
+ ()=>shell('dictionary','字','<h2><span class="accent">'+count(S.words)+'</span> слов<br>в тренажёре</h2><p>В словарике '+S.dictionary+' записей. Из них <b>'+S.personal+' слов</b> ты сам попросил добавить или придумал!</p><div class="stickers">'+sayings.map(({name,word},i)=>openBtn('word:'+i,'<b>'+zh(word[0])+'</b>'+name)).join('')+'</div><p class="micro">Нажми на слово и вспомни его историю.</p>'+link(S.topics+' тема · '+S.sentences+' предложений · '+S.traps+' ловушек','trainer')),
+ ()=>shell('success','星','<h2>Твои <span class="accent">4</span><br>любимых жанра</h2><p>Как краб попал в один список с футболом? Открывай строчки!</p><div class="topfour">'+genres.map(([name],i)=>openBtn('genre:'+i,'<b>'+(i+1)+'</b><strong>'+name+'</strong>'+arrow(),'chapter')).join('')+'</div><p class="sign">Аскар FC '+star+'</p>'),
+ ()=>shell('cinema','球','<h2>Пять звёздных <span class="accent">моментов</span></h2><p>Помнишь, как ты увидел ворота дома и сам сказал…</p><div class="timeline">'+moments.map(([date,title],i)=>openBtn('moment:'+i,'<b>'+star+'</b><span><small>'+date+'</small><strong>'+title+'</strong></span>'+arrow(),'chapter')).join('')+'</div>'),
+ ()=>shell('rhythm','学','<h2>Твоя карта<br>китайского</h2><p>8 тем пройдено, ещё 2 начаты. Выбери любую!</p>'+selectGrid('topic',topics)+'<p class="micro">✓ Пройдено　 ✦ Начали</p>'),
+ ()=>'<section class="stage detective panda"><div class="portrait"><img class="full" src="'+path+'panda.webp" alt="Панда в воротах"></div><div class="pagebody center"><h2>Ты и Панда</h2><div class="score">'+count(2)+' : 0</div><p>Ты выиграл баттл года!<br>А в серии пенальти — <b>6 : 0</b>.</p><div class="record"><b>Твой рекорд — 13 секунд</b>'+triad(horse)+'</div><div class="balls" role="img" aria-label="Шесть мячей">'+tinyBall.repeat(6)+'</div>'+openBtn('cheer','<span id="cheered" aria-live="polite">Зажечь шесть мячей</span>','ignite')+'</div></section>',
+ ()=>shell('tomorrow','新','<h2>На 2027 год<br><span class="accent">9 миссий</span></h2><p>Выбери миссию на пути к YCT 1.</p>'+selectGrid('plan',plans)+link('Секретный челлендж','voice')),
+ ()=>'<section class="stage letter"><div class="portrait">'+pic('hero')+'</div><div class="pagebody"><h2>С Новым годом, Аскар!</h2><p>В сентябре ты сам сказал про ворота. А в декабре уже решал, кого брать в команду!</p><p>Хороших каникул, капитан! Желаю тебе новых голов и таких же смелых идей. Жду нашей встречи в новом году!</p>'+openBtn('wish',triad(wishes)+arrow(),'wish')+'<p class="sign">'+d.teacher+'</p></div></section>',
+ ()=>shell('final','',openBtn('post','<img id="poster" src="'+posterURL+'" alt="Увеличить открытку Аскара. '+S.lessons+' '+lessonsWord+'. '+phrase.join(' ')+'. '+d.wishes+'">','postcard')+openBtn('print','Распечатать открытку','micro print'))
 ];
-let index = 0;
-let sound = false;
-let start = null;
-const voice = new Audio();
-const crowd = new Audio(asset('goal.mp3'));
-crowd.volume = .45;
-let anim = 0;
-let cheerTimer = 0;
-let opener;
-const nav = $('#progress');
-nav.innerHTML = labels.map((text,i)=>button('goto:'+i,'<span></span>','step','aria-label="'+(i+1)+'. '+text+'"')).join('');
-$('#print').src = posterURL;
-$('#sound').innerHTML = icon('mute');
-$('#prev').innerHTML = icon('prev')+' Назад';
-$('#next').innerHTML = 'Дальше '+jump;
-$('#again').innerHTML = icon('prev')+' С начала';
-function audioOf(clip){
-  if(!clip) return;
-  voice.src = asset(clip+'.mp3');
-  voice.play().catch(()=>{});
-}
-function goal(){
-  if(!sound) return;
-  crowd.currentTime=0;
-  crowd.play().catch(()=>{});
-}
-function showMore(title,info,terms=[],tail=''){
-  opener = document.activeElement;
-  $('#details').innerHTML = '<h2 id="modalName">'+title+'</h2>'+(info?'<p>'+info+'</p>':'')+
-    (terms.length?'<div class="examples">'+terms.map(zh).join('')+'</div>':'')+tail;
-  dialog.querySelectorAll('.zh').forEach(el=>{
-    el.classList.toggle('long',el.firstChild.textContent.length>=5 || el.lastChild.textContent.length>23);
-  });
-  if(!dialog.open) dialog.showModal();
-  dialog.scrollTop = 0;
-}
-function closeMore(){
-  if(!dialog.open)return;
-  dialog.close();
-}
-dialog.onclose = () => {
-  voice.pause();
-  if(opener?.isConnected) opener.focus({preventScroll:true});
-};
-function animateNumbers(){
-  cancelAnimationFrame(anim);
-  const counters = [...stage.querySelectorAll('[data-count]')];
-  if(!counters.length || reduced.matches)return;
-  counters.forEach(el=>{el.style.display="inline-block";el.style.minWidth=el.getBoundingClientRect().width+"px";el.style.textAlign="center"});
-  const epoch=performance.now();
-  function frame(t){
-    const frac = Math.min(1,Math.max(0,(t-epoch)/880));
-    counters.forEach(el=>{el.textContent=Math.round(+el.dataset.count*(1-(1-frac)**3))});
-    if(frac<1) anim=requestAnimationFrame(frame);
-    else counters.forEach(el=>{el.style.minWidth=''})
+const palette=getComputedStyle(document.documentElement);
+const color=token=>palette.getPropertyValue('--'+token).trim();
+const prev=$('#prev'),forward=$('#next'),footer=$('footer'),progress=$('#progress');
+prev.innerHTML=arrow(-1);forward.innerHTML=arrow(1);
+progress.innerHTML=stories.map(()=>'<i></i>').join('');
+let index=-1,epoch=0,down=null,block=false;
+function draw(i){
+ if(i<0||i>=stories.length||i===index||detail.open)return;
+ stopVoice();
+ if(index===0&&i>0)music.start();
+ const direction=Math.sign(i-index),final=i===stories.length-1,old=index;
+ index=i;epoch++;
+ const tag=epoch;
+ box.dataset.slide=i;
+ if(document.activeElement?.closest('#story'))document.activeElement.blur();
+ prev.disabled=i===0;forward.disabled=final;
+ all('#progress i').forEach((el,k)=>el.className=k<i?'past':k===i?'now':'');
+ $('#head').innerHTML=(i===0||final?homeLink:'<button class="menu" data-info="menu" aria-label="Все истории">'+star+clean(d.student)+' <b>'+zh(clean(d.han))+'</b></button>')+'<span class="page" aria-live="polite">'+(i+1)+' / '+stories.length+'</span>';
+ stage.innerHTML=stories[i]();
+ footer.innerHTML=(i?'<button class="round" data-back aria-label="Назад">'+arrow(-1)+'</button>':'')+(final?'<button id="save" class="cta">Сохранить PNG</button><button class="cta" id="replay">Пройти ещё раз</button>':'<button class="cta" data-go>'+(i?'Дальше':'Открыть мой год')+arrow()+'</button>');
+ if(i!==3)confetti=[];
+ if(scrollY)window.scrollTo(0,0);
+ if(!motion.matches){
+  const scene=$('.stage');
+  if(old>=0)scene.animate([{transform:'translateX('+direction*14+'%)',opacity:.25},{transform:'none',opacity:1}],{duration:330,easing:'cubic-bezier(.16,.72,.24,1)'});
+  all('.pagebody > :not(.postcard),.title,.stickers button').forEach((el,j)=>el.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:390,delay:Math.min(360,j*45),fill:'backwards',easing:'ease-out'}));
+  const digits=all('[data-to]'),start=performance.now();
+  function tick(now){
+   if(epoch!==tag)return;
+   const t=Math.max(0,Math.min(1,(now-start)/820));
+   for(const node of digits)node.textContent=Math.round(+node.dataset.to*(1-(1-t)**3));
+   if(t<1&&!motion.matches)requestAnimationFrame(tick);
+   else digits.forEach(node=>node.textContent=node.dataset.to)
   }
-  anim=requestAnimationFrame(frame);
+  if(digits.length)requestAnimationFrame(tick);
+  if(i===3&&!celebrated){celebrated=true;party()}
+ }
 }
-function visit(n){
-  if(n<0||n>=views.length)return;
-  clearTimeout(cheerTimer);
-  voice.pause();
-  crowd.pause();
-  const backwards = n<index;
-  index = n;
-  show.dataset.story = n+1;
-  $('#backdrop').style.backgroundImage = art[n] ? 'url("' + asset(art[n]+'.webp') + '")' : 'none';
-  $('#count').textContent=two(n+1)+' / 09';
-  [...nav.children].forEach((el,j)=>{
-    el.classList.toggle('filled',j<=n);
-    if(j===n) el.setAttribute('aria-current','step');
-    else el.removeAttribute('aria-current');
-  });
-  $('#prev').hidden = !n;
-  $('#next').hidden = !n||n===8;
-  $('#again').hidden = n!==8;
-  stage.innerHTML = views[n]();
-  stage.style.setProperty('--shift',backwards?'-22px':'22px');
-  if(n===8){
-    goal();
-    burst(100);
-    // Browser file URLs may navigate to the image instead of downloading it.
-    if(location.protocol==='file:' && !window.winterPocket){
-      $('a[download]').onclick=ev=>{
-        ev.preventDefault();
-        showMore('Сохранить открытку','На телефоне удерживайте картинку и выберите сохранение. На компьютере нажмите на неё правой кнопкой и выберите «Сохранить картинку как…».',[],
-          '<img alt="Открытка Аскар FC" src="'+posterURL+'"><a href="'+posterURL+'" target="_blank" rel="noopener" class="outline">Открыть PNG целиком</a>');
-      };
-    }
-  }
-  animateNumbers();
-  window.scrollTo(0,0);
-}
-function act(key){
-  const [kind,p] = key.split(':');
-  const i=Number(p);
-  switch(kind){
-    case 'goto': return visit(i);
-    case 'next': return visit(index+1);
-    case 'word':{
-      const data=sayings[i];
-      showMore(data.name,data.note,[data.word,...data.more],data.clip?button('listen:'+data.clip,icon('sound')+' Послушать слово','outline'):'');
-      if(sound)audioOf(data.clip);
-      return;
-    }
-    case 'listen': return audioOf(p);
-    case 'genre': return showMore(...genres[i]);
-    case 'moment': return showMore(moments[i][1],moments[i][0]+'. '+moments[i][2],moments[i][3]);
-    case 'topic': return showMore(...topics[i]);
-    case 'plan': return showMore(...plans[i]);
-    case 'voice': return showMore('Узнаешь свой голос?','Запишем две твои фразы. Через несколько уроков скажем их ещё раз и послушаем обе записи. Интересно, что станет легче? А ещё нас ждут распорядок дня, транспорт, цвета, одежда и части тела.',[phrase,['我要喝茶。','Wǒ yào hē chá.','Я хочу пить чай.']]);
-    case 'games': return showMore('Игры для капитана','Вот несколько игр, которые я сделал специально для тебя. А ещё у тебя есть два игровых листа на бумаге.',[], '<ul>'+games.map(g=>'<li>'+g+'</li>').join('')+'</ul>');
-    case 'trainer': return showMore('В твоём тренажёре',S.words+' разных слов, '+S.topics+' тема, '+S.sentences+' предложений и '+S.traps+' ловушек. 29 ноября ты разгадал все четыре загадки под фонариками. Вспомни ответы!',[['苹果','píngguǒ','яблоко'],crab,['大象','dàxiàng','слон'],keeper]);
-    case 'cheer':{
-      const balls=$('.balls');
-      balls.classList.remove('lit');
-      void balls.offsetWidth;
-      balls.classList.add('lit');
-      clearTimeout(cheerTimer);
-      cheerTimer=setTimeout(()=>{goal();burst(65)},reduced.matches?0:900);
-      return;
-    }
-    case 'poster': return showMore('Твоя открытка','',[],'<img alt="Открытка Аскар FC" src="'+posterURL+'">');
-    case 'print': return window.print();
-  }
-}
-$('#sound').onclick=()=>{
-  sound=!sound;
-  $('#sound').innerHTML=icon(sound?'sound':'mute');
-  $('#sound').setAttribute('aria-pressed',String(sound));
-  $('#sound').setAttribute('aria-label',sound?'Выключить звуки':'Включить звуки');
-  if(!sound){voice.pause();crowd.pause()}
-};
-$('#brand').onclick=$('#again').onclick=()=>visit(0);
-$('#next').onclick=()=>visit(index+1);
-$('#prev').onclick=()=>visit(index-1);
-$('#close').onclick=$('#done').onclick=closeMore;
-dialog.addEventListener('click',e=>{
-  if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeMore()}
-});
+function go(by){draw(index+by)}
+prev.onclick=()=>go(-1);forward.onclick=()=>go(1);
+$('#close').onclick=()=>detail.close();
+detail.addEventListener('click',e=>{if(e.target===detail){const r=detail.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)detail.close()}});
 document.addEventListener('keydown',e=>{
-  if(dialog.open || e.ctrlKey || e.altKey || e.metaKey || e.repeat)return;
-  if(e.key==='ArrowRight')visit(index+1);
-  if(e.key==='ArrowLeft')visit(index-1);
-  if(e.key==='Home')visit(0);
-  if(e.key==='End')visit(8);
+ if(detail.open||e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;
+ if(['Home','End'].includes(e.key)){e.preventDefault();draw(e.key==='Home'?0:stories.length-1);return}
+ if(e.code==='Space'&&e.target.matches('button:focus-visible,a:focus-visible'))return;
+ if(['Space','ArrowRight','ArrowLeft'].includes(e.code)){e.preventDefault();go(e.code==='ArrowLeft'?-1:1)}
 });
-let suppressUntil = 0;
-document.addEventListener('click',e=>{
-  if(performance.now()<suppressUntil){e.preventDefault();return}
-  const hit = e.target.closest('[data-action]');
-  if(hit){act(hit.dataset.action);return}
-  if(dialog.open || e.target.closest('button, a, nav, header, footer, dialog') || window.getSelection()?.toString())return;
-  if(show.contains(e.target))visit(index+((index>0&&e.clientX<innerWidth*.30)?-1:1));
+const story=$('#story');
+story.addEventListener('pointerdown',e=>{block=false;down=e.isPrimary?[e.clientX,e.clientY]:null});
+story.addEventListener('pointercancel',()=>down=null);
+story.addEventListener('pointerup',e=>{
+ if(!down||!e.isPrimary)return;
+ const dx=e.clientX-down[0],dy=e.clientY-down[1];down=null;
+ if(Math.max(Math.abs(dx),Math.abs(dy))>12)block=true;
+ if(e.pointerType==='touch'&&!block&&!e.target.closest('button,a')){
+  block=true;
+  activate(e);
+  return
+ }
+ if(e.target.closest('button,a')&&Math.abs(dx)<40)return;
+ if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.25)requestAnimationFrame(()=>go(dx>0?-1:1))
 });
-show.addEventListener('pointerdown',e=>{
-  if(!e.isPrimary || e.button || dialog.open)return;
-  suppressUntil=0;
-  start={x:e.clientX,y:e.clientY,id:e.pointerId};
+story.addEventListener('click',e=>{
+ if(block&&e.detail){block=false;e.preventDefault();return}
+ activate(e)
 });
-window.addEventListener('pointercancel',()=>{start=null});
-window.addEventListener('pointerup',e=>{
-  if(!start||start.id!==e.pointerId)return;
-  const dx=e.clientX-start.x,dy=e.clientY-start.y;
-  start=null;
-  if(Math.abs(dx)<44||Math.abs(dx)<Math.abs(dy)*1.3)return;
-  suppressUntil=performance.now()+340;
-  visit(index+(dx<0?1:-1));
-});
-
-// Медленный снег на прозрачном слое. При уменьшенном движении остаются неподвижные искры.
-const sky=$('#flakes'),ctx=sky.getContext('2d');
-let flakes=[],sparks=[],tick=0,w=0,h=0;
-function burst(n){
-  if(reduced.matches)return;
-  sparks=Array.from({length:n},()=>({x:Math.random()*w,y:-Math.random()*h*.6,v:1.6+Math.random()*3,r:2+Math.random()*4,t:Math.random()*6}));
+function activate(e){
+ const btn=e.target.closest('button,a');
+ if(btn){
+  if(btn.tagName==='A'&&location.protocol==='file:'&&d.home==='./'){e.preventDefault();location.href=d.onlineHome || './index.html';return}
+  if(btn.hasAttribute('data-back'))go(-1);
+  if(btn.hasAttribute('data-go'))go(1);
+  if(btn.id==='music')music.toggle();
+  if(btn.id==='replay'){celebrated=false;draw(0)}
+  if(btn.dataset.info)info(btn.dataset.info);
+  if(btn.id==='save')download();
+  if(btn.dataset.word)showWord(+btn.dataset.word);
+  return
+ }
+ if(e.target.closest('.pagebody')?.scrollTop>0)return;
+ const rect=story.getBoundingClientRect();
+ go(e.clientX-rect.left<rect.width*.5?-1:1)
 }
-function winter(){
-  w=innerWidth;h=innerHeight;
-  const scale=Math.min(2,window.devicePixelRatio||1);
-  sky.width=w*scale;sky.height=h*scale;
-  ctx.setTransform(scale,0,0,scale,0,0);
-  flakes=Array.from({length:Math.min(175,Math.ceil(w*h/4800))},(_,j)=>({x:Math.random()*w,y:Math.random()*h,r:j%11===0?3+Math.random()*3:Math.random()*1.7+.3,v:.14+Math.random()*.38,t:Math.random()*6}));
-  cancelAnimationFrame(tick);
-  snow(performance.now());
+const snow=$('#snow'),cx=snow.getContext('2d');
+let flakes=[],confetti=[],lastFrame=0,size=1,request=0;
+const rand=Math.random;
+function resize(){
+ size=Math.min(devicePixelRatio||1,2);
+ snow.width=innerWidth*size;snow.height=innerHeight*size;cx.setTransform(size,0,0,size,0,0);
+ flakes=Array.from({length:Math.min(180,Math.floor(innerWidth*.12))},()=>({x:rand()*innerWidth,y:rand()*innerHeight,r:.45+1.6*rand(),s:9+rand()*27,phase:rand()*6.28}))
 }
-let last=0;
-function snow(t){
-  const dt=reduced.matches?0:Math.min(2.5,(t-last)/16.67);
-  last=t;
-  ctx.clearRect(0,0,w,h);
-  flakes.forEach((f,j)=>{
-    f.y=(f.y+dt*f.v)%h;
-    const x=f.x+Math.sin(t/1900+f.t)*12;
-    ctx.fillStyle=j%3?'#fff5df':'#ffce73';
-    ctx.globalAlpha=.4+.2*Math.sin(f.t+t/1300);
-    ctx.beginPath();
-    if(j%11===0){
-      for(let k=0;k<8;k++){let a=k*Math.PI/4,r=k%2?f.r*.23:f.r;ctx.lineTo(x+r*Math.cos(a),f.y+r*Math.sin(a))}
-    }else ctx.arc(x,f.y,f.r,0,Math.PI*2);
-    ctx.fill();
-  });
-  if(!reduced.matches){
-    ctx.globalAlpha=.9;
-    sparks=sparks.filter(f=>f.y<h+10);
-    sparks.forEach((f,j)=>{
-      f.y+=f.v*dt; f.t+=.04*dt;
-      ctx.fillStyle=['#a0f4d6','#ffc95a','#fff2c2'][j%3];
-      ctx.save();ctx.translate(f.x+25*Math.sin(f.t),f.y);ctx.rotate(f.t);
-      ctx.fillRect(-f.r,0,f.r*1.6,f.r*.8);ctx.restore();
-    });
-    tick=requestAnimationFrame(snow);
+function party(){
+ const colors=['cherry','gold','pine','fire','red'].map(color);
+ const rect=box.getBoundingClientRect();
+ confetti=Array.from({length:100},(_,j)=>({x:rect.left+rand()*rect.width,y:rect.top-rand()*260,color:colors[j%5],s:145+rand()*153,angle:rand()*6.28}))
+}
+function snowfall(t){
+ request=requestAnimationFrame(snowfall);
+ if(t-lastFrame<32)return;
+ const step=Math.min(.05,(t-lastFrame)/1000);lastFrame=t;
+ cx.clearRect(0,0,innerWidth,innerHeight);
+ const rect=box.getBoundingClientRect();
+ cx.fillStyle=color('light');
+ for(const f of flakes){
+  f.y+=f.s*step;if(f.y>innerHeight+6)f.y=-3;
+  const x=f.x+14*Math.sin(t*.00065+f.phase);
+  const inside=x>rect.left&&x<rect.right&&f.y>=rect.top&&f.y<rect.bottom;
+  if(inside&&index!==0)continue;
+  cx.globalAlpha=(inside?.29:.48)*(.72+.28*Math.sin(t*.002+f.phase));cx.beginPath();cx.arc(x,f.y,f.r,0,Math.PI*2);cx.fill()
+ }
+ if(index===3){
+  for(const p of confetti){
+   p.y+=step*p.s;p.angle+=step*4;
+   if(p.y<rect.top||p.y>rect.bottom)continue;
+   cx.save();cx.translate(p.x+17*Math.sin(p.angle),p.y);cx.rotate(p.angle);cx.globalAlpha=.88*(1-(p.y-rect.top)/rect.height);
+   cx.fillStyle=p.color;cx.fillRect(-3,-5,6,9*Math.sin(p.angle*1.4));cx.restore()
   }
+ }
 }
-window.addEventListener('resize',winter);
-reduced.addEventListener('change',winter);
-winter();
-visit(0);
-
-// Lights along two hanging cords. Only the bulbs slowly change brightness.
-function garland(){
-  let bulbs='';
-  for(let i=0;i<31;i++){
-    const x=18+i*24.8;
-    const y=5+51*Math.sin(Math.PI*x/780);
-    const tint=['#ffdc82','#9eeddf','#fff3c6'][i%3];
-    bulbs+='<g transform="translate('+x+' '+y+')" class="bulb" style="animation-delay:-'+(i%8)*.46+'s"><path d="M0 -3V5" stroke="#998052" stroke-width="2"/><circle cy="7" r="13" fill="url(#aura)"/><ellipse cy="7" rx="2.9" ry="4.3" fill="'+tint+'"/></g>';
-  }
-  $('#backdrop').insertAdjacentHTML('afterend','<svg aria-hidden="true" id="lights" viewBox="0 0 780 115" preserveAspectRatio="none"><defs><radialGradient id="aura"><stop stop-color="#ffce71" stop-opacity=".6"/><stop offset="1" stop-color="#ffce71" stop-opacity="0"/></radialGradient></defs><path d="M0 5C260 73 520 73 780 5" stroke="#ad8b59" stroke-width="1" fill="none"/>'+bulbs+'</svg>');
-}
-garland();
+function run(){cancelAnimationFrame(request);resize();if(!motion.matches&&!document.hidden)request=requestAnimationFrame(snowfall)}
+addEventListener('resize',resize);document.addEventListener('visibilitychange',run);motion.addEventListener('change',run);
+const worldArt=$('#art-bg').cloneNode();worldArt.id='world';document.body.prepend(worldArt);
+draw(0);run()
+});

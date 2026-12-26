@@ -5,42 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="Новогоднее путешествие капитана №40. Вспоминаем китайские слова, футбольные победы и игры 2026 года.">
   <meta name="robots" content="noindex,nofollow">
-  <meta name="theme-color" content="#022925">
+  <meta name="theme-color" content="#060e22">
   <title>АСКАР FC · Итоги 2026 года</title>
   <link rel="icon" href="assets/winter26/globe.webp">
-  <link rel="preload" href="assets/winter26/captain.webp" as="image">
+  <link rel="preload" href="assets/winter26/hero.webp" as="image">
+  <link rel="stylesheet" href="assets/winter26/winter.css">
   <link rel="stylesheet" href="assets/winter26/stories.css">
   <script defer src="assets/winter26/season.js"></script>
+  <script defer src="assets/winter26/music.js"></script>
   <script defer src="assets/winter26/stories.js"></script>
 </head>
 <body>
-  <div id="show">
-    <div id="backdrop" aria-hidden="true"></div>
-    <canvas id="flakes" aria-hidden="true"></canvas>
-    <header>
-      <nav id="progress" aria-label="Истории года"></nav>
-      <div class="rail">
-        <button id="brand" aria-label="Начать с обложки">
-          <svg width="40" height="46" viewBox="0 0 42 48" aria-hidden="true"><path d="M2 5Q21-2 40 5V24Q40 37 21 46Q2 37 2 24Z" fill="#104e40" stroke="#ffd889" stroke-width="2"/><path d="M6 8Q21 3 36 8V23Q36 35 21 41Q6 35 6 23Z" fill="none" stroke="#d3a454"/><text x="21" y="30" text-anchor="middle" fill="#ffdd8f" font-size="21" font-family="Georgia,serif" font-weight="bold">40</text><path fill="#ffe5ab" d="m21 6 1.3 2.7 3 .3-2.2 2 .7 3-2.8-1.6-2.8 1.6.7-3-2.2-2 3-.3Z"/></svg>
-          <span>АСКАР FC</span>
-        </button>
-        <span id="count" aria-live="polite"></span>
-        <button class="round" id="sound" aria-label="Включить звуки" aria-pressed="false"></button>
-      </div>
-    </header>
-    <main id="stage" aria-label="Итоги года"></main>
-    <footer>
-      <button id="prev" class="outline"></button>
-      <button id="again" class="outline" hidden>С начала</button>
-      <button id="next" class="gold"></button>
-    </footer>
+<canvas id="snow" aria-hidden="true"></canvas>
+<main id="wrap" aria-label="Итоги года" aria-roledescription="Истории">
+  <button class="arrow" id="prev" aria-label="Предыдущая история"></button>
+  <div id="story">
+    <div id="progress" aria-hidden="true"></div>
+    <div id="head"></div>
+    <button id="music" type="button" aria-label="Включить музыку" aria-pressed="false">
+  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17V5l12-2v12M9 9l12-2"/><ellipse cx="5.9" cy="17.9" rx="3.15" ry="2.5"/><ellipse cx="17.9" cy="15.9" rx="3.15" ry="2.5"/><path class="strike" d="M2 2l20 20" stroke-width="2.6"/></svg>
+  <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Музыка
+</button>
+<div id="episode"></div>
+    <footer></footer>
   </div>
-  <dialog id="detail" aria-labelledby="modalName">
-    <div class="dialogHead"><span class="overline">АСКАР FC · 2026</span><button class="round" id="close" aria-label="Закрыть">×</button></div>
-    <article id="details"></article>
-    <button class="gold" id="done">К историям</button>
-  </dialog>
-  <img id="print" src="assets/winter26/poster-30.png" alt="Новогодняя открытка Аскара">
-  <noscript>Для просмотра историй включите JavaScript в браузере.</noscript>
+  <button class="arrow" id="next" aria-label="Следующая история"></button>
+</main>
+<dialog id="detail" aria-labelledby="dialogtitle"><button aria-label="Закрыть" id="close">×</button><div id="detailBody"></div></dialog>
+<noscript><style>#wrap,#snow{display:none}</style><p>Для интерактивных историй включи JavaScript. <a href="./">В личный кабинет</a></p></noscript>
+<div hidden>
+  <img id="art-hero" alt="" src="assets/winter26/hero.webp">
+  <img id="art-bg" alt="" src="assets/winter26/bg.webp">
+</div>
+<audio id="theme" preload="auto" loop src="assets/winter26/snow-theme.mp3"></audio>
+<audio id="voice" preload="none"></audio>
+<img id="print" alt="Открытка Аскара">
 </body>
 </html>
