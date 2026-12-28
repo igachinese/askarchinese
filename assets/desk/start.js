@@ -49,8 +49,9 @@ function calendar(){
  if(box)box.innerHTML='<h2>'+fmt(date(sel),{weekday:'long',day:'numeric',month:'long'})+'</h2><h3>'+(e?e[1].replace(' · ',' — '):'День без урока')+'</h3><p>'+(e?label(e):'Можно повторить слова в своём темпе.')+'</p>'+(e&&e[2]==='planned'&&+startOf(sel)+d.duration*60000>Date.now()?'<p>'+timeFor(sel)+'<br>'+d.duration+' минут</p>':'')+'<a class="cta" href="'+(e&&e===next&&assigned?base+cards[0][2]:base+'#schedule')+'">'+(e&&e===next&&assigned?'Открыть урок':'Расписание в кабинете')+icon('go')+'</a>'
  if(box&&!(e&&e===next&&assigned)){
  const a=box.querySelector('a')
- a.href=e?.[2]==='done'&&lessonFor(sel)||'#trainers'
- a.textContent=lessonFor(sel)&&e?.[2]==='done'?'Вспомнить урок':'Выбрать материал'
+ const published=e&&(e[2]==='done'||e[2]==='planned')&&lessonFor(sel)
+ a.href=published||'#trainers'
+ a.textContent=published?(e[2]==='done'?'Вспомнить урок':'Открыть урок'):'Выбрать материал'
  }
  if(box&&e?.[2]==='planned'&&startOf(sel)>Date.now()){
  const start=new Date(sel+'T'+d.lesson_time+':00+03:00'),stamp=x=>x.toISOString().replace(/[-:]/g,'').slice(0,15)+'Z'
@@ -118,7 +119,7 @@ function heroView(done){
  return '<section class="hero">'+art+'<div class="copy"><span class="tag">'+tag+'</span><h2>'+escape(h)+'</h2><p>'+escape(p)+'</p><a class="cta" href="'+escape(u||'#homework')+'">'+icon('play')+b+'</a></div><button id="say" aria-label="Послушать '+word+'">'+icon('sound')+'<b lang="zh">'+word+'</b><span>'+py+'</span></button></section>'
 }
 const lessons={
- askarchinese:{'11-01':'professii-askar.html','11-15':'askar-fc.html','11-22':'lessons/2026-11-22-press-room.html','11-29':'lessons/riddle-fair.html','12-07':'lessons/2026-12-06-team-snack.html','12-13':'lessons/2026-12-13-transfer-club.html','12-21':'lessons/kit/index.html'},
+ askarchinese:{'11-01':'professii-askar.html','11-15':'askar-fc.html','11-22':'lessons/2026-11-22-press-room.html','11-29':'lessons/riddle-fair.html','12-07':'lessons/2026-12-06-team-snack.html','12-13':'lessons/2026-12-13-transfer-club.html','12-21':'lessons/kit/index.html','12-28':'lessons/arena40/index.html'},
  katya:{'10-18':'time-trainer.html','10-25':'time-trainer.html','11-22':'lessons/2026-11-22-daily-routine.html','12-06':'lessons/two-days.html'},
  lera:{'11-18':'hsk2-backpack.html','11-20':'hsk2-tickets.html','11-25':'lessons/2026-11-25-platform-change.html','11-27':'lessons/rail-time.html','12-02':'lessons/2026-12-02-school-mystery.html','12-04':'lessons/2026-12-02-school-mystery.html#pharmacy','12-09':'lessons/winter/2026-12-04-rain.html'}
 }[s]
@@ -129,6 +130,7 @@ function add(url,title,type){
  catalog.set(url,{title:title.trim(),type})
 }
 add(cards[0][2],cards[0][0],'Уроки')
+add('lessons/kit/index.html','До первого свистка','Уроки')
 add(get('#homework a')?.getAttribute('href'),get('#homework label')?.textContent||'Задание','Домашки')
 add('trainer.html','Слова, аудирование и прописи','Тренажёры')
 add('life-stories.html','Китайский в жизни','Тренажёры')
@@ -600,8 +602,9 @@ function render(){
   const family='<div class="pair"><article><small>Игорь, преподаватель / '+fmt(date(last[0]))+'</small><h2>Что получилось</h2><p>'+summary+'</p><h2>Как помочь дома</h2><p>'+tip+'</p><a class="more" href="'+base+'#parents">Полный отчёт и журнал '+icon('right')+'</a></article><article><h2>Абонемент №'+d.subscription+'</h2><div class="ring" style="--pct:'+count*10+'%"><div><b>'+count+' / 10</b>проведено</div></div><strong>Остаток по журналу — '+(10-count)+(plural(10-count))+'</strong><p>'+(next?'Ближайший урок '+fmt(date(next[0]))+'<br>'+clock:'Дата уточняется')+'</p></article></div>'
  const greet='<div class="row greeting"><h1>'+['Привет, '+name+'!','Расписание','Родителям'][page]+'</h1>'+(page===1?'<button id="nearest">К ближайшему уроку</button>':'<span>'+(page===2?name:fmt(now,{weekday:'long',day:'numeric',month:'long'}))+'</span>')+'</div>'
  const quick='<div class="quick"><a data-symbol="习" href="#homework">'+(done?'Домашка отмечена':'Моя домашка')+'</a><a data-symbol="说" href="#voice">Мой голос</a><a data-symbol="学" href="#progress">Мой прогресс</a><a data-symbol="书" href="#trainers">Материалы</a></div>'
+ const directorLink='<a href="lessons/arena40/index.html" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:16px;margin-bottom:16px;border-radius:20px;text-decoration:none;background:linear-gradient(90deg,#350e08 15%,#4a0b0bcc 50%,#310b0966),url(lessons/arena40/media/office.png) center 42%/cover;color:#fff9e6"><img src="lessons/arena40/media/crest-40.webp" alt="" width="68" height="68" style="object-fit:contain"><span style="flex:1;min-width:145px"><small style="color:#ffd17a">Урок 2 · 28 декабря</small><strong style="display:block;font-size:clamp(21px,3vw,26px);line-height:1.15;margin:4px 0">Кабинет директора</strong>Открой три трофея и назначь время матча</span><b style="padding:12px 16px;background:#ffcf48;color:#052c25;border-radius:14px">Открыть урок →</b></a>'
  const wrappedLink='<a class="wrappedLink" href="wrapped-2026.html" style="position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:14px;min-height:110px;padding:18px 17px 18px clamp(96px,19%,172px);border-radius:20px;background:#0c1a39;color:#fff8e6;text-decoration:none;margin:0 0 16px;box-shadow:0 6px 18px #091c3a14"><span aria-hidden="true" style="position:absolute;inset:0 auto 0 0;width:clamp(110px,22%,195px);background:linear-gradient(90deg,transparent 58%,#0c1a39),url(assets/winter26/hero.webp) center 71%/cover;z-index:-1"></span><span style="display:grid;gap:4px;line-height:1.16"><span style="font-size:13px;font-weight:700;color:#ffdb8d">✦ Аскар FC</span><strong style="font:700 clamp(20px,3vw,30px)/1.08 Georgia,serif;color:#fff8e6">Твой китайский · 2026</strong><span style="font-size:14px;color:#ffdb8d;font-weight:700">Открыть итоги года →</span></span></a>'
- $('main').innerHTML=!page?wrappedLink+'<a class="cta" style="display:flex;justify-content:center;margin:0 0 16px;padding:18px;background:var(--accent);color:var(--paper);border-radius:16px" href="lessons/kit/number40.html">Играть вместе · Кубок №40</a>'+room(hero)+toolbox+mapView():page>2?screen(page,done,st)+navigation:greet+(page===2?wrappedLink+termReport+family+soundTrace()+reportView()+brief(st,done)+familyGame()+chart(st):'<div class="pair">'+(page?'<article id="agenda"></article>':hero)+cal+'</div>'+(page?'<p class="note">Зелёные даты — проведённые уроки. Точки — план. Зачёркнутые даты — отмены и переносы.</p>'+meetings()+'':quick+toolbox+mapView()))
+ $('main').innerHTML=!page?directorLink+wrappedLink+'<a class="cta" style="display:flex;justify-content:center;margin:0 0 16px;padding:18px;background:var(--accent);color:var(--paper);border-radius:16px" href="lessons/kit/number40.html">Играть вместе · Кубок №40</a>'+room(hero)+toolbox+mapView():page>2?screen(page,done,st)+navigation:greet+(page===2?wrappedLink+termReport+family+soundTrace()+reportView()+brief(st,done)+familyGame()+chart(st):'<div class="pair">'+(page?'<article id="agenda"></article>':hero)+cal+'</div>'+(page?'<p class="note">Зелёные даты — проведённые уроки. Точки — план. Зачёркнутые даты — отмены и переносы.</p>'+meetings()+'':quick+toolbox+mapView()))
  if(page===1)calendar()
  if(page===1&&location.hash==='#dates'&&next&&!events.some(e=>e[0]===sel)){sel=next[0];month=date(sel);month.setDate(1);calendar()}
  if(page===2){wireGame();monthPanel(st);familyUI();ui.querySelectorAll('[data-replay]').forEach(b=>b.onclick=()=>{audio.src='lessons/media/'+scenes[+b.dataset.replay][0]+'.mp3';audio.playbackRate=1;audio.play().catch(()=>b.title='Повтори попытку')})}

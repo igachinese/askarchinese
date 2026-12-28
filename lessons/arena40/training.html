@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta name="robots" content="noindex,nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Арена времени АСКАР FC 40: интерактивный урок китайского языка про время матча для ребёнка и преподавателя.">
+  <title>Арена времени: АСКАР FC 40</title>
+  <link rel="stylesheet" href="css/arena.css">
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/world.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-group">
+        <img class="brand-crest" src="media/crest-40.webp" width="36" height="36" alt="">
+        <span class="brand-name">АСКАР FC <span class="brand-num">40</span></span>
+      </div>
+      <div class="toolbar" role="toolbar" aria-label="Управление уроком">
+        <label class="visually-hidden" for="episode-select">Выбрать эпизод</label>
+        <select class="episode-select" id="episode-select"></select>
+        <button class="btn btn-quiet" type="button" id="btn-speed" aria-pressed="false">Звук ×1</button>
+        <button class="btn btn-quiet" type="button" id="btn-audio-pause">Пауза звука</button>
+        <button class="btn btn-quiet" type="button" id="btn-pause" aria-pressed="false">Пауза</button>
+        <button class="btn btn-quiet" type="button" id="btn-subs" aria-pressed="false">Крупные титры</button>
+        <button class="btn btn-quiet" type="button" id="btn-motion" aria-pressed="false">Спокойно</button>
+      </div>
+    </header>
+
+    <div class="progress-rail" aria-hidden="true">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <main class="arena-workspace" id="workspace">
+      <noscript>
+        <section class="action-pane">
+          <h1 class="scene-title">Арена времени: АСКАР FC 40</h1>
+          <p class="scene-lead">Для интерактивных часов, озвучки и перетаскивания включите JavaScript в браузере. Все аудиофайлы и изображения находятся локально в этой папке.</p>
+          <div class="phrase-surface">
+            <span class="zh-triad">
+              <span class="zh-hanzi" lang="zh-Hans">现在几点？</span>
+              <span class="zh-pinyin">Xiànzài jǐ diǎn?</span>
+              <span class="zh-ru">(Который сейчас час?)</span>
+            </span>
+          </div>
+        </section>
+      </noscript>
+    </main>
+
+    <footer class="arena-footer">
+      <button class="btn btn-secondary" type="button" id="btn-prev">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        <span>Назад</span>
+      </button>
+
+      <div class="footer-links">
+        <a class="btn btn-quiet" href="../../index.html">В кабинет</a>
+        <span class="save-note" id="save-note" role="status">Сохраняется локально</span>
+      </div>
+
+      <button class="btn btn-primary" type="button" id="btn-next">
+        <span id="btn-next-label">Дальше</span>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </footer>
+  </div>
+
+  <div class="pause-overlay" id="pause-overlay" role="dialog" aria-modal="true" aria-labelledby="pause-title" hidden>
+    <div class="pause-dialog">
+      <h2 id="pause-title">Урок на паузе</h2>
+      <p class="scene-lead">Звук и движение на стадионе остановлены. Когда будете готовы, продолжайте с того же места.</p>
+      <button class="btn btn-primary" type="button" id="btn-resume">Продолжить игру</button>
+    </div>
+  </div>
+</body>
+</html>

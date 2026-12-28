@@ -1,0 +1,99 @@
+:root {
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 144px;
+
+  --text-xs: 0.875rem;
+  --text-sm: 0.9375rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 1.875rem;
+  --text-3xl: 2.35rem;
+  --text-display-s: 1.5rem;
+  --text-display: clamp(1.75rem, 2.6vw, 2.4rem);
+  --text-section: 1.35rem;
+  --text-title: 1.125rem;
+  --text-lead: 1.0625rem;
+
+  --zh-size: clamp(26px, 2.5vw, 38px);
+  --zh-size-lg: clamp(32px, 3.1vw, 44px);
+  --pinyin-size: clamp(16px, 1.35vw, 20px);
+  --ru-size: clamp(15px, 1.15vw, 17px);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+
+  --container: 1380px;
+  --gutter: 24px;
+  --gap-columns: 24px;
+  --section-gap-s: 40px;
+  --section-gap: 64px;
+  --section-gap-l: 96px;
+
+  --z-base: 1;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-sticky-nav: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+
+  /* NEON Evening Emerald Stadium palette in OKLCH */
+  --color-paper: oklch(14% 0.032 168);
+  --color-paper-2: oklch(19% 0.038 168);
+  --color-paper-3: oklch(24.5% 0.044 166);
+  --color-well: oklch(16.5% 0.035 168);
+  --color-rule: oklch(34% 0.05 168);
+
+  --color-ink: oklch(96% 0.014 155);
+  --color-ink-2: oklch(86% 0.024 162);
+  --color-muted: oklch(74% 0.032 168);
+
+  --color-accent: oklch(82% 0.145 86);
+  --color-accent-hover: oklch(87% 0.14 86);
+  --color-accent-ink: oklch(18% 0.042 166);
+
+  --color-neon: oklch(76% 0.115 186);
+  --color-neon-soft: oklch(25% 0.055 182);
+  --color-focus: oklch(86% 0.125 186);
+
+  --color-hand-red: oklch(48% 0.21 26);
+  --color-hand-long: oklch(96% 0.012 160);
+  --color-clock-face: oklch(17.5% 0.042 166);
+  --color-clock-ring: oklch(78% 0.13 85);
+
+  --color-success: oklch(68% 0.14 158);
+  --color-success-bg: oklch(23% 0.065 160);
+  --color-error: oklch(62% 0.19 25);
+  --color-error-bg: oklch(24% 0.075 25);
+
+  --color-scrim: oklch(9% 0.025 168 / 0.78);
+  --color-scrim-soft: oklch(11% 0.03 168 / 0.52);
+  --color-shadow-deep: oklch(6% 0.02 168 / 0.48);
+
+  --font-display: "Bahnschrift", "Trebuchet MS", "Microsoft YaHei", "PingFang SC", sans-serif;
+  --font-body: "Segoe UI", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif;
+  --font-zh: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", sans-serif;
+  --font-outlier: var(--font-display);
+
+  --radius-sm: 10px;
+  --radius-card: 18px;
+  --radius-stage: 22px;
+  --radius-pill: 999px;
+  --rule-hair: 1px;
+  --shadow-card: 0 10px 28px var(--color-shadow-deep);
+  --tracking-display: -0.015em;
+}
